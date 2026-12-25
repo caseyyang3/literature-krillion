@@ -10,8 +10,8 @@
         "mansfield park": 35,
         "northanger abbey": 32,
         "lady susan": 15,
-        "the watsons": 7,
-        "sanditon": 5
+        "the watsons": 8,
+        "sanditon": 3
       }
     },
     {
@@ -39,12 +39,12 @@
         "alls well that ends well": 8,
         "titus andronicus": 7,
         "cymbeline": 6,
-        "pericles prince of tyre": 5,
-        "henry iv part 1": 5,
-        "henry viii": 4,
-        "the comedy of errors": 4,
-        "timon of athens": 3,
-        "the two noble kinsmen": 3
+        "pericles prince of tyre": 6,
+        "henry iv part 1": 6,
+        "henry viii": 6,
+        "the comedy of errors": 6,
+        "timon of athens": 6,
+        "the two noble kinsmen": 2
       }
     },
     {
@@ -58,13 +58,13 @@
         "burmese days": 16,
         "keep the aspidistra flying": 11,
         "coming up for air": 8,
-        "a clergymans daughter": 5
+        "a clergymans daughter": 3
       }
     },
     {
       "question": "Name a character from J.R.R. Tolkien's 'The Lord of the Rings'.",
       "answers": {
-        "frodo baggins": 63,
+        "frodo baggins": 65,
         "gandalf": 61,
         "aragorn": 55,
         "gollum": 52,
@@ -87,8 +87,8 @@
         "tom bombadil": 9,
         "grima wormtongue": 7,
         "denethor": 6,
-        "shelob": 4,
-        "celeborn": 3,
+        "shelob": 6,
+        "celeborn": 6,
         "ghan buri ghan": 2
       }
     },
@@ -110,13 +110,13 @@
         "martin chuzzlewit": 10,
         "dombey and son": 8,
         "the old curiosity shop": 6,
-        "sketches by boz": 4
+        "sketches by boz": 3
       }
     },
     {
       "question": "Name a classic poet (pre-1980) from around the world.",
       "answers": {
-        "emily dickinson": 60,
+        "emily dickinson": 65,
         "robert frost": 58,
         "edgar allan poe": 55,
         "walt whitman": 52,
@@ -147,7 +147,7 @@
         "wallace stevens": 15,
         "anne sexton": 12,
         "marianne moore": 9,
-        "edna st vincent millay": 5
+        "edna st vincent millay": 3
       }
     },
     {
@@ -163,7 +163,7 @@
         "the double": 12,
         "poor folk": 9,
         "humiliated and insulted": 6,
-        "the adolescent": 4
+        "the adolescent": 3
       }
     },
     {
@@ -177,7 +177,7 @@
         "to have and have not": 17,
         "islands in the stream": 11,
         "across the river and into the trees": 8,
-        "green hills of africa": 5,
+        "green hills of africa": 6,
         "the torrents of spring": 2
       }
     },
@@ -199,7 +199,7 @@
         "the master and margarita": 19,
         "cat country": 17,
         "the left hand of darkness": 16,
-        "the dispossessed": 15,
+        "the disposessed": 15,
         "ficciones": 14,
         "it cant happen here": 12,
         "kallocain": 11,
@@ -207,12 +207,12 @@
         "invisible cities": 8,
         "player piano": 7,
         "no longer human": 6,
-        "heart of a dog": 5,
-        "the war with the newts": 4,
-        "rur": 4,
-        "the city and the stars": 3,
-        "star diaries": 3,
-        "the crystal cave": 2,
+        "heart of a dog": 6,
+        "the war with the newts": 6,
+        "rur": 6,
+        "the city and the stars": 6,
+        "star diaries": 6,
+        "the crystal cave": 6,
         "a canticle for leibowitz": 2
       }
     },
@@ -232,8 +232,8 @@
         "five little pigs": 10,
         "peril at end house": 9,
         "cards on the table": 6,
-        "the body in the library": 5,
-        "the moving finger": 4,
+        "the body in the library": 6,
+        "the moving finger": 6,
         "the secret adversary": 3
       }
     },
@@ -246,7 +246,7 @@
         "the magicians nephew": 35,
         "the last battle": 30,
         "the silver chair": 28,
-        "the horse and his boy": 25
+        "the horse and his boy": 4
       }
     },
     {
@@ -279,14 +279,14 @@
         "owl eyes": 12,
         "klipspringer": 8,
         "dan cody": 6,
-        "michaelis": 4,
+        "michaelis": 6,
         "catherine": 2
       }
     },
     {
       "question": "Name a famous international author (outside the US and UK).",
       "answers": {
-        "gabriel garcia marquez": 63,
+        "gabriel garcia marquez": 65,
         "leo tolstoy": 63,
         "fyodor dostoevsky": 62,
         "franz kafka": 60,
@@ -325,7 +325,7 @@
         "stanislaw lem": 13,
         "tomas transtromer": 11,
         "henrik ibsen": 10,
-        "thomas mann": 9
+        "thomas mann": 3
       }
     },
     {
@@ -350,7 +350,7 @@
     {
       "question": "Name a figure featured in Homer's 'Iliad' or 'Odyssey'.",
       "answers": {
-        "odysseus": 64,
+        "odysseus": 65,
         "achilles": 62,
         "zeus": 53,
         "athena": 49,
@@ -419,7 +419,7 @@
         "childhood": 10,
         "hadji murad": 9,
         "the cossacks": 7,
-        "family happiness": 5,
+        "family happiness": 6,
         "boyhood": 3
       }
     },
@@ -437,7 +437,7 @@
         "the winter of our discontent": 12,
         "in dubious battle": 9,
         "sweet thursday": 6,
-        "the moon is down": 4,
+        "the moon is down": 6,
         "cup of gold": 2
       }
     },
@@ -468,8 +468,8 @@
         "the hamlet": 11,
         "the reivers": 10,
         "a fable": 7,
-        "soldiers pay": 5,
-        "mosquitoes": 3,
+        "soldiers pay": 6,
+        "mosquitoes": 6,
         "the town": 2
       }
     },
@@ -484,8 +484,8 @@
         "the october country": 17,
         "death is a lonely business": 9,
         "from the dust returned": 7,
-        "farewell summer": 5,
-        "a medicine for melancholy": 3,
+        "farewell summer": 6,
+        "a medicine for melancholy": 6,
         "r is for rocket": 2
       }
     },
@@ -502,7 +502,7 @@
         "time out of joint": 12,
         "martian time slip": 11,
         "now wait for last year": 7,
-        "solar lottery": 4,
+        "solar lottery": 6,
         "dr bloodmoney": 2
       }
     },
@@ -520,7 +520,7 @@
         "lavinia": 11,
         "always coming home": 10,
         "rocannons world": 7,
-        "planet of exile": 4,
+        "planet of exile": 6,
         "city of illusions": 2
       }
     },
@@ -536,7 +536,7 @@
         "the dosadi experiment": 10,
         "the white plague": 8,
         "destination void": 7,
-        "under pressure": 4,
+        "under pressure": 6,
         "the dragon in the sea": 2
       }
     },
@@ -554,7 +554,7 @@
         "the naked sun": 17,
         "pebble in the sky": 12,
         "nemesis": 10,
-        "the currents of space": 4,
+        "the currents of space": 6,
         "the robots of dawn": 2
       }
     },
@@ -570,7 +570,7 @@
         "the food of the gods": 10,
         "tono bungay": 7,
         "kipps": 6,
-        "ann veronica": 4,
+        "ann veronica": 6,
         "the history of mr polly": 2
       }
     },
@@ -585,7 +585,7 @@
         "five weeks in a balloon": 14,
         "michael strogoff": 11,
         "the master of the world": 7,
-        "robinson crusoe of the air": 5,
+        "robinson crusoe of the air": 6,
         "the green ray": 2
       }
     },
@@ -622,7 +622,7 @@
         "the fall": 35,
         "a happy death": 16,
         "the first man": 13,
-        "exile and the kingdom": 5
+        "exile and the kingdom": 4
       }
     },
     {
@@ -634,14 +634,14 @@
         "in the penal colony": 32,
         "a hunger artist": 29,
         "amerika": 23,
-        "the judgment": 5,
+        "the judgment": 6,
         "josephine the singer": 2
       }
     },
     {
       "question": "Name a famous British poet.",
       "answers": {
-        "william shakespeare": 64,
+        "william shakespeare": 65,
         "william wordsworth": 56,
         "john keats": 54,
         "lord byron": 50,
@@ -662,7 +662,7 @@
         "ted hughes": 21,
         "philip larkin": 20,
         "gerard manley hopkins": 15,
-        "andrew marvell": 5
+        "andrew marvell": 4
       }
     },
     {
@@ -709,7 +709,7 @@
     {
       "question": "Name a character from George Orwell's 'Animal Farm'.",
       "answers": {
-        "napoleon": 64,
+        "napoleon": 65,
         "snowball": 62,
         "boxer": 59,
         "squealer": 53,
@@ -730,7 +730,7 @@
     {
       "question": "Name a famous play or dramatic work from world literature.",
       "answers": {
-        "oedipus rex": 64,
+        "oedipus rex": 65,
         "a dolls house": 63,
         "death of a salesman": 62,
         "the cherry orchard": 61,
@@ -761,7 +761,7 @@
         "hayavadana": 18,
         "death and the kings horseman": 16,
         "the lion and the jewel": 14,
-        "rhino": 12
+        "rhino": 4
       }
     },
     {
@@ -784,7 +784,7 @@
       "question": "Name a character who dies in Shakespeare's 'Romeo and Juliet'.",
       "answers": {
         "romeo montague": 65,
-        "juliet capulet": 65,
+        "juliet capulet": 64,
         "mercutio": 58,
         "tybalt": 55,
         "count paris": 31,
@@ -795,7 +795,7 @@
     {
       "question": "Name a pilgrim from Geoffrey Chaucer's 'The Canterbury Tales'.",
       "answers": {
-        "the wife of bath": 62,
+        "the wife of bath": 65,
         "the knight": 58,
         "the pardoner": 52,
         "the miller": 50,
@@ -824,7 +824,7 @@
     {
       "question": "Name a Circle of Hell in Dante's 'Inferno'.",
       "answers": {
-        "limbo": 61,
+        "limbo": 65,
         "lust": 58,
         "greed": 55,
         "gluttony": 53,
@@ -910,7 +910,7 @@
     {
       "question": "Name a character in Homer's 'Odyssey' whom Odysseus encounters on his journey home.",
       "answers": {
-        "polyphemus": 60,
+        "polyphemus": 65,
         "circe": 58,
         "calypso": 53,
         "the sirens": 50,
@@ -959,14 +959,14 @@
         "phryne fisher": 9,
         "inspector ghote": 8,
         "inspector lecoq": 7,
-        "donna leon commissario brunetti": 5,
-        "fremont jones": 3
+        "donna leon commissario brunetti": 6,
+        "fremont jones": 2
       }
     },
     {
       "question": "Name a famous fictional island or mythical land in literature.",
       "answers": {
-        "neverland": 63,
+        "neverland": 65,
         "treasure island": 61,
         "macondo": 56,
         "lilliput": 50,
@@ -992,16 +992,16 @@
         "midworld": 8,
         "gethen": 7,
         "anarresti": 6,
-        "urras": 5,
-        "glubbdubdrib": 4,
-        "balnibarbi": 3,
+        "urras": 6,
+        "glubbdubdrib": 6,
+        "balnibarbi": 6,
         "ruritania": 2
       }
     },
     {
       "question": "Name a novel written in the first person ('I') from world literature.",
       "answers": {
-        "the catcher in the rye": 64,
+        "the catcher in the rye": 65,
         "the great gatsby": 63,
         "to kill a mockingbird": 61,
         "jane eyre": 60,
@@ -1030,13 +1030,13 @@
         "confessions of a mask": 21,
         "i am a cat": 19,
         "the painted bird": 14,
-        "moll flanders": 6
+        "moll flanders": 3
       }
     },
     {
       "question": "Name a classic epistolary novel (told through letters, diaries, or documents).",
       "answers": {
-        "dracula": 64,
+        "dracula": 65,
         "frankenstein": 61,
         "the color purple": 59,
         "the sorrows of young werther": 42,
@@ -1054,24 +1054,24 @@
         "julie or the new heloise": 8,
         "persian letters": 7,
         "the diary of a nobody": 6,
-        "so long a letter": 5,
-        "a journal of the plague year": 5,
-        "the screwtape letters": 4,
-        "eighty four charing cross road": 4,
-        "the perks of being a wallflower": 3,
-        "we need to talk about kevin": 3,
-        "the white tiger": 3,
-        "possessing the secret of joy": 2,
-        "my name is red": 2,
-        "the gringo viejo": 2,
-        "laura": 2,
+        "so long a letter": 6,
+        "a journal of the plague year": 6,
+        "the screwtape letters": 6,
+        "eighty four charing cross road": 6,
+        "the perks of being a wallflower": 6,
+        "we need to talk about kevin": 6,
+        "the white tiger": 6,
+        "possessing the secret of joy": 6,
+        "my name is red": 6,
+        "the gringo viejo": 6,
+        "laura": 6,
         "the deafening": 2
       }
     },
     {
       "question": "Name a famous work of literature written under a pen name (pseudonym).",
       "answers": {
-        "jane eyre": 60,
+        "jane eyre": 65,
         "wuthering heights": 58,
         "1984": 57,
         "adventures of huckleberry finn": 55,
@@ -1099,8 +1099,8 @@
         "the gift of the magi": 10,
         "green eggs and ham": 9,
         "the cat in the hat": 8,
-        "indiana": 5,
-        "mauprat": 4
+        "indiana": 6,
+        "mauprat": 2
       }
     },
     {
@@ -1135,7 +1135,7 @@
         "mary ann evans": 8,
         "zhou shuren": 7,
         "neftali reyes": 6,
-        "henri beyhle": 4
+        "henri beyhle": 2
       }
     },
     {
@@ -1168,7 +1168,7 @@
         "john gabriel borkman": 13,
         "the lady from the sea": 11,
         "pillars of society": 10,
-        "when we dead awaken": 4,
+        "when we dead awaken": 6,
         "little eyolf": 2
       }
     },
@@ -1198,7 +1198,7 @@
         "summer and smoke": 18,
         "orpheus descending": 15,
         "camino real": 13,
-        "the milk train doesnt stop here anymore": 4
+        "the milk train doesnt stop here anymore": 3
       }
     },
     {
@@ -1212,7 +1212,7 @@
         "the price": 16,
         "incident at vichy": 13,
         "broken glass": 10,
-        "the creation of the world and other business": 4
+        "the creation of the world and other business": 3
       }
     },
     {
@@ -1239,7 +1239,7 @@
         "adam bede": 40,
         "daniel deronda": 35,
         "romola": 18,
-        "felix holt": 15
+        "felix holt": 4
       }
     },
     {
@@ -1280,7 +1280,7 @@
         "the house of the seven gables": 52,
         "the blithedale romance": 23,
         "the marble faun": 20,
-        "fanshawe": 8
+        "fanshawe": 4
       }
     },
     {
@@ -1339,7 +1339,7 @@
       "question": "Name a character in Jane Austen's 'Pride and Prejudice'.",
       "answers": {
         "elizabeth bennet": 65,
-        "mr darcy": 65,
+        "mr darcy": 64,
         "jane bennet": 58,
         "charles bingley": 55,
         "mrs bennet": 52,
@@ -1394,8 +1394,8 @@
     {
       "question": "Name a work of literature featuring a shipwreck, castaway, or sea voyage.",
       "answers": {
-        "moby dick": 65,
         "robinson crusoe": 65,
+        "moby dick": 64,
         "the odyssey": 62,
         "lord of the flies": 61,
         "life of pi": 58,
@@ -1420,9 +1420,9 @@
         "the shadow line": 8,
         "two years before the mast": 7,
         "the wreck of the titan": 6,
-        "toilers of the sea": 5,
-        "a descent into the maelstrom": 4,
-        "the golden age": 3,
+        "toilers of the sea": 6,
+        "a descent into the maelstrom": 6,
+        "the golden age": 6,
         "the island of the day before": 2
       }
     },
@@ -1445,12 +1445,12 @@
         "eva luna": 29,
         "the hour of the star": 27,
         "dom casmurro": 25,
-        "memórias póstumas de brás cubas": 24,
+        "memorias postumas de bras cubas": 24,
         "kiss of the spider woman": 22,
-        "doña barbara": 20,
+        "dona barbara": 20,
         "the autumn of the patriarch": 19,
         "the kingdom of this world": 18,
-        "explosión in a cathedral": 16,
+        "explosion in a cathedral": 16,
         "things we lost in the fire": 15,
         "fever dream": 14,
         "hurricane season": 12,
@@ -1458,7 +1458,7 @@
         "2666": 10,
         "the bad girl": 8,
         "of love and other demons": 7,
-        "no one writes to the colonel": 5
+        "no one writes to the colonel": 4
       }
     },
     {
@@ -1660,7 +1660,7 @@
     {
       "question": "Name a major novel or work from Japanese literature.",
       "answers": {
-        "norwegian wood": 64,
+        "norwegian wood": 65,
         "the tale of genji": 62,
         "no longer human": 60,
         "kafka on the shore": 57,
@@ -1710,7 +1710,7 @@
         "ghora": 31,
         "the shadow lines": 29,
         "the hungry tide": 27,
-        " Interpreter of maladies": 25,
+        "interpreter of maladies": 25,
         "the namesake": 23,
         "the low land": 21,
         "moth smoke": 19,
@@ -1722,15 +1722,15 @@
         "godan": 9,
         "kafkaland": 7,
         "the ministry of utmost happiness": 6,
-        "the glass palace": 5,
-        "malgudi days": 4,
+        "the glass palace": 6,
+        "malgudi days": 6,
         "kanthapura": 3
       }
     },
     {
       "question": "Name a major novel or work from Chinese or East Asian literature (outside Japan).",
       "answers": {
-        "romance of the three kingdoms": 63,
+        "romance of the three kingdoms": 65,
         "journey to the west": 62,
         "dream of the red chamber": 60,
         "water margin": 54,
@@ -1757,8 +1757,8 @@
         "the island of sea women": 8,
         "almond": 7,
         "the beast things": 6,
-        "jin ping mei": 5,
-        "strange tales from a chinese studio": 4,
+        "jin ping mei": 6,
+        "strange tales from a chinese studio": 6,
         "the scholars": 3
       }
     },
@@ -1794,13 +1794,13 @@
         "jokha alharthi": 12,
         "the book of disquiet": 11,
         "minor detail": 9,
-        "adania shibli": 7
+        "adania shibli": 4
       }
     },
     {
       "question": "Name a character from a major international work of literature.",
       "answers": {
-        "don quixote": 64,
+        "don quixote": 65,
         "sancho panza": 61,
         "jean valjean": 60,
         "anna karenina": 58,
@@ -1829,7 +1829,7 @@
         "ramatoulaye fall": 15,
         "velutha": 14,
         "rahel": 12,
-        "saleem sinai": 10
+        "saleem sinai": 4
       }
     }
   ],
@@ -1970,13 +1970,6 @@
     "through the looking glass": [
       "through the looking-glass"
     ],
-    "mr darcy": [
-      "fitzwilliam darcy",
-      "darcy"
-    ],
-    "lady catherine de bourgh": [
-      "lady catherine"
-    ],
     "a portrait of the artist as a young man": [
       "portrait of the artist as a young man"
     ],
@@ -1988,17 +1981,6 @@
     ],
     "a confederacy of dunces": [
       "confederacy of dunces"
-    ],
-    "don quixote": [
-      "don quijote",
-      "alonso quijano"
-    ],
-    "sancho panza": [
-      "sancho"
-    ],
-    "dulcinea del toboso": [
-      "dulcinea",
-      "aldonza lorenzo"
     ],
     "things fall apart": [
       "things fall apart"
@@ -2039,88 +2021,1010 @@
     ],
     "the house of the spirits": [
       "la casa de los espiritus"
+    ],
+    "frodo baggins": [
+      "frodo",
+      "baggins"
+    ],
+    "gandalf": [
+      "mithrandir",
+      "olorin"
+    ],
+    "aragorn": [
+      "strider",
+      "elessar"
+    ],
+    "gollum": [
+      "smeagol"
+    ],
+    "samwise gamgee": [
+      "sam",
+      "samwise",
+      "gamgee"
+    ],
+    "legolas": [
+      "legolas greenleaf"
+    ],
+    "bilbo baggins": [
+      "bilbo"
+    ],
+    "sauron": [
+      "mairon",
+      "the dark lord"
+    ],
+    "saruman": [
+      "saruman of many colors",
+      "curunir"
+    ],
+    "boromir": [
+      "boromir son of denethor"
+    ],
+    "galadriel": [
+      "lady galadriel"
+    ],
+    "merry": [
+      "meriadoc brandybuck",
+      "meriadoc",
+      "brandybuck"
+    ],
+    "peregrin took": [
+      "pippin",
+      "peregrin",
+      "took"
+    ],
+    "arwen": [
+      "arwen undomiel",
+      "undomiel"
+    ],
+    "elrond": [
+      "lord elrond",
+      "elrond half-elven"
+    ],
+    "eowyn": [
+      "lady eowyn"
+    ],
+    "faramir": [
+      "faramir son of denethor"
+    ],
+    "treebeard": [
+      "fangorn"
+    ],
+    "theoden": [
+      "king theoden"
+    ],
+    "tom bombadil": [
+      "tom",
+      "bombadil"
+    ],
+    "grima wormtongue": [
+      "grima",
+      "wormtongue"
+    ],
+    "denethor": [
+      "lord denethor"
+    ],
+    "jay gatsby": [
+      "jay",
+      "gatsby",
+      "james gatz"
+    ],
+    "daisy buchanan": [
+      "daisy",
+      "daisy fay"
+    ],
+    "nick carraway": [
+      "nick",
+      "carraway"
+    ],
+    "tom buchanan": [
+      "tom"
+    ],
+    "jordan baker": [
+      "jordan",
+      "baker"
+    ],
+    "myrtle wilson": [
+      "myrtle"
+    ],
+    "george wilson": [
+      "george"
+    ],
+    "meyer wolfsheim": [
+      "meyer",
+      "wolfsheim"
+    ],
+    "dan cody": [
+      "cody"
+    ],
+    "ebenezer scrooge": [
+      "ebenezer",
+      "scrooge"
+    ],
+    "tiny tim": [
+      "tim",
+      "tim cratchit"
+    ],
+    "bob cratchit": [
+      "bob"
+    ],
+    "jacob marley": [
+      "jacob",
+      "marley"
+    ],
+    "mr fezziwig": [
+      "fezziwig"
+    ],
+    "mrs cratchit": [
+      "ethel cratchit"
+    ],
+    "atticus finch": [
+      "atticus"
+    ],
+    "scout finch": [
+      "scout",
+      "jean louise finch",
+      "jean louise"
+    ],
+    "jem finch": [
+      "jem",
+      "jeremy finch",
+      "jeremy"
+    ],
+    "boo radley": [
+      "boo",
+      "arthur radley",
+      "radley"
+    ],
+    "tom robinson": [
+      "robinson"
+    ],
+    "bob ewell": [
+      "ewell"
+    ],
+    "dill harris": [
+      "dill",
+      "charles baker harris",
+      "harris"
+    ],
+    "mayella ewell": [
+      "mayella"
+    ],
+    "miss maudie": [
+      "maudie",
+      "maudie atkinson",
+      "atkinson"
+    ],
+    "aunt alexandra": [
+      "alexandra",
+      "alexandra hancock"
+    ],
+    "heck tate": [
+      "heck",
+      "tate"
+    ],
+    "mrs dubose": [
+      "dubose",
+      "henry lafayette dubose"
+    ],
+    "dolphus raymond": [
+      "dolphus",
+      "raymond"
+    ],
+    "link deas": [
+      "link",
+      "deas"
+    ],
+    "helen robinson": [
+      "helen"
+    ],
+    "mr jones": [
+      "jones"
+    ],
+    "mr pilkington": [
+      "pilkington"
+    ],
+    "mr frederick": [
+      "frederick"
+    ],
+    "mr whymper": [
+      "whymper"
+    ],
+    "hamlet": [
+      "prince hamlet"
+    ],
+    "ophelia": [
+      "lady ophelia"
+    ],
+    "polonius": [
+      "lord polonius"
+    ],
+    "claudius": [
+      "king claudius"
+    ],
+    "gertrude": [
+      "queen gertrude"
+    ],
+    "laertes": [
+      "lord laertes"
+    ],
+    "king hamlet": [
+      "old hamlet"
+    ],
+    "romeo montague": [
+      "romeo",
+      "montague"
+    ],
+    "juliet capulet": [
+      "juliet",
+      "capulet"
+    ],
+    "mercutio": [
+      "lord mercutio"
+    ],
+    "tybalt": [
+      "tybalt capulet"
+    ],
+    "count paris": [
+      "paris"
+    ],
+    "lady montague": [
+      "montague"
+    ],
+    "harry bailly": [
+      "bailly"
+    ],
+    "captain ahab": [
+      "ahab"
+    ],
+    "queequeg": [
+      "queequeg"
+    ],
+    "starbuck": [
+      "mr starbuck"
+    ],
+    "stubb": [
+      "mr stubb"
+    ],
+    "flask": [
+      "mr flask"
+    ],
+    "victor frankenstein": [
+      "victor",
+      "frankenstein"
+    ],
+    "the monster": [
+      "the creature",
+      "frankensteins monster",
+      "monster"
+    ],
+    "elizabeth lavenza": [
+      "elizabeth",
+      "lavenza"
+    ],
+    "henry clerval": [
+      "henry",
+      "clerval"
+    ],
+    "robert walton": [
+      "robert",
+      "walton"
+    ],
+    "william frankenstein": [
+      "william"
+    ],
+    "justine moritz": [
+      "justine",
+      "moritz"
+    ],
+    "alphonse frankenstein": [
+      "alphonse"
+    ],
+    "felix de lacey": [
+      "felix"
+    ],
+    "count dracula": [
+      "dracula",
+      "vlad dracula"
+    ],
+    "van helsing": [
+      "abraham van helsing",
+      "abraham",
+      "helsing"
+    ],
+    "jonathan harker": [
+      "jonathan",
+      "harker"
+    ],
+    "mina harker": [
+      "mina",
+      "mina murray",
+      "murray"
+    ],
+    "lucy westenra": [
+      "lucy",
+      "westenra"
+    ],
+    "renfield": [
+      "rm renfield"
+    ],
+    "john seward": [
+      "john",
+      "seward",
+      "jack seward"
+    ],
+    "arthur holmwood": [
+      "arthur",
+      "holmwood",
+      "lord godalming"
+    ],
+    "quincey morris": [
+      "quincey",
+      "morris"
+    ],
+    "huckleberry finn": [
+      "huck",
+      "huckleberry",
+      "huck finn"
+    ],
+    "tom sawyer": [
+      "tom",
+      "thomas sawyer",
+      "sawyer"
+    ],
+    "pap finn": [
+      "pap"
+    ],
+    "widow douglas": [
+      "douglas"
+    ],
+    "miss watson": [
+      "watson"
+    ],
+    "aunt sally": [
+      "sally",
+      "sally phelps",
+      "phelps"
+    ],
+    "judge thatcher": [
+      "thatcher"
+    ],
+    "uncle silas": [
+      "silas",
+      "silas phelps"
+    ],
+    "buck grangerford": [
+      "buck",
+      "grangerford"
+    ],
+    "mary jane wilks": [
+      "mary jane",
+      "wilks"
+    ],
+    "alice": [
+      "alice liddell"
+    ],
+    "the mad hatter": [
+      "mad hatter",
+      "hatter"
+    ],
+    "the white rabbit": [
+      "white rabbit",
+      "rabbit"
+    ],
+    "the red queen": [
+      "red queen"
+    ],
+    "the white queen": [
+      "white queen"
+    ],
+    "the knave of hearts": [
+      "knave of hearts"
+    ],
+    "elizabeth bennet": [
+      "elizabeth",
+      "lizzy",
+      "eliza"
+    ],
+    "mr darcy": [
+      "fitzwilliam darcy",
+      "darcy"
+    ],
+    "jane bennet": [
+      "jane"
+    ],
+    "charles bingley": [
+      "charles",
+      "bingley"
+    ],
+    "george wickham": [
+      "george",
+      "wickham"
+    ],
+    "lydia bennet": [
+      "lydia"
+    ],
+    "mr collins": [
+      "william collins",
+      "collins"
+    ],
+    "lady catherine de bourgh": [
+      "lady catherine",
+      "catherine de bourgh",
+      "de bourgh"
+    ],
+    "charlotte lucas": [
+      "charlotte",
+      "lucas"
+    ],
+    "caroline bingley": [
+      "caroline"
+    ],
+    "mary bennet": [
+      "mary"
+    ],
+    "kitty bennet": [
+      "kitty",
+      "catherine bennet"
+    ],
+    "georgiana darcy": [
+      "georgiana"
+    ],
+    "colonel fitzwilliam": [
+      "fitzwilliam"
+    ],
+    "mr gardiner": [
+      "edward gardiner",
+      "gardiner"
+    ],
+    "mrs gardiner": [
+      "madeleine gardiner"
+    ],
+    "jean valjean": [
+      "valjean",
+      "monsieur madeleine"
+    ],
+    "marius pontmercy": [
+      "marius",
+      "pontmercy"
+    ],
+    "madame thenardier": [
+      "thenardier"
+    ],
+    "bishop myriel": [
+      "myriel",
+      "bienvenu myriel"
+    ],
+    "don quixote": [
+      "don quijote",
+      "alonso quijano",
+      "quixote",
+      "quijano"
+    ],
+    "sancho panza": [
+      "sancho",
+      "panza"
+    ],
+    "dulcinea del toboso": [
+      "dulcinea",
+      "aldonza lorenzo",
+      "aldonza"
+    ],
+    "samson carrasco": [
+      "samson",
+      "carrasco"
+    ],
+    "teresa panza": [
+      "teresa"
+    ],
+    "anna karenina": [
+      "anna"
+    ],
+    "rodion raskolnikov": [
+      "rodion",
+      "raskolnikov",
+      "rodya"
+    ],
+    "gregor samsa": [
+      "gregor",
+      "samsa"
+    ],
+    "aureliano buendia": [
+      "aureliano",
+      "colonel aureliano buendia"
+    ],
+    "ursula iguaran": [
+      "ursula",
+      "iguaran"
+    ],
+    "florentino ariza": [
+      "florentino",
+      "ariza"
+    ],
+    "fermina daza": [
+      "fermina",
+      "daza"
+    ],
+    "prince genji": [
+      "genji",
+      "hikaru genji"
+    ],
+    "sun wukong": [
+      "monkey king"
+    ],
+    "yozo oba": [
+      "yozo",
+      "oba"
+    ],
+    "toru watanabe": [
+      "toru",
+      "watanabe"
+    ],
+    "esteban trueba": [
+      "esteban",
+      "trueba"
+    ],
+    "clara del valle": [
+      "clara",
+      "del valle"
+    ],
+    "dr rieux": [
+      "bernard rieux",
+      "rieux"
+    ],
+    "nora helmer": [
+      "nora",
+      "helmer"
+    ],
+    "alexey karenin": [
+      "alexey",
+      "karenin"
+    ],
+    "mustafa saeed": [
+      "mustafa",
+      "saeed"
+    ],
+    "ramatoulaye fall": [
+      "ramatoulaye",
+      "fall"
+    ],
+    "saleem sinai": [
+      "saleem",
+      "sinai"
+    ],
+    "gabriel garcia marquez": [
+      "garcia marquez",
+      "marquez"
+    ],
+    "leo tolstoy": [
+      "tolstoy"
+    ],
+    "fyodor dostoevsky": [
+      "dostoevsky"
+    ],
+    "franz kafka": [
+      "kafka"
+    ],
+    "jorge luis borges": [
+      "borges"
+    ],
+    "haruki murakami": [
+      "murakami"
+    ],
+    "chinua achebe": [
+      "achebe"
+    ],
+    "albert camus": [
+      "camus"
+    ],
+    "victor hugo": [
+      "hugo"
+    ],
+    "miguel de cervantes": [
+      "cervantes"
+    ],
+    "anton chekhov": [
+      "chekhov"
+    ],
+    "isabel allende": [
+      "allende"
+    ],
+    "rabindranath tagore": [
+      "tagore"
+    ],
+    "vladimir nabokov": [
+      "nabokov"
+    ],
+    "murasaki shikibu": [
+      "murasaki",
+      "lady murasaki"
+    ],
+    "alexander pushkin": [
+      "pushkin"
+    ],
+    "julio cortazar": [
+      "cortazar"
+    ],
+    "naguib mahfouz": [
+      "mahfouz"
+    ],
+    "milan kundera": [
+      "kundera"
+    ],
+    "nikolai gogol": [
+      "gogol"
+    ],
+    "mikhail bulgakov": [
+      "bulgakov"
+    ],
+    "mario vargas llosa": [
+      "vargas llosa"
+    ],
+    "carlos fuentes": [
+      "fuentes"
+    ],
+    "lu xun": [
+      "zhou shuren"
+    ],
+    "yasunari kawabata": [
+      "kawabata"
+    ],
+    "kobo abe": [
+      "abe"
+    ],
+    "ngugi wa thiongo": [
+      "ngugi"
+    ],
+    "wole soyinka": [
+      "soyinka"
+    ],
+    "bessie head": [
+      "head"
+    ],
+    "clarice lispector": [
+      "lispector"
+    ],
+    "machado de assis": [
+      "machado",
+      "assis"
+    ],
+    "arundhati roy": [
+      "roy"
+    ],
+    "rk narayan": [
+      "narayan",
+      "r k narayan"
+    ],
+    "han kang": [
+      "han"
+    ],
+    "mo yan": [
+      "mo"
+    ],
+    "orhan pamuk": [
+      "pamuk"
+    ],
+    "stanislaw lem": [
+      "lem"
+    ],
+    "tomas transtromer": [
+      "transtromer"
+    ],
+    "henrik ibsen": [
+      "ibsen"
+    ],
+    "thomas mann": [
+      "mann"
+    ],
+    "emily dickinson": [
+      "dickinson"
+    ],
+    "robert frost": [
+      "frost"
+    ],
+    "edgar allan poe": [
+      "poe"
+    ],
+    "walt whitman": [
+      "whitman"
+    ],
+    "pablo neruda": [
+      "neruda",
+      "neftali reyes"
+    ],
+    "langston hughes": [
+      "hughes"
+    ],
+    "hafez": [
+      "hafiz"
+    ],
+    "sylvia plath": [
+      "plath"
+    ],
+    "federico garcia lorca": [
+      "lorca",
+      "garcia lorca"
+    ],
+    "omar khayyam": [
+      "khayyam"
+    ],
+    "matsuo basho": [
+      "basho"
+    ],
+    "anna akhmatova": [
+      "akhmatova"
+    ],
+    "octavio paz": [
+      "paz"
+    ],
+    "allen ginsberg": [
+      "ginsberg"
+    ],
+    "sor juana ines de la cruz": [
+      "sor juana",
+      "juana ines de la cruz"
+    ],
+    "mirza ghalib": [
+      "ghalib"
+    ],
+    "henry wadsworth longfellow": [
+      "longfellow"
+    ],
+    "mahmoud darwish": [
+      "darwish"
+    ],
+    "forugh farrokhzad": [
+      "farrokhzad"
+    ],
+    "gwendolyn brooks": [
+      "brooks"
+    ],
+    "william carlos williams": [
+      "williams"
+    ],
+    "elizabeth bishop": [
+      "bishop"
+    ],
+    "wallace stevens": [
+      "stevens"
+    ],
+    "anne sexton": [
+      "sexton"
+    ],
+    "marianne moore": [
+      "moore"
+    ],
+    "edna st vincent millay": [
+      "millay"
+    ],
+    "mark twain": [
+      "twain",
+      "samuel langhorne clemens",
+      "samuel clemens",
+      "clemens"
+    ],
+    "george orwell": [
+      "orwell",
+      "eric arthur blair",
+      "eric blair",
+      "blair"
+    ],
+    "lewis carroll": [
+      "carroll",
+      "charles lutwidge dodgson",
+      "charles dodgson",
+      "dodgson"
+    ],
+    "george eliot": [
+      "eliot",
+      "mary ann evans",
+      "mary evans",
+      "evans"
+    ],
+    "dr seuss": [
+      "seuss",
+      "theodor geisel",
+      "geisel"
+    ],
+    "voltaire": [
+      "francois-marie arouet",
+      "arouet"
+    ],
+    "o henry": [
+      "william sydney porter",
+      "porter"
+    ],
+    "moliere": [
+      "jean-baptiste poquelin",
+      "poquelin"
+    ],
+    "stendhal": [
+      "henri beyhle",
+      "beyle"
+    ],
+    "isak dinesen": [
+      "dinesen",
+      "karen blixen",
+      "blixen"
+    ],
+    "george sand": [
+      "sand",
+      "amantine lucile aurore dupin",
+      "aurore dupin",
+      "dupin"
+    ],
+    "charles dickens": [
+      "dickens"
+    ],
+    "agatha christie": [
+      "christie"
+    ],
+    "gabriela mistral": [
+      "mistral",
+      "lucila godoy alcayaga"
+    ],
+    "b traven": [
+      "traven"
+    ],
+    "william shakespeare": [
+      "shakespeare"
+    ],
+    "william wordsworth": [
+      "wordsworth"
+    ],
+    "john keats": [
+      "keats"
+    ],
+    "lord byron": [
+      "byron",
+      "george gordon byron"
+    ],
+    "william blake": [
+      "blake"
+    ],
+    "percy bysshe shelley": [
+      "shelley",
+      "percy shelley"
+    ],
+    "ts eliot": [
+      "t s eliot",
+      "thomas stearns eliot"
+    ],
+    "john milton": [
+      "milton"
+    ],
+    "samuel taylor coleridge": [
+      "coleridge",
+      "samuel coleridge"
+    ],
+    "alfred lord tennyson": [
+      "tennyson",
+      "alfred tennyson"
+    ],
+    "geoffrey chaucer": [
+      "chaucer"
+    ],
+    "dylan thomas": [
+      "thomas"
+    ],
+    "robert browning": [
+      "browning"
+    ],
+    "elizabeth barrett browning": [
+      "barrett browning",
+      "elizabeth browning"
+    ],
+    "john donne": [
+      "donne"
+    ],
+    "christina rossetti": [
+      "rossetti"
+    ],
+    "alexander pope": [
+      "pope"
+    ],
+    "wilfred owen": [
+      "owen"
+    ],
+    "ted hughes": [
+      "hughes"
+    ],
+    "philip larkin": [
+      "larkin"
+    ],
+    "gerard manley hopkins": [
+      "hopkins"
+    ],
+    "andrew marvell": [
+      "marvell"
     ]
   },
   "kFacts": {
-    "pride and prejudice": "Jane Austen's 1813 novel follows Elizabeth Bennet and Fitzwilliam Darcy in Regency England.",
-    "hamlet": "William Shakespeare's tragedy centers on the Prince of Denmark seeking revenge for his father's murder.",
-    "1984": "George Orwell's 1949 dystopian novel depicts surveillance and totalitarian control under Big Brother.",
-    "frodo baggins": "Frodo Baggins is the hobbit ring-bearer tasked with destroying the One Ring in Mount Doom.",
-    "great expectations": "Charles Dickens's 1861 bildungsroman follows orphan Pip's rise in life and love.",
-    "pablo neruda": "Chilean poet Pablo Neruda won the 1971 Nobel Prize in Literature and wrote widely on love, nature, and politics.",
-    "rabindranath tagore": "Bengali polymath Rabindranath Tagore became the first non-European Nobel laureate in Literature in 1913.",
-    "crime and punishment": "Fyodor Dostoevsky's 1866 novel explores guilt and redemption through former student Rodion Raskolnikov.",
-    "the old man and the sea": "Ernest Hemingway's 1952 novella follows aging Cuban fisherman Santiago battling a giant marlin.",
-    "we": "Yevgeny Zamyatin's 1921 novel We is an early dystopian work set in the glass-walled One State.",
-    "and then there were none": "Agatha Christie's 1939 mystery gathers ten strangers on an isolated island.",
-    "the lion the witch and the wardrobe": "The first published book in C.S. Lewis's Narnia series opens with four siblings entering Narnia through a wardrobe.",
-    "mrs dalloway": "Virginia Woolf's 1925 novel unfolds across a single June day in post-WWI London.",
-    "jay gatsby": "Jay Gatsby is the wealthy, mysterious host in F. Scott Fitzgerald's 1925 novel The Great Gatsby.",
-    "gabriel garcia marquez": "Colombian author Gabriel Garcia Marquez popularized magical realism and won the 1982 Nobel Prize in Literature.",
-    "chinua achebe": "Nigerian novelist Chinua Achebe wrote Things Fall Apart (1958), a foundational work of modern African literature.",
-    "murasaki shikibu": "Murasaki Shikibu wrote The Tale of Genji in Heian-period Japan around the early 11th century.",
-    "one hundred years of solitude": "Gabriel Garcia Marquez's 1967 novel chronicles seven generations of the Buendia family in Macondo.",
-    "jane eyre": "Charlotte Bronte's 1847 novel follows orphan governess Jane Eyre at Thornfield Hall.",
-    "war and peace": "Leo Tolstoy's 1869 epic intertwines Russian aristocrats' lives with Napoleon's 1812 invasion of Russia.",
-    "the grapes of wrath": "John Steinbeck's 1939 novel follows the Joad family migrating from Oklahoma to California during the Great Depression.",
-    "adventures of huckleberry finn": "Mark Twain's 1884 novel follows Huck and Jim traveling down the Mississippi River on a raft.",
-    "the sound and the fury": "William Faulkner's 1929 novel uses shifting stream-of-consciousness perspectives to tell the Compson family's story.",
-    "fahrenheit 451": "Ray Bradbury's 1953 novel is set in a society where 'firemen' burn books.",
-    "do androids dream of electric sheep": "Philip K. Dick's 1968 sci-fi novel inspired the film Blade Runner.",
-    "the left hand of darkness": "Ursula K. Le Guin's 1969 novel examines diplomacy and gender on the icy planet Gethen.",
-    "dune": "Frank Herbert's 1965 science fiction novel is set on the desert planet Arrakis, the sole source of spice melange.",
-    "foundation": "Isaac Asimov's Foundation series begins with mathematician Hari Seldon using psychohistory to preserve knowledge.",
-    "the time machine": "H.G. Wells's 1895 novella popularizes the concept of mechanical time travel.",
-    "twenty thousand leagues under the seas": "Jules Verne's 1870 novel follows Professor Aronnax aboard Captain Nemo's submarine, the Nautilus.",
-    "the count of monte cristo": "Alexandre Dumas's 1844 adventure novel follows Edmond Dantes's escape from Chateau d'If and subsequent revenge.",
-    "les miserables": "Victor Hugo's 1862 novel follows ex-convict Jean Valjean and Inspector Javert in 19th-century France.",
-    "the stranger": "Albert Camus's 1942 novel portrays detached protagonist Meursault in French Algeria.",
-    "the metamorphosis": "Franz Kafka's 1915 novella begins with traveling salesman Gregor Samsa waking up transformed into a giant insect.",
-    "william shakespeare": "William Shakespeare wrote 39 plays, 154 sonnets, and narrative poems during the English Renaissance.",
-    "ebenezer scrooge": "Ebenezer Scrooge is the miserly protagonist visited by four spirits in A Christmas Carol.",
-    "atticus finch": "Atticus Finch is a lawyer in Maycomb, Alabama, who defends Tom Robinson in To Kill a Mockingbird.",
-    "napoleon": "Napoleon is the ruthless pig who seizes power on Manor/Animal Farm in George Orwell's allegory.",
-    "oedipus rex": "Sophocles's tragedy follows King Oedipus of Thebes uncovering the truth of his birth and fate.",
-    "a dolls house": "Henrik Ibsen's 1879 play centers on Nora Helmer's awakening in a restrictive marriage.",
-    "death of a salesman": "Arthur Miller's 1949 play follows aging traveling salesman Willy Loman chasing the American Dream.",
-    "the cherry orchard": "Anton Chekhov's 1904 play depicts a Russian aristocratic family facing the sale of their estate and orchard.",
-    "hamlet": "Prince Hamlet dies during the final sword duel and poisoned-cup plot at Elsinore.",
-    "romeo montague": "Romeo Montague dies by suicide in the Capulet tomb after believing Juliet is dead.",
-    "the wife of bath": "The Wife of Bath is one of the most memorable pilgrims and storytellers in The Canterbury Tales.",
-    "limbo": "Limbo is the first Circle of Hell in Dante's Inferno, housing virtuous pagans and unbaptized souls.",
-    "captain ahab": "Captain Ahab commands the whaling ship Pequod in pursuit of the white whale Moby Dick.",
-    "victor frankenstein": "Victor Frankenstein creates a sapient creature through scientific experimentation in Mary Shelley's 1818 novel.",
-    "count dracula": "Count Dracula is the Transylvanian vampire who moves to England in Bram Stoker's 1897 epistolary novel.",
-    "huckleberry finn": "Huckleberry Finn narrates his journey down the Mississippi River alongside Jim.",
-    "polyphemus": "Polyphemus is the Cyclops whom Odysseus blinds to escape his cave in the Odyssey.",
-    "sherlock holmes": "Sherlock Holmes is Arthur Conan Doyle's London consulting detective known for deductive reasoning.",
-    "byomkesh bakshi": "Byomkesh Bakshi is a Bengali sleuth created by Sharadindu Bandyopadhyay who prefers 'truth-seeker' over 'detective'.",
-    "neverland": "Neverland is the island home of Peter Pan and the Lost Boys where children do not grow up.",
-    "macondo": "Macondo is the fictional town at the heart of Gabriel Garcia Marquez's One Hundred Years of Solitude.",
-    "the catcher in the rye": "J.D. Salinger's 1951 novel is narrated in the first person by Holden Caulfield.",
-    "dracula": "Bram Stoker's Dracula is told through letters, diary entries, telegrams, and newspaper clippings.",
-    "so long a letter": "Mariama Ba's 1979 epistolary novel takes the form of a long letter written by a Senegalese widow.",
-    "mark twain": "Mark Twain was the pen name of American humorist and novelist Samuel Langhorne Clemens.",
-    "lu xun": "Lu Xun was the pen name of Zhou Shuren, widely regarded as a founder of modern Chinese literature.",
-    "the importance of being earnest": "Oscar Wilde's 1895 farcical comedy satirizes Victorian social conventions around 'Bunburying' and marriage.",
-    "a streetcar named desire": "Tennessee Williams's 1947 play is set in New Orleans and centers on Blanche DuBois and Stanley Kowalski.",
-    "tess of the durbervilles": "Thomas Hardy's 1891 novel follows Tess Durbeyfield through tragic social and personal trials.",
-    "middlemarch": "George Eliot's 1871–1872 novel weaves together multiple storylines in a fictional English town.",
-    "the turn of the screw": "Henry James's 1898 novella follows a governess at Bly who suspects ghosts are influencing two children.",
-    "the age of innocence": "Edith Wharton's 1920 novel examines New York high society and won the Pulitzer Prize for Fiction.",
-    "the scarlet letter": "Nathaniel Hawthorne's 1850 novel is set in 17th-century Puritan Boston and centers on Hester Prynne.",
-    "the raven": "Edgar Allan Poe's 1845 narrative poem features a mysterious talking raven repeating 'Nevermore.'",
-    "alice": "Alice is the curious protagonist who falls down a rabbit hole into Wonderland in Lewis Carroll's 1865 novel.",
-    "elizabeth bennet": "Elizabeth Bennet is the sharp-witted second daughter of the Bennet family in Pride and Prejudice.",
-    "jean valjean": "Jean Valjean is a former convict seeking redemption across decades in Victor Hugo's Les Miserables.",
-    "ulysses": "James Joyce's 1922 modernist novel chronicles a single day—June 16, 1904—in Dublin.",
-    "robinson crusoe": "Daniel Defoe's 1719 novel follows a castaway stranded on a remote island for years.",
-    "things fall apart": "Chinua Achebe's 1958 novel depicts pre-colonial Igbo life and the arrival of European colonialism.",
-    "the tale of genji": "Murasaki Shikibu's The Tale of Genji follows the romantic and courtly life of Hikaru Genji.",
-    "midnights children": "Salman Rushdie's 1981 novel links protagonist Saleem Sinai's life to India's independence at midnight in 1947.",
-    "the god of small things": "Arundhati Roy's 1997 novel is set in Ayemenem, Kerala, and explores caste, family, and forbidden love.",
-    "dream of the red chamber": "Cao Xueqin's 18th-century novel is one of China's Four Great Classical Novels.",
-    "romance of the three kingdoms": "Luo Guanzhong's 14th-century historical novel dramatizes the fall of the Han dynasty and the Three Kingdoms era.",
-    "don quixote": "Miguel de Cervantes's 1605/1615 novel follows an aging gentleman who sets out as a knight-errant."
+    "sanditon": "Fun fact: Jane Austen was still working on Sanditon in March 1817—just months before her death in July.",
+    "the two noble kinsmen": "Fun fact: The Two Noble Kinsmen is a late Jacobean tragicomedy co-written by Shakespeare and John Fletcher.",
+    "a clergymans daughter": "Fun fact: Orwell wrote a chapter in the style of a Shakespearean play to show his protagonist losing her grip on reality.",
+    "ghan buri ghan": "Fun fact: Ghan-buri-Ghan is the chieftain of the Druedain—the Wild Men of the Woods—who guides the Rohirrim through the woods to Minas Tirith.",
+    "sketches by boz": "Fun fact: Sketches by Boz was Charles Dickens's debut book collection in 1836, originally published under the pen name 'Boz'.",
+    "edna st vincent millay": "Fun fact: Edna St. Vincent Millay became the third woman to win the Pulitzer Prize for Poetry in 1923.",
+    "the adolescent": "Fun fact: Dostoevsky's 1875 novel The Adolescent is also translated into English as A Raw Youth.",
+    "the torrents of spring": "Fun fact: Hemingway dashed off The Torrents of Spring quickly as a satirical parody that also helped free him from his previous publisher.",
+    "a canticle for leibowitz": "Fun fact: Walter M. Miller Jr.'s 1959 post-apocalyptic novel follows a Catholic monastery preserving scientific knowledge across centuries.",
+    "the secret adversary": "Fun fact: The Secret Adversary (1922) introduced Agatha Christie's adventurous sleuth duo Tommy and Tuppence.",
+    "the horse and his boy": "Fun fact: The Horse and His Boy takes place during the reign of the Pevensies in Narnia and follows a boy and a talking horse fleeing Calormen.",
+    "melymbrosia": "Fun fact: Melymbrosia was Virginia Woolf's early draft manuscript of what became her debut novel, The Voyage Out (1915).",
+    "catherine": "Fun fact: Catherine is Myrtle Wilson's sister, appearing in New York party scenes in The Great Gatsby.",
+    "thomas mann": "Fun fact: German author Thomas Mann won the 1929 Nobel Prize in Literature and wrote Buddenbrooks, The Magic Mountain, and Death in Venice.",
+    "deadeye dick": "Fun fact: Kurt Vonnegut's 1982 novel Deadeye Dick is narrated by Rudy Waltz, who accidentally shot a pregnant woman as a boy.",
+    "briseis": "Fun fact: Achilles's seizure of Briseis from Agamemnon sparks the central wrath of Homer's Iliad.",
+    "strange pilgrims": "Fun fact: Gabriel Garcia Marquez spent roughly eighteen years developing and writing the twelve stories in Strange Pilgrims.",
+    "emma": "Fun fact: Anne Bronte's final novel—often referred to as Emma—was left unfinished when she died at age 29 in 1849.",
+    "boyhood": "Fun fact: Boyhood (1854) is the second installment in Leo Tolstoy's semi-autobiographical trilogy alongside Childhood and Youth.",
+    "cup of gold": "Fun fact: John Steinbeck's 1929 debut novel Cup of Gold fictionalizes the life of Welsh privateer Henry Morgan.",
+    "tom sawyer abroad": "Fun fact: In Tom Sawyer Abroad (1894), Tom, Huck, and Jim travel across the Sahara in a hot-air balloon.",
+    "the town": "Fun fact: The Town (1957) is the second volume in William Faulkner's Snopes trilogy, following The Hamlet.",
+    "r is for rocket": "Fun fact: R Is for Rocket (1962) collects sixteen science fiction stories by Ray Bradbury, including 'The Rocket Man' and 'All Summer in a Day'.",
+    "dr bloodmoney": "Fun fact: Philip K. Dick's 1965 post-apocalyptic novel Dr. Bloodmoney takes its title from a radio host orbiting the Earth after nuclear war.",
+    "city of illusions": "Fun fact: City of Illusions (1967) is the third novel in Ursula K. Le Guin's Hainish Cycle.",
+    "the dragon in the sea": "Fun fact: Frank Herbert's 1956 novel The Dragon in the Sea was originally serialized in Astounding Science Fiction under the title Under Pressure.",
+    "the robots of dawn": "Fun fact: The Robots of Dawn (1983) pairs detective Elijah Baley with humanoid robot R. Daneel Olivaw on the planet Aurora.",
+    "the history of mr polly": "Fun fact: H.G. Wells's 1910 comic novel The History of Mr Polly follows a restless haberdasher who dreams of adventure and escape.",
+    "the green ray": "Fun fact: Jules Verne's 1882 romance novel The Green Ray centers on a Scottish optical phenomenon seen at sunset.",
+    "georges": "Fun fact: Alexandre Dumas's 1843 novel Georges explores racial prejudice and rebellion in Mauritius.",
+    "bug jargal": "Fun fact: Victor Hugo first wrote Bug-Jargal at age 16 in 1818 before expanding it into a full novel in 1826.",
+    "exile and the kingdom": "Fun fact: Exile and the Kingdom (1957) is Albert Camus's collection of six short stories exploring isolation and connection.",
+    "josephine the singer": "Fun fact: 'Josephine the Singer, or the Mouse Folk' was the final story Franz Kafka completed before his death in 1924.",
+    "andrew marvell": "Fun fact: Metaphysical poet Andrew Marvell is famous for 'To His Coy Mistress' and his 1650 ode to Oliver Cromwell.",
+    "martha cratchit": "Fun fact: Martha Cratchit is the oldest of the Cratchit children helping prepare Christmas dinner in A Christmas Carol.",
+    "helen robinson": "Fun fact: Helen Robinson is Tom Robinson's wife in Harper Lee's To Kill a Mockingbird.",
+    "bluebell": "Fun fact: Bluebell is one of the farm dogs on Manor/Animal Farm in George Orwell's allegory.",
+    "rhino": "Fun fact: Eugene Ionesco's 1959 absurdist play Rhinoceros depicts townspeople mysteriously turning into rhinoceroses.",
+    "fortinbras senior": "Fun fact: King Fortinbras of Norway was slain in single combat by King Hamlet before the events of Shakespeare's play.",
+    "abraham": "Fun fact: Abraham is a servant of the House of Montague who appears in the opening street brawl of Romeo and Juliet.",
+    "the haberdasher": "Fun fact: The Haberdasher is one of the five guildsmen traveling together in the General Prologue to The Canterbury Tales.",
+    "antichurch": "Fun fact: Dante's Inferno is organized into nine main Circles—not ten—so 'antichurch' isn't one of Dante's actual Circles.",
+    "dough-boy": "Fun fact: Dough-Boy is the nickname of a young, inexperienced cabin boy aboard the Pequod in Moby-Dick.",
+    "felix de lacey": "Fun fact: Felix De Lacey accidentally teaches the creature to speak and read while tutoring Safie in Frankenstein.",
+    "mrs westenra": "Fun fact: Mrs. Westenra is Lucy Westenra's mother in Bram Stoker's Dracula.",
+    "mary jane wilks": "Fun fact: Mary Jane Wilks is the eldest of the three Wilks sisters whom the Duke and King attempt to swindle in Huckleberry Finn.",
+    "arete": "Fun fact: Queen Arete is the influential Phaeacian queen whom Athena advises Odysseus to appeal to first for safe passage home.",
+    "fremont jones": "Fun fact: Fremont Jones is a late-19th-century San Francisco sleuth created by Dianne Day.",
+    "ruritania": "Fun fact: Ruritania is the fictional German-speaking European kingdom created by Anthony Hope in The Prisoner of Zenda (1894).",
+    "moll flanders": "Fun fact: Daniel Defoe's 1722 novel purports to be the memoirs of a repentant thief and adventurer named Moll Flanders.",
+    "the deafening": "Fun fact: Frances Itani's 2003 novel The Deafening weaves letters and stories around a deaf woman and a WWI soldier.",
+    "mauprat": "Fun fact: George Sand's 1837 novel Mauprat reworks the Beauty and the Beast motif in rural France.",
+    "henri beyhle": "Fun fact: Henri Beyle was the birth name of French novelist Stendhal, author of The Red and the Black.",
+    "the wedding": "Fun fact: The Wedding is one of Anton Chekhov's early one-act farces written around 1889.",
+    "little eyolf": "Fun fact: Henrik Ibsen's 1894 play Little Eyolf examines grief and marriage after a child drowns.",
+    "a florentine tragedy": "Fun fact: Oscar Wilde's verse play A Florentine Tragedy was left incomplete in manuscript and published posthumously in 1908.",
+    "the milk train doesnt stop here anymore": "Fun fact: Tennessee Williams's 1963 play centers on an aging former actress on a Mediterranean cliffside estate.",
+    "the creation of the world and other business": "Fun fact: Arthur Miller's 1972 comedy retells early Genesis stories with Adam, Eve, Cain, Abel, and Lucifer.",
+    "desperate remedies": "Fun fact: Desperate Remedies (1871) was Thomas Hardy's first published novel, written with sensation-fiction elements.",
+    "felix holt": "Fun fact: George Eliot's 1866 novel Felix Holt, the Radical is set during the Reform Act election of 1832.",
+    "roderick hudson": "Fun fact: Roderick Hudson (1875) was the first novel Henry James published under his own name rather than as a serial alone.",
+    "the valley of decision": "Fun fact: Edith Wharton's 1902 novel The Valley of Decision is set in 18th-century northern Italy.",
+    "fanshawe": "Fun fact: Fanshawe (1828) was Nathaniel Hawthorne's anonymous debut novel, which he later tried to suppress.",
+    "tamerlane": "Fun fact: 'Tamerlane' (1827) was Edgar Allan Poe's first published poem, issued anonymously in Boston.",
+    "jubjub bird": "Fun fact: The Jubjub bird is one of the fantastical creatures mentioned in Lewis Carroll's nonsense poem 'Jabberwocky'.",
+    "anne de bourgh": "Fun fact: Anne de Bourgh is Lady Catherine de Bourgh's sickly daughter in Pride and Prejudice.",
+    "baptistine": "Fun fact: Baptistine is Bishop Myriel's devoted sister in the opening chapters of Les Miserables.",
+    "giacomo joyce": "Fun fact: Giacomo Joyce is a short prose sequence James Joyce wrote in Trieste around 1914 and published posthumously.",
+    "the island of the day before": "Fun fact: Umberto Eco's 1994 novel takes place mostly aboard a marooned ship gazing across the International Date Line.",
+    "no one writes to the colonel": "Fun fact: Gabriel Garcia Marquez worked on No One Writes to the Colonel while living in Paris and later cited it as one of his favorites.",
+    "love": "Fun fact: Toni Morrison's 2003 novel Love revolves around the legacy of a charismatic hotel owner named Bill Cosey.",
+    "close quarters": "Fun fact: Close Quarters (1987) is the middle volume of William Golding's sea trilogy To the Ends of the Earth.",
+    "time must have a stop": "Fun fact: Aldous Huxley's 1944 novel Time Must Have a Stop blends social satire with mystical themes.",
+    "israel potter": "Fun fact: Herman Melville's 1855 novel Israel Potter was inspired by a real Revolutionary War soldier's chapbook biography.",
+    "teresa panza": "Fun fact: Teresa Panza is Sancho Panza's practical wife in Don Quixote.",
+    "the shadow line": "Fun fact: Joseph Conrad's 1917 novella The Shadow Line draws on his own experience taking command of a ship becalmed in the Gulf of Siam.",
+    "the star rover": "Fun fact: Jack London's 1915 novel The Star Rover follows a prisoner who survives solitary confinement through astral projection.",
+    "officers and gentlemen": "Fun fact: Officers and Gentlemen (1955) is the second novel in Evelyn Waugh's Sword of Honour trilogy.",
+    "arctic summer": "Fun fact: Arctic Summer was an unfinished novel E.M. Forster worked on after Howards End.",
+    "the honorary consul": "Fun fact: Graham Greene's 1973 novel The Honorary Consul is set near the Argentina–Paraguay border.",
+    "our mr wren": "Fun fact: Our Mr. Wrenn (1914) was Sinclair Lewis's first novel published under his own name.",
+    "midaq alley": "Fun fact: Naguib Mahfouz's 1947 novel Midaq Alley captures everyday life in a bustling Cairo alley during World War II.",
+    "spring snow": "Fun fact: Spring Snow (1969) opens Yukio Mishima's four-part tetralogy The Sea of Fertility.",
+    "kanthapura": "Fun fact: Raja Rao's 1938 novel Kanthapura is told through the voice of an elderly village woman as nonviolent independence activism reaches South India.",
+    "the scholars": "Fun fact: Wu Jingzi's 18th-century satirical novel The Scholars pokes fun at imperial civil-service exam obsession.",
+    "adania shibli": "Fun fact: Palestinian author Adania Shibli wrote Minor Detail, which was translated into English by Elisabeth Jaquette.",
+    "saleem sinai": "Fun fact: Saleem Sinai is born at the exact stroke of midnight on August 15, 1947, with telepathic abilities in Midnight's Children."
   }
 }
