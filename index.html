@@ -1,3 +1,6 @@
+Here is the complete `index.html` updated to load `./gemini-code-1798168255354.json` automatically first, with the upload box removed from the starting screen.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,19 +88,12 @@
     }
     .rules li { margin-bottom: 7px; }
     .rules li:last-child { margin-bottom: 0; }
-    .upload-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: var(--bg);
-      border: 1.5px dashed var(--border);
-      font-size: 0.88rem;
-    }
-    .upload-status {
-      margin-top: 6px;
+    .pack-status {
+      margin-top: 12px;
       font-size: 0.82rem;
       color: var(--muted);
       font-weight: 600;
+      text-align: center;
     }
     button {
       background: linear-gradient(135deg, #eb7ca3, var(--accent));
@@ -312,7 +308,7 @@
     <div id="start-screen">
       <div class="cute-tag">Literature Trivia • Highest Score Wins</div>
       <h1>Classic Literature Krillion</h1>
-      <p>Play with the starter questions or upload a <strong>prompts.json</strong> file so you can edit and expand your bank easily.</p>
+      <p>Answer prompts before the timer runs out and chase rare, deep-cut picks for maximum points.</p>
       <div class="stats-bar">
         <div class="stat-pill">Rounds Played<strong id="stat-played">0</strong></div>
         <div class="stat-pill">Best Score<strong id="stat-best">--</strong></div>
@@ -322,12 +318,7 @@
         <li><strong>Beat the Clock:</strong> Submit a valid answer before the timer runs out, and tap any question at the end to see the full ranking and trivia notes.</li>
       </ul>
       <button id="start-btn" type="button">Start Round</button>
-
-      <div class="upload-box">
-        <label for="json-upload" style="font-weight: 700; display: block;">Upload Question Pack (.json)</label>
-        <input type="file" id="json-upload" accept=".json,application/json" style="margin-top: 6px; width: 100%;" />
-        <div id="upload-status" class="upload-status">Using built-in starter pack (or auto-loading repository JSON if served).</div>
-      </div>
+      <div id="pack-status" class="pack-status">Loading question pack...</div>
     </div>
 
     <div id="game-screen" class="hidden">
@@ -714,11 +705,15 @@
 
     let activePromptPool = [];
 
+    function setPackStatus(message) {
+      const statusEl = document.getElementById("pack-status");
+      if (statusEl) statusEl.textContent = message;
+    }
+
     function applyQuestionPack(pack, sourceLabel) {
       const normalizedPack = Array.isArray(pack) ? { prompts: pack } : pack;
       if (!normalizedPack || !Array.isArray(normalizedPack.prompts)) {
-        document.getElementById("upload-status").textContent =
-          "Invalid pack: expected { \"prompts\": [...] } or a [...] array.";
+        setPackStatus('Invalid pack: expected { "prompts": [...] } or a [...] array.');
         return;
       }
       if (normalizedPack.aliases && typeof normalizedPack.aliases === "object") {
@@ -737,13 +732,11 @@
         if (cleaned) cleanedList.push(cleaned);
       }
       if (cleanedList.length === 0) {
-        document.getElementById("upload-status").textContent =
-          "No valid prompts (each needs at least 5 distinct answers).";
+        setPackStatus("No valid prompts (each needs at least 5 distinct answers).");
         return;
       }
       activePromptPool = cleanedList;
-      document.getElementById("upload-status").textContent =
-        "Loaded " + cleanedList.length + " prompt(s) from " + sourceLabel + ".";
+      setPackStatus("Loaded " + cleanedList.length + " prompt(s) from " + sourceLabel + ".");
     }
 
     function levenshtein(a, b) {
@@ -827,7 +820,6 @@
     const endScreen = document.getElementById("end-screen");
     const statPlayed = document.getElementById("stat-played");
     const statBest = document.getElementById("stat-best");
-    const jsonUpload = document.getElementById("json-upload");
     const progressEl = document.getElementById("progress");
     const liveScoreEl = document.getElementById("live-score");
     const timerEl = document.getElementById("timer");
@@ -1159,21 +1151,6 @@
 
     nextBtn.addEventListener("click", goToNextPrompt);
 
-    jsonUpload.addEventListener("change", function(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function() {
-        try {
-          applyQuestionPack(JSON.parse(String(reader.result || "")), file.name);
-        } catch (err) {
-          document.getElementById("upload-status").textContent =
-            "JSON error in " + file.name + ": " + err.message;
-        }
-      };
-      reader.readAsText(file);
-    });
-
     document.getElementById("start-btn").addEventListener("click", function() {
       roundPrompts = pickRandomPrompts(ROUNDS_PER_GAME);
       currentIndex = 0;
@@ -1194,7 +1171,7 @@
     });
 
     const AUTO_PACK_URLS = [
-      "./gemini-code-1798168255354_2.json",
+      "./gemini-code-1798168255354.json",
       "./prompts.json"
     ];
 
