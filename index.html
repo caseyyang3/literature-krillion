@@ -46,6 +46,7 @@
       box-shadow: 0 12px 30px rgba(224, 109, 149, 0.12);
     }
     h1 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -0.4px; }
+    h2 { margin: 18px 0 10px; font-size: 1.08rem; color: var(--text); }
     .cute-tag {
       display: inline-block;
       background: var(--accent-soft);
@@ -57,9 +58,10 @@
       margin-bottom: 10px;
     }
     p { color: var(--muted); line-height: 1.55; margin: 0 0 18px; }
-    .stats-bar { display: flex; gap: 12px; margin-bottom: 18px; }
+    .stats-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
     .stat-pill {
       flex: 1;
+      min-width: 120px;
       background: var(--bg-alt);
       border: 1.5px solid #e7dcfb;
       padding: 11px 12px;
@@ -115,6 +117,15 @@
       margin-top: 8px;
       padding: 9px 16px;
       font-size: 0.9rem;
+    }
+    .btn-lavender {
+      background: var(--lavender-soft);
+      color: #55348f;
+      border: 1.5px solid #d8c8fa;
+      box-shadow: none;
+      margin-top: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
     }
     .hud {
       display: flex;
@@ -297,6 +308,45 @@
       border: 1.5px solid #e7dcfb;
       border-radius: 18px;
     }
+    .focus-card {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .focus-card strong { color: var(--text); }
+    .area-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .area-row {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .area-name { font-weight: 700; font-size: 0.94rem; }
+    .area-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tier-chip {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
     .hidden { display: none; }
   </style>
 </head>
@@ -309,6 +359,7 @@
       <div class="stats-bar">
         <div class="stat-pill">Rounds Played<strong id="stat-played">0</strong></div>
         <div class="stat-pill">Best Score<strong id="stat-best">--</strong></div>
+        <div class="stat-pill">Avg / Prompt<strong id="stat-avg">--</strong></div>
       </div>
       <ul class="rules">
         <li><strong>Go for Rarer Answers:</strong> Obscure, deep-cut answers earn way more points than obvious picks—aim for <strong>One in a Krillion</strong>!</li>
@@ -354,12 +405,38 @@
     </div>
 
     <div id="end-screen" class="hidden">
-      <div class="cute-tag">Round Summary</div>
-      <h1>Round Complete</h1>
-      <div id="total-score" class="total-score"></div>
-      <p style="font-size: 0.88rem; margin-bottom: 10px;">Tap any question below to view all valid answers from highest to lowest score.</p>
-      <div id="results-list"></div>
-      <button id="replay-btn" type="button" style="margin-top: 18px;">Play Another Round</button>
+      <div id="summary-view">
+        <div class="cute-tag">Round Summary</div>
+        <h1>Round Complete</h1>
+        <div id="total-score" class="total-score"></div>
+        <p style="font-size: 0.88rem; margin-bottom: 10px;">Tap any question below to view all valid answers from highest to lowest score.</p>
+        <div id="results-list"></div>
+        <button id="open-stats-btn" type="button" class="btn-lavender">Stats &amp; Focus Areas</button>
+        <button id="replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
+      </div>
+
+      <div id="stats-view" class="hidden">
+        <div class="cute-tag">Cumulative Progress</div>
+        <h1>Stats &amp; Focus Areas</h1>
+        <div class="stats-bar">
+          <div class="stat-pill">Rounds Played<strong id="cum-rounds">0</strong></div>
+          <div class="stat-pill">Total Points<strong id="cum-points">0</strong></div>
+          <div class="stat-pill">Avg / Prompt<strong id="cum-avg">--</strong></div>
+        </div>
+
+        <h2>Suggested Focus Areas</h2>
+        <div id="focus-areas-box" class="focus-card"></div>
+
+        <h2>Performance by Area</h2>
+        <div id="area-breakdown" class="area-list"></div>
+
+        <h2>Rarity &amp; Outcome Counts</h2>
+        <div id="tier-breakdown" class="tier-grid"></div>
+
+        <button id="back-to-summary-btn" type="button" class="btn-lavender">Back to Round Summary</button>
+        <button id="stats-replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
+        <button id="reset-stats-btn" type="button" class="btn-secondary">Reset Cumulative Stats</button>
+      </div>
     </div>
   </div>
 
@@ -368,11 +445,22 @@
     const ALIAS_MAP = {};
     const K_FACTS = {};
     const DEFAULT_K_FACT = "One in a Krillion fun fact: the rarest top-tier pick rewards digging past the most famous names into minor roles, deep cuts, or early works.";
+    const STORAGE_KEY = "lit_krillion_cumulative_v1";
+
+    const ROMAN_NUMERALS = new Set([
+      "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x",
+      "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx"
+    ]);
+
+    const INITIALS_UPPER = new Set([
+      "ee", "ts", "wb", "jm", "rk", "jd", "jb", "dh", "et", "wg", "mr", "mrs", "dr", "st"
+    ]);
 
     const STARTER_PACK = {
       prompts: [
         {
           question: "Name a novel written by Jane Austen.",
+          area: "Authors & Works",
           answers: {
             "pride and prejudice": 65,
             "sense and sensibility": 24,
@@ -386,6 +474,7 @@
         },
         {
           question: "Name a novel by George Orwell.",
+          area: "Authors & Works",
           answers: {
             "1984": 65,
             "animal farm": 54,
@@ -400,6 +489,7 @@
         },
         {
           question: "Name a novel by Ernest Hemingway.",
+          area: "Authors & Works",
           answers: {
             "the old man and the sea": 65,
             "for whom the bell tolls": 43,
@@ -415,6 +505,7 @@
         },
         {
           question: "Name a character from F. Scott Fitzgerald's 'The Great Gatsby'.",
+          area: "Characters & Figures",
           answers: {
             "jay gatsby": 64,
             "daisy buchanan": 55,
@@ -432,6 +523,7 @@
         },
         {
           question: "Name a character in 'The Handmaid's Tale' by Margaret Atwood.",
+          area: "Characters & Figures",
           answers: {
             "offred": 65,
             "aunt lydia": 59,
@@ -446,6 +538,7 @@
         },
         {
           question: "Name a character in Shakespeare's 'Macbeth'.",
+          area: "Characters & Figures",
           answers: {
             "macbeth": 65,
             "lady macbeth": 64,
@@ -480,6 +573,7 @@
         },
         {
           question: "Name a classic 20th-century author (pre-1985).",
+          area: "Authors & Poets",
           answers: {
             "ernest hemingway": 64,
             "george orwell": 64,
@@ -545,6 +639,32 @@
       return KRILLION_TIERS[KRILLION_TIERS.length - 1];
     }
 
+    function inferAreaFromPrompt(prompt) {
+      if (prompt && typeof prompt.area === "string" && prompt.area.trim()) {
+        return prompt.area.trim();
+      }
+      const q = ((prompt && prompt.question) || "").toLowerCase();
+      if (q.includes("character") || q.includes("pilgrim") || q.includes("crew member") || q.includes("figure")) {
+        return "Characters & Figures";
+      }
+      if (q.includes("poet") || q.includes("playwright") || q.includes("author")) {
+        return "Authors & Poets";
+      }
+      if (q.includes("play") || q.includes("tragedy")) {
+        return "Plays & Drama";
+      }
+      if (q.includes("set in") || q.includes("fictional island") || q.includes("city")) {
+        return "Settings & Places";
+      }
+      if (q.includes("featuring") || q.includes("centered on")) {
+        return "Themes & Motifs";
+      }
+      if (q.includes("pulitzer") || q.includes("booker") || q.includes("nobel") || q.includes("fable") || q.includes("epic poem")) {
+        return "Awards & Classics";
+      }
+      return "Authors & Works";
+    }
+
     function normalizeInput(str) {
       return String(str || "")
         .toLowerCase()
@@ -562,13 +682,16 @@
       const lower = key.toLowerCase();
       if (DISPLAY_LABELS[key]) return DISPLAY_LABELS[key];
       if (DISPLAY_LABELS[lower]) return DISPLAY_LABELS[lower];
+      const smallWords = new Set(["and", "of", "the", "in", "on", "at", "to", "for", "a", "an", "or"]);
       return key
         .split(" ")
         .filter(Boolean)
         .map(function(word, idx) {
-          const smallWords = ["and", "of", "the", "in", "on", "at", "to", "for", "a", "an", "or"];
-          if (idx > 0 && smallWords.indexOf(word) !== -1) return word;
-          return word.charAt(0).toUpperCase() + word.slice(1);
+          const wLower = word.toLowerCase();
+          if (ROMAN_NUMERALS.has(wLower)) return wLower.toUpperCase();
+          if (INITIALS_UPPER.has(wLower)) return wLower.toUpperCase();
+          if (idx > 0 && smallWords.has(wLower)) return wLower;
+          return wLower.charAt(0).toUpperCase() + wLower.slice(1);
         })
         .join(" ");
     }
@@ -697,7 +820,11 @@
 
       const rebuilt = {};
       for (const item of items) rebuilt[item.key] = item.rarity;
-      return { question: rawPrompt.question, answers: rebuilt };
+      const cleaned = { question: rawPrompt.question, answers: rebuilt };
+      if (typeof rawPrompt.area === "string" && rawPrompt.area.trim()) {
+        cleaned.area = rawPrompt.area.trim();
+      }
+      return cleaned;
     }
 
     let activePromptPool = [];
@@ -799,11 +926,89 @@
       return { matchedKey: best.key, rarity: best.rarity, pts: tier.pts, tierLabel: tier.label, isExact: false };
     }
 
+    function createDefaultCumulativeStats() {
+      return {
+        roundsPlayed: 0,
+        bestScore: null,
+        totalPoints: 0,
+        totalPrompts: 0,
+        tiers: {
+          "One in a Krillion": 0,
+          "Deep Cut": 0,
+          "Rare": 0,
+          "Schooler": 0,
+          "Plankton": 0,
+          "Skipped": 0,
+          "Time's up": 0
+        },
+        areas: {}
+      };
+    }
+
+    function loadCumulativeStats() {
+      const base = createDefaultCumulativeStats();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return base;
+        return {
+          roundsPlayed: typeof parsed.roundsPlayed === "number" ? parsed.roundsPlayed : 0,
+          bestScore: typeof parsed.bestScore === "number" ? parsed.bestScore : null,
+          totalPoints: typeof parsed.totalPoints === "number" ? parsed.totalPoints : 0,
+          totalPrompts: typeof parsed.totalPrompts === "number" ? parsed.totalPrompts : 0,
+          tiers: Object.assign({}, base.tiers, parsed.tiers || {}),
+          areas: parsed.areas && typeof parsed.areas === "object" ? parsed.areas : {}
+        };
+      } catch (err) {
+        return base;
+      }
+    }
+
+    function saveCumulativeStats(stats) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch (err) {
+        // Ignore storage quota or privacy mode errors
+      }
+    }
+
+    let cumulativeStats = loadCumulativeStats();
+
+    function recordRoundInCumulativeStats(results, totalPts) {
+      cumulativeStats.roundsPlayed += 1;
+      if (cumulativeStats.bestScore === null || totalPts > cumulativeStats.bestScore) {
+        cumulativeStats.bestScore = totalPts;
+      }
+      cumulativeStats.totalPoints += totalPts;
+      cumulativeStats.totalPrompts += results.length;
+
+      for (const item of results) {
+        const tierKey = item.tierLabel;
+        cumulativeStats.tiers[tierKey] = (cumulativeStats.tiers[tierKey] || 0) + 1;
+
+        const areaName = inferAreaFromPrompt(item.prompt);
+        if (!cumulativeStats.areas[areaName]) {
+          cumulativeStats.areas[areaName] = {
+            promptsCount: 0,
+            pointsSum: 0,
+            lowOrZeroCount: 0
+          };
+        }
+        const aStat = cumulativeStats.areas[areaName];
+        aStat.promptsCount += 1;
+        aStat.pointsSum += item.pts;
+        if (item.pts <= 10) {
+          aStat.lowOrZeroCount += 1;
+        }
+      }
+
+      saveCumulativeStats(cumulativeStats);
+    }
+
     const ROUNDS_PER_GAME = 7;
     const SECONDS_PER_PROMPT = 25;
 
-    let roundsPlayed = 0;
-    let bestScore = null;
     let roundPrompts = [];
     let currentIndex = 0;
     let roundResults = [];
@@ -815,8 +1020,11 @@
     const startScreen = document.getElementById("start-screen");
     const gameScreen = document.getElementById("game-screen");
     const endScreen = document.getElementById("end-screen");
+    const summaryView = document.getElementById("summary-view");
+    const statsView = document.getElementById("stats-view");
     const statPlayed = document.getElementById("stat-played");
     const statBest = document.getElementById("stat-best");
+    const statAvg = document.getElementById("stat-avg");
     const progressEl = document.getElementById("progress");
     const liveScoreEl = document.getElementById("live-score");
     const timerEl = document.getElementById("timer");
@@ -837,10 +1045,131 @@
     const nextBtn = document.getElementById("next-btn");
     const totalScoreEl = document.getElementById("total-score");
     const resultsListEl = document.getElementById("results-list");
+    const openStatsBtn = document.getElementById("open-stats-btn");
+    const backToSummaryBtn = document.getElementById("back-to-summary-btn");
+    const resetStatsBtn = document.getElementById("reset-stats-btn");
+    const cumRoundsEl = document.getElementById("cum-rounds");
+    const cumPointsEl = document.getElementById("cum-points");
+    const cumAvgEl = document.getElementById("cum-avg");
+    const focusAreasBox = document.getElementById("focus-areas-box");
+    const areaBreakdownEl = document.getElementById("area-breakdown");
+    const tierBreakdownEl = document.getElementById("tier-breakdown");
 
     function updateStartStats() {
-      statPlayed.textContent = String(roundsPlayed);
-      statBest.textContent = bestScore === null ? "--" : String(bestScore);
+      statPlayed.textContent = String(cumulativeStats.roundsPlayed);
+      statBest.textContent = cumulativeStats.bestScore === null ? "--" : String(cumulativeStats.bestScore);
+      if (cumulativeStats.totalPrompts > 0) {
+        const avg = (cumulativeStats.totalPoints / cumulativeStats.totalPrompts).toFixed(1);
+        statAvg.textContent = avg + " pts";
+      } else {
+        statAvg.textContent = "--";
+      }
+    }
+
+    function renderStatsView() {
+      cumRoundsEl.textContent = String(cumulativeStats.roundsPlayed);
+      cumPointsEl.textContent = String(cumulativeStats.totalPoints);
+      if (cumulativeStats.totalPrompts > 0) {
+        cumAvgEl.textContent = (cumulativeStats.totalPoints / cumulativeStats.totalPrompts).toFixed(1) + " pts";
+      } else {
+        cumAvgEl.textContent = "--";
+      }
+
+      const areaEntries = Object.entries(cumulativeStats.areas || {})
+        .filter(function(entry) { return entry[1] && entry[1].promptsCount > 0; })
+        .map(function(entry) {
+          const name = entry[0];
+          const data = entry[1];
+          return {
+            name: name,
+            count: data.promptsCount,
+            avg: data.pointsSum / data.promptsCount,
+            lowOrZeroCount: data.lowOrZeroCount || 0
+          };
+        })
+        .sort(function(a, b) {
+          if (a.avg !== b.avg) return a.avg - b.avg;
+          return b.count - a.count;
+        });
+
+      const eligibleForFocus = areaEntries.filter(function(a) { return a.count >= 2; });
+      if (eligibleForFocus.length === 0) {
+        focusAreasBox.innerHTML =
+          "<strong>Keep playing!</strong> Once you answer at least 2 prompts in an area, we will highlight your lowest-average categories here with targeted tips.";
+      } else {
+        const topFocus = eligibleForFocus.slice(0, 2);
+        const lines = topFocus.map(function(item) {
+          const tip =
+            item.lowOrZeroCount > 0
+              ? "You've had " + item.lowOrZeroCount + " Plankton/skip/timeout pick(s) here—check the ranked answers after rounds to spot deep cuts."
+              : "Solid base—try aiming past Schooler/Rare picks to grab more Deep Cut or One in a Krillion answers.";
+          return "<div><strong>" + item.name + "</strong> (avg " + item.avg.toFixed(1) + " pts across " + item.count + " prompts): " + tip + "</div>";
+        });
+        focusAreasBox.innerHTML = lines.join('<div style="height:8px;"></div>');
+      }
+
+      areaBreakdownEl.innerHTML = "";
+      if (areaEntries.length === 0) {
+        areaBreakdownEl.innerHTML = '<div class="area-row"><span class="area-sub">No area data recorded yet.</span></div>';
+      } else {
+        areaEntries.forEach(function(item) {
+          const row = document.createElement("div");
+          row.className = "area-row";
+
+          const left = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "area-name";
+          title.textContent = item.name;
+
+          const sub = document.createElement("div");
+          sub.className = "area-sub";
+          sub.textContent = item.count + " prompt(s) played • " + item.lowOrZeroCount + " Plankton / 0-pt";
+
+          left.appendChild(title);
+          left.appendChild(sub);
+
+          const badge = document.createElement("span");
+          badge.className = "badge " + (item.avg >= 45 ? "good" : "bad");
+          badge.textContent = item.avg.toFixed(1) + " avg";
+
+          row.appendChild(left);
+          row.appendChild(badge);
+          areaBreakdownEl.appendChild(row);
+        });
+      }
+
+      tierBreakdownEl.innerHTML = "";
+      const orderedTiers = [
+        "One in a Krillion",
+        "Deep Cut",
+        "Rare",
+        "Schooler",
+        "Plankton",
+        "Skipped",
+        "Time's up"
+      ];
+      orderedTiers.forEach(function(tLabel) {
+        const chip = document.createElement("div");
+        chip.className = "tier-chip";
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = tLabel;
+        const valStrong = document.createElement("strong");
+        valStrong.textContent = String((cumulativeStats.tiers && cumulativeStats.tiers[tLabel]) || 0);
+        chip.appendChild(labelSpan);
+        chip.appendChild(valStrong);
+        tierBreakdownEl.appendChild(chip);
+      });
+    }
+
+    function showSummaryView() {
+      statsView.classList.add("hidden");
+      summaryView.classList.remove("hidden");
+    }
+
+    function showStatsView() {
+      renderStatsView();
+      summaryView.classList.add("hidden");
+      statsView.classList.remove("hidden");
     }
 
     function getCurrentTotalScore() {
@@ -959,10 +1288,10 @@
       clearTimer();
       gameScreen.classList.add("hidden");
       endScreen.classList.remove("hidden");
+      showSummaryView();
 
       const totalPts = getCurrentTotalScore();
-      roundsPlayed += 1;
-      if (bestScore === null || totalPts > bestScore) bestScore = totalPts;
+      recordRoundInCumulativeStats(roundResults, totalPts);
       updateStartStats();
 
       totalScoreEl.textContent = "Final Score: " + totalPts + " pts";
@@ -986,9 +1315,10 @@
         ansLine.style.marginTop = "3px";
         ansLine.textContent = "Your answer: " + (item.userAnswer || "(none)");
 
+        const areaName = inferAreaFromPrompt(item.prompt);
         const metaLine = document.createElement("div");
         metaLine.className = "result-meta";
-        metaLine.textContent = item.tierLabel + " • Tap to view ranked answers";
+        metaLine.textContent = areaName + " • " + item.tierLabel + " • Tap to view ranked answers";
 
         left.appendChild(qTitle);
         left.appendChild(ansLine);
@@ -1148,7 +1478,7 @@
 
     nextBtn.addEventListener("click", goToNextPrompt);
 
-    document.getElementById("start-btn").addEventListener("click", function() {
+    function startNewRound() {
       roundPrompts = pickRandomPrompts(ROUNDS_PER_GAME);
       currentIndex = 0;
       roundResults = [];
@@ -1156,15 +1486,22 @@
       endScreen.classList.add("hidden");
       gameScreen.classList.remove("hidden");
       loadPrompt();
-    });
+    }
 
-    document.getElementById("replay-btn").addEventListener("click", function() {
-      roundPrompts = pickRandomPrompts(ROUNDS_PER_GAME);
-      currentIndex = 0;
-      roundResults = [];
-      endScreen.classList.add("hidden");
-      gameScreen.classList.remove("hidden");
-      loadPrompt();
+    document.getElementById("start-btn").addEventListener("click", startNewRound);
+    document.getElementById("replay-btn").addEventListener("click", startNewRound);
+    document.getElementById("stats-replay-btn").addEventListener("click", startNewRound);
+    openStatsBtn.addEventListener("click", showStatsView);
+    backToSummaryBtn.addEventListener("click", showSummaryView);
+
+    resetStatsBtn.addEventListener("click", function() {
+      if (!window.confirm("Reset all saved rounds, points, area averages, and focus area stats?")) {
+        return;
+      }
+      cumulativeStats = createDefaultCumulativeStats();
+      saveCumulativeStats(cumulativeStats);
+      updateStartStats();
+      renderStatsView();
     });
 
     const AUTO_PACK_URLS = [
