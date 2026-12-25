@@ -326,7 +326,7 @@
       <div class="upload-box">
         <label for="json-upload" style="font-weight: 700; display: block;">Upload Question Pack (.json)</label>
         <input type="file" id="json-upload" accept=".json,application/json" style="margin-top: 6px; width: 100%;" />
-        <div id="upload-status" class="upload-status">Using built-in starter pack (or auto-loading prompts.json if served).</div>
+        <div id="upload-status" class="upload-status">Using built-in starter pack (or auto-loading repository JSON if served).</div>
       </div>
     </div>
 
@@ -1193,15 +1193,31 @@
       loadPrompt();
     });
 
-    applyQuestionPack(STARTER_PACK, "starter pack");
-    if (window.location.protocol !== "file:") {
-      fetch("./prompts.json")
-        .then(function(res) { return res.ok ? res.json() : null; })
-        .then(function(data) {
-          if (data) applyQuestionPack(data, "prompts.json");
-        })
-        .catch(function() {});
+    const AUTO_PACK_URLS = [
+      "./gemini-code-1798168255354_2.json",
+      "./prompts.json"
+    ];
+
+    async function autoLoadRepoPack() {
+      if (window.location.protocol === "file:") return;
+      for (const url of AUTO_PACK_URLS) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data) {
+            const cleanName = url.replace(/^\.\//, "");
+            applyQuestionPack(data, cleanName);
+            return;
+          }
+        } catch (err) {
+          // Try the next candidate filename if present
+        }
+      }
     }
+
+    applyQuestionPack(STARTER_PACK, "starter pack");
+    autoLoadRepoPack();
     updateStartStats();
   </script>
 </body>
