@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classic Literature Krillion</title>
+  <style>
+    :root {
+      --bg: #fff6f9;
+      --bg-alt: #f7f2ff;
+      --card: #ffffff;
+      --text: #3b2d38;
+      --muted: #7c6676;
+      --accent: #e06d95;
+      --accent-hover: #c9557e;
+      --accent-soft: #ffe6ef;
+      --lavender-soft: #f1ebff;
+      --mint-soft: #e6faf2;
+      --mint-text: #257a5b;
+      --danger: #d14963;
+      --warn-bg: #fff8e7;
+      --warn-border: #f2d59b;
+      --border: #f3dbe5;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, #ffeaf2 0%, transparent 45%),
+        radial-gradient(circle at bottom right, #efeaff 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 18px;
+    }
+    .container {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      max-width: 630px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: 0 12px 30px rgba(224, 109, 149, 0.12);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -0.4px; }
+    .cute-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    p { color: var(--muted); line-height: 1.55; margin: 0 0 18px; }
+    .stats-bar { display: flex; gap: 12px; margin-bottom: 18px; }
+    .stat-pill {
+      flex: 1;
+      background: var(--bg-alt);
+      border: 1.5px solid #e7dcfb;
+      padding: 11px 12px;
+      border-radius: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-top: 3px;
+    }
+    .rules {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      padding: 15px 18px;
+      border-radius: 18px;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      list-style-position: inside;
+    }
+    .rules li { margin-bottom: 7px; }
+    .rules li:last-child { margin-bottom: 0; }
+    .upload-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1.5px dashed var(--border);
+      font-size: 0.88rem;
+    }
+    .upload-status {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    button {
+      background: linear-gradient(135deg, #eb7ca3, var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 6px 16px rgba(224, 109, 149, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    button:hover:not(:disabled) { filter: brightness(0.97); transform: translateY(-1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      box-shadow: none;
+      margin-top: 8px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .hud-right { display: flex; align-items: center; gap: 8px; }
+    .live-score-pill {
+      background: var(--lavender-soft);
+      color: #55348f;
+      border: 1.5px solid #d8c8fa;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-score-pill.bump { animation: scoreBump 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes scoreBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.1); background: #e3d6ff; }
+      100% { transform: scale(1); }
+    }
+    .timer {
+      background: var(--mint-soft);
+      color: var(--mint-text);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid #c6f0df;
+    }
+    .timer.low { background: #ffe8ee; color: var(--danger); border-color: #ffc5d3; }
+    .prompt-box {
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.42;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      padding: 16px 18px;
+      border-radius: 18px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      outline: none;
+      color: var(--text);
+      background: #fffdfd;
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(224, 109, 149, 0.14);
+    }
+    .feedback {
+      min-height: 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--danger);
+      margin-bottom: 10px;
+    }
+    .dym-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dym-actions { display: flex; gap: 8px; }
+    .dym-confirm { width: auto; flex: 1; padding: 8px 12px; font-size: 0.88rem; }
+    .dym-cancel { width: auto; padding: 8px 12px; font-size: 0.88rem; margin-top: 0; }
+    .instant-reveal {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--bg-alt);
+      border: 2px solid #decdfb;
+    }
+    .instant-reveal.pop { animation: revealPop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+    .instant-reveal.krillion-glow {
+      background: linear-gradient(135deg, #fff0f7, #f3ebff, #fff9e6);
+      border-color: #e06d95;
+    }
+    @keyframes revealPop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .reveal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .reveal-tier {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    .reveal-pts { font-size: 1.35rem; font-weight: 800; color: var(--mint-text); font-variant-numeric: tabular-nums; }
+    .reveal-pts.zero { color: var(--danger); }
+    .reveal-sub { font-size: 0.9rem; color: var(--text); font-weight: 600; }
+    .hint { font-size: 0.84rem; color: var(--muted); margin-top: 12px; text-align: center; }
+    .result-item { border-bottom: 1.5px solid var(--border); }
+    .result-item:last-child { border-bottom: none; }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px;
+      font-size: 0.95rem;
+      gap: 12px;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+    .result-row:hover { background: var(--bg); }
+    .result-meta { font-size: 0.78rem; color: var(--accent-hover); font-weight: 700; margin-top: 4px; }
+    .ranked-panel {
+      display: none;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+    }
+    .ranked-panel.open { display: block; }
+    .ranked-title {
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .ranked-grid { display: flex; flex-direction: column; gap: 5px; max-height: 220px; overflow-y: auto; }
+    .ranked-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      gap: 8px;
+    }
+    .ranked-entry.picked { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .ranked-entry.krillion-top { border-color: #d6c3ff; background: var(--lavender-soft); }
+    .ranked-tier-tag { font-size: 0.74rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .ranked-pts { font-weight: 700; color: var(--accent-hover); margin-left: 8px; white-space: nowrap; }
+    .krillion-fact {
+      margin: 2px 0 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #fffdf5;
+      border: 1px dashed #e6c688;
+      color: #5a4654;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .badge { font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 0.83rem; white-space: nowrap; }
+    .good { background: var(--mint-soft); color: var(--mint-text); }
+    .bad { background: #ffe8ee; color: var(--danger); }
+    .total-score {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 18px 0;
+      padding: 15px;
+      background: var(--bg-alt);
+      border: 1.5px solid #e7dcfb;
+      border-radius: 18px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="start-screen">
+      <div class="cute-tag">Literature Trivia • Highest Score Wins</div>
+      <h1>Classic Literature Krillion</h1>
+      <p>Play with the starter questions or upload a <strong>prompts.json</strong> file so you can edit and expand your bank easily.</p>
+      <div class="stats-bar">
+        <div class="stat-pill">Rounds Played<strong id="stat-played">0</strong></div>
+        <div class="stat-pill">Best Score<strong id="stat-best">--</strong></div>
+      </div>
+      <ul class="rules">
+        <li><strong>Go for Rarer Answers:</strong> Obscure, deep-cut answers earn way more points than obvious picks—aim for <strong>One in a Krillion</strong>!</li>
+        <li><strong>Beat the Clock:</strong> Submit a valid answer before the timer runs out, and tap any question at the end to see the full ranking and trivia notes.</li>
+      </ul>
+      <button id="start-btn" type="button">Start Round</button>
+
+      <div class="upload-box">
+        <label for="json-upload" style="font-weight: 700; display: block;">Upload Question Pack (.json)</label>
+        <input type="file" id="json-upload" accept=".json,application/json" style="margin-top: 6px; width: 100%;" />
+        <div id="upload-status" class="upload-status">Using built-in starter pack (or auto-loading prompts.json if served).</div>
+      </div>
+    </div>
+
+    <div id="game-screen" class="hidden">
+      <div class="hud">
+        <span id="progress">Prompt 1 of 7</span>
+        <div class="hud-right">
+          <span id="live-score" class="live-score-pill">Total: 0 pts</span>
+          <span id="timer" class="timer">25s</span>
+        </div>
+      </div>
+      <div id="prompt-text" class="prompt-box"></div>
+      <form id="answer-form">
+        <input type="text" id="answer-input" placeholder="Type your answer..." autocomplete="off" />
+        <div id="feedback-msg" class="feedback"></div>
+        <div id="dym-box" class="dym-box hidden">
+          <div id="dym-text" style="font-weight: 600;"></div>
+          <div class="dym-actions">
+            <button id="dym-yes-btn" type="button" class="dym-confirm">Accept (Enter)</button>
+            <button id="dym-no-btn" type="button" class="btn-secondary dym-cancel">Keep Typing</button>
+          </div>
+        </div>
+        <button id="submit-btn" type="submit">Submit Answer</button>
+        <button id="giveup-btn" type="button" class="btn-secondary">Skip / Take 0 pts</button>
+      </form>
+
+      <div id="instant-reveal" class="instant-reveal hidden" aria-live="polite">
+        <div class="reveal-top">
+          <span id="reveal-tier" class="reveal-tier">One in a Krillion</span>
+          <span id="reveal-pts" class="reveal-pts">+100 pts</span>
+        </div>
+        <div id="reveal-sub" class="reveal-sub"></div>
+        <button id="next-btn" type="button" style="margin-top: 12px;">Next Prompt (Enter)</button>
+      </div>
+
+      <div class="hint">Capitalization and leading words like "The" don't matter; press Enter or click to continue.</div>
+    </div>
+
+    <div id="end-screen" class="hidden">
+      <div class="cute-tag">Round Summary</div>
+      <h1>Round Complete</h1>
+      <div id="total-score" class="total-score"></div>
+      <p style="font-size: 0.88rem; margin-bottom: 10px;">Tap any question below to view all valid answers from highest to lowest score.</p>
+      <div id="results-list"></div>
+      <button id="replay-btn" type="button" style="margin-top: 18px;">Play Another Round</button>
+    </div>
+  </div>
+
+  <script>
+    const DISPLAY_LABELS = {};
+    const ALIAS_MAP = {};
+    const K_FACTS = {};
+    const DEFAULT_K_FACT = "One in a Krillion fun fact: the rarest top-tier pick rewards digging past the most famous names into minor roles, deep cuts, or early works.";
+
+    const STARTER_PACK = {
+      prompts: [
+        {
+          question: "Name a novel written by Jane Austen.",
+          answers: {
+            "pride and prejudice": 65,
+            "sense and sensibility": 24,
+            "emma": 22,
+            "persuasion": 11,
+            "mansfield park": 8,
+            "northanger abbey": 6,
+            "lady susan": 2,
+            "the watsons": 1
+          }
+        },
+        {
+          question: "Name a novel by George Orwell.",
+          answers: {
+            "1984": 65,
+            "animal farm": 54,
+            "homage to catalonia": 11,
+            "down and out in paris and london": 9,
+            "burmese days": 5,
+            "keep the aspidistra flying": 3,
+            "coming up for air": 2,
+            "a clergymans daughter": 1,
+            "the road to wigan pier": 1
+          }
+        },
+        {
+          question: "Name a novel by Ernest Hemingway.",
+          answers: {
+            "the old man and the sea": 65,
+            "for whom the bell tolls": 43,
+            "a farewell to arms": 41,
+            "the sun also rises": 38,
+            "a moveable feast": 16,
+            "to have and have not": 9,
+            "islands in the stream": 5,
+            "across the river and into the trees": 3,
+            "the torrents of spring": 1,
+            "green hills of africa": 1
+          }
+        },
+        {
+          question: "Name a character from F. Scott Fitzgerald's 'The Great Gatsby'.",
+          answers: {
+            "jay gatsby": 64,
+            "daisy buchanan": 55,
+            "nick carraway": 51,
+            "tom buchanan": 42,
+            "jordan baker": 29,
+            "myrtle wilson": 24,
+            "george wilson": 19,
+            "meyer wolfsheim": 9,
+            "owl eyes": 7,
+            "klipspringer": 4,
+            "dan cody": 3,
+            "catherine": 1
+          }
+        },
+        {
+          question: "Name a character in 'The Handmaid's Tale' by Margaret Atwood.",
+          answers: {
+            "offred": 65,
+            "aunt lydia": 59,
+            "serena joy": 56,
+            "moira": 54,
+            "fred waterford": 44,
+            "nick blaine": 42,
+            "luke": 39,
+            "ofglen": 38,
+            "cora": 1
+          }
+        },
+        {
+          question: "Name a character in Shakespeare's 'Macbeth'.",
+          answers: {
+            "macbeth": 65,
+            "lady macbeth": 64,
+            "banquo": 54,
+            "macduff": 48,
+            "the three witches": 42,
+            "king duncan": 38,
+            "malcolm": 29,
+            "the porter": 24,
+            "donalbain": 22,
+            "hecate": 21,
+            "lady macduff": 19,
+            "fleance": 16,
+            "apparitions": 15,
+            "lennox": 15,
+            "ross": 14,
+            "siward": 14,
+            "angus": 13,
+            "first murderer": 13,
+            "menteith": 12,
+            "young siward": 12,
+            "caithness": 11,
+            "the doctor": 11,
+            "second murderer": 11,
+            "macduffs son": 10,
+            "old man": 10,
+            "gentlewoman": 9,
+            "third murderer": 9,
+            "seyton": 8,
+            "macbeth attendants messengers and servants": 1
+          }
+        },
+        {
+          question: "Name a classic 20th-century author (pre-1985).",
+          answers: {
+            "ernest hemingway": 64,
+            "george orwell": 64,
+            "f scott fitzgerald": 62,
+            "virginia woolf": 61,
+            "john steinbeck": 61,
+            "franz kafka": 60,
+            "william faulkner": 59,
+            "toni morrison": 58,
+            "albert camus": 56,
+            "j d salinger": 55,
+            "gabriel garcia marquez": 54,
+            "kurt vonnegut": 54,
+            "ray bradbury": 52,
+            "margaret atwood": 51,
+            "chinua achebe": 49,
+            "ursula k le guin": 48,
+            "samuel beckett": 46,
+            "d h lawrence": 42,
+            "gertrude stein": 34,
+            "somerset maugham": 24,
+            "j b priestley": 14,
+            "georg buchner": 1
+          }
+        }
+      ],
+      aliases: {
+        "jay gatsby": ["gatsby"],
+        "daisy buchanan": ["daisy"],
+        "nick carraway": ["nick"],
+        "tom buchanan": ["tom"],
+        "offred": ["june osborne", "june"],
+        "nick blaine": ["nick"],
+        "king duncan": ["duncan"]
+      },
+      displayLabels: {
+        "nick carraway": "Nick Carraway",
+        "nick blaine": "Nick Blaine"
+      },
+      kFacts: {
+        "the watsons": "Austen left this novel unfinished around the time a character complains of a headache at a ball.",
+        "a clergymans daughter": "Orwell wrote a chapter in the style of a Shakespearean play to show his protagonist losing her grip on reality.",
+        "the torrents of spring": "Hemingway dashed this off quickly as a satirical parody that also helped free him from his previous publisher.",
+        "catherine": "Catherine is Myrtle Wilson's sister, showing up in New York party scenes in 'The Great Gatsby'.",
+        "cora": "Cora works as a Martha in the Commander's household in 'The Handmaid's Tale'.",
+        "macbeth attendants messengers and servants": "Minor court attendants, messengers, and servants carry urgent dispatches and omens throughout 'Macbeth'.",
+        "georg buchner": "Büchner wrote radical, modern-feeling plays in his early twenties before dying of typhus at age 23."
+      }
+    };
+
+    const KRILLION_TIERS = [
+      { maxRarity: 5, pts: 100, label: "One in a Krillion" },
+      { maxRarity: 16, pts: 85, label: "Deep Cut" },
+      { maxRarity: 34, pts: 60, label: "Rare" },
+      { maxRarity: 52, pts: 30, label: "Schooler" },
+      { maxRarity: Infinity, pts: 10, label: "Plankton" }
+    ];
+
+    function getTierForRarity(rarityValue) {
+      for (const tier of KRILLION_TIERS) {
+        if (rarityValue <= tier.maxRarity) return tier;
+      }
+      return KRILLION_TIERS[KRILLION_TIERS.length - 1];
+    }
+
+    function normalizeInput(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .replace(/^(the|a|an)\s+/i, "")
+        .trim();
+    }
+
+    function formatAnswerLabel(key) {
+      if (!key) return "";
+      const lower = key.toLowerCase();
+      if (DISPLAY_LABELS[key]) return DISPLAY_LABELS[key];
+      if (DISPLAY_LABELS[lower]) return DISPLAY_LABELS[lower];
+      return key
+        .split(" ")
+        .filter(Boolean)
+        .map(function(word, idx) {
+          const smallWords = ["and", "of", "the", "in", "on", "at", "to", "for", "a", "an", "or"];
+          if (idx > 0 && smallWords.indexOf(word) !== -1) return word;
+          return word.charAt(0).toUpperCase() + word.slice(1);
+        })
+        .join(" ");
+    }
+
+    function expandAcceptableForms(key, prompt) {
+      const baseNorm = normalizeInput(key);
+      const forms = new Set();
+      if (baseNorm) forms.add(baseNorm);
+
+      const questionText = (prompt && prompt.question) ? prompt.question.toLowerCase() : "";
+      const isCharacterPrompt =
+        questionText.includes("character") ||
+        questionText.includes("pilgrim") ||
+        questionText.includes("crew member") ||
+        questionText.includes("figure");
+      const isAuthorPrompt =
+        questionText.includes("author") ||
+        questionText.includes("poet") ||
+        questionText.includes("playwright") ||
+        questionText.includes("philosopher");
+
+      const parts = baseNorm.split(" ").filter(Boolean);
+      const titles = new Set([
+        "mr", "mrs", "ms", "miss", "dr", "lady", "lord", "sir", "captain",
+        "king", "queen", "prince", "princess", "count", "saint", "st",
+        "father", "mother", "aunt", "uncle", "elder", "professor", "general",
+        "colonel", "inspector", "brother", "sister", "judge", "reverend",
+        "bishop", "abbe", "madame", "monseigneur", "d"
+      ]);
+      const genericRoles = new Set([
+        "witches", "witch", "servants", "servant", "messengers", "messenger",
+        "attendants", "attendant", "murderer", "murderers", "man", "woman",
+        "son", "daughter", "wife", "husband", "ghost", "spirit"
+      ]);
+
+      if (isCharacterPrompt && parts.length > 1) {
+        const firstWord = parts[0];
+        if (!titles.has(firstWord) && firstWord.length >= 2) {
+          forms.add(firstWord);
+        } else if (parts.length > 2 && !titles.has(parts[1])) {
+          forms.add(parts[1]);
+        }
+
+        const lastNameCounts = new Map();
+        for (const candidateKey of Object.keys((prompt && prompt.answers) || {})) {
+          const candWords = normalizeInput(candidateKey).split(" ").filter(Boolean);
+          if (candWords.length > 1) {
+            const candLast = candWords[candWords.length - 1];
+            lastNameCounts.set(candLast, (lastNameCounts.get(candLast) || 0) + 1);
+          }
+        }
+
+        const lastWord = parts[parts.length - 1];
+        if (
+          !titles.has(lastWord) &&
+          !genericRoles.has(lastWord) &&
+          lastWord.length >= 2 &&
+          (lastNameCounts.get(lastWord) || 0) === 1
+        ) {
+          forms.add(lastWord);
+        }
+      }
+
+      if (isAuthorPrompt && parts.length > 1) {
+        const lastWord = parts[parts.length - 1];
+        if (lastWord.length >= 2) {
+          forms.add(lastWord);
+        }
+      }
+
+      const keyAliases = ALIAS_MAP[key] || ALIAS_MAP[baseNorm] || [];
+      for (const alias of keyAliases) {
+        const normAlias = normalizeInput(alias);
+        if (normAlias) forms.add(normAlias);
+      }
+
+      return Array.from(forms);
+    }
+
+    function getUnambiguousFormsMap(prompt) {
+      const answers = (prompt && prompt.answers) || {};
+      const formOwners = new Map();
+      const rawByKey = new Map();
+
+      for (const key of Object.keys(answers)) {
+        const forms = expandAcceptableForms(key, prompt);
+        rawByKey.set(key, forms);
+        for (const form of forms) {
+          if (!formOwners.has(form)) formOwners.set(form, new Set());
+          formOwners.get(form).add(key);
+        }
+      }
+
+      const unambiguousByKey = new Map();
+      for (const [key, forms] of rawByKey.entries()) {
+        const allowed = [];
+        for (const form of forms) {
+          const owners = formOwners.get(form);
+          if (owners && owners.size === 1 && owners.has(key)) {
+            allowed.push(form);
+          }
+        }
+        unambiguousByKey.set(key, allowed);
+      }
+      return unambiguousByKey;
+    }
+
+    function sanitizeAndValidatePrompt(rawPrompt) {
+      const entries = Object.entries((rawPrompt && rawPrompt.answers) || {});
+      if (entries.length < 5) return null;
+
+      const byLabel = new Map();
+      for (const [key, rarity] of entries) {
+        const label = formatAnswerLabel(key).toLowerCase();
+        const safeRarity = typeof rarity === "number" && !Number.isNaN(rarity) ? rarity : 60;
+        if (!byLabel.has(label) || safeRarity < byLabel.get(label).rarity) {
+          byLabel.set(label, { key, rarity: safeRarity });
+        }
+      }
+      if (byLabel.size < 5) return null;
+
+      const items = Array.from(byLabel.values()).sort(function(a, b) {
+        if (a.rarity !== b.rarity) return a.rarity - b.rarity;
+        return a.key.localeCompare(b.key);
+      });
+
+      const rebuilt = {};
+      for (const item of items) rebuilt[item.key] = item.rarity;
+      return { question: rawPrompt.question, answers: rebuilt };
+    }
+
+    let activePromptPool = [];
+
+    function applyQuestionPack(pack, sourceLabel) {
+      const normalizedPack = Array.isArray(pack) ? { prompts: pack } : pack;
+      if (!normalizedPack || !Array.isArray(normalizedPack.prompts)) {
+        document.getElementById("upload-status").textContent =
+          "Invalid pack: expected { \"prompts\": [...] } or a [...] array.";
+        return;
+      }
+      if (normalizedPack.aliases && typeof normalizedPack.aliases === "object") {
+        Object.assign(ALIAS_MAP, normalizedPack.aliases);
+      }
+      if (normalizedPack.displayLabels && typeof normalizedPack.displayLabels === "object") {
+        Object.assign(DISPLAY_LABELS, normalizedPack.displayLabels);
+      }
+      if (normalizedPack.kFacts && typeof normalizedPack.kFacts === "object") {
+        Object.assign(K_FACTS, normalizedPack.kFacts);
+      }
+      const flatPrompts = normalizedPack.prompts.flat(Infinity);
+      const cleanedList = [];
+      for (const raw of flatPrompts) {
+        const cleaned = sanitizeAndValidatePrompt(raw);
+        if (cleaned) cleanedList.push(cleaned);
+      }
+      if (cleanedList.length === 0) {
+        document.getElementById("upload-status").textContent =
+          "No valid prompts (each needs at least 5 distinct answers).";
+        return;
+      }
+      activePromptPool = cleanedList;
+      document.getElementById("upload-status").textContent =
+        "Loaded " + cleanedList.length + " prompt(s) from " + sourceLabel + ".";
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length;
+      const n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, function() { return new Array(n + 1).fill(0); });
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function findBestMatch(rawQuery, prompt) {
+      const normQuery = normalizeInput(rawQuery);
+      if (!normQuery) return null;
+
+      const unambiguousMap = getUnambiguousFormsMap(prompt);
+      const candidates = [];
+      for (const [key, rarity] of Object.entries(prompt.answers || {})) {
+        const forms = unambiguousMap.get(key) || [];
+        for (const form of forms) {
+          candidates.push({ key, normForm: form, rarity });
+        }
+      }
+
+      for (const item of candidates) {
+        if (item.normForm === normQuery) {
+          const tier = getTierForRarity(item.rarity);
+          return { matchedKey: item.key, rarity: item.rarity, pts: tier.pts, tierLabel: tier.label, isExact: true };
+        }
+      }
+
+      let best = null;
+      let bestScore = Infinity;
+      for (const item of candidates) {
+        if (!item.normForm) continue;
+        const dist = levenshtein(normQuery, item.normForm);
+        const maxLen = Math.max(normQuery.length, item.normForm.length);
+        const ratio = maxLen > 0 ? dist / maxLen : 1;
+        let maxDist = 1;
+        if (maxLen >= 5 && maxLen <= 8) maxDist = 2;
+        else if (maxLen >= 9 && maxLen <= 14) maxDist = 3;
+        else if (maxLen > 14) maxDist = 4;
+
+        if (dist <= maxDist && ratio <= 0.34) {
+          const score = dist + ratio * 2;
+          if (score < bestScore) {
+            bestScore = score;
+            best = item;
+          }
+        }
+      }
+
+      if (!best) return null;
+      const tier = getTierForRarity(best.rarity);
+      return { matchedKey: best.key, rarity: best.rarity, pts: tier.pts, tierLabel: tier.label, isExact: false };
+    }
+
+    const ROUNDS_PER_GAME = 7;
+    const SECONDS_PER_PROMPT = 25;
+
+    let roundsPlayed = 0;
+    let bestScore = null;
+    let roundPrompts = [];
+    let currentIndex = 0;
+    let roundResults = [];
+    let timeLeft = SECONDS_PER_PROMPT;
+    let timerId = null;
+    let pendingSuggestion = null;
+    let isPromptScored = false;
+
+    const startScreen = document.getElementById("start-screen");
+    const gameScreen = document.getElementById("game-screen");
+    const endScreen = document.getElementById("end-screen");
+    const statPlayed = document.getElementById("stat-played");
+    const statBest = document.getElementById("stat-best");
+    const jsonUpload = document.getElementById("json-upload");
+    const progressEl = document.getElementById("progress");
+    const liveScoreEl = document.getElementById("live-score");
+    const timerEl = document.getElementById("timer");
+    const promptTextEl = document.getElementById("prompt-text");
+    const answerForm = document.getElementById("answer-form");
+    const answerInput = document.getElementById("answer-input");
+    const feedbackMsg = document.getElementById("feedback-msg");
+    const dymBox = document.getElementById("dym-box");
+    const dymText = document.getElementById("dym-text");
+    const dymYesBtn = document.getElementById("dym-yes-btn");
+    const dymNoBtn = document.getElementById("dym-no-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const giveupBtn = document.getElementById("giveup-btn");
+    const instantRevealEl = document.getElementById("instant-reveal");
+    const revealTierEl = document.getElementById("reveal-tier");
+    const revealPtsEl = document.getElementById("reveal-pts");
+    const revealSubEl = document.getElementById("reveal-sub");
+    const nextBtn = document.getElementById("next-btn");
+    const totalScoreEl = document.getElementById("total-score");
+    const resultsListEl = document.getElementById("results-list");
+
+    function updateStartStats() {
+      statPlayed.textContent = String(roundsPlayed);
+      statBest.textContent = bestScore === null ? "--" : String(bestScore);
+    }
+
+    function getCurrentTotalScore() {
+      return roundResults.reduce(function(sum, r) { return sum + r.pts; }, 0);
+    }
+
+    function updateLiveScoreHUD(animate) {
+      liveScoreEl.textContent = "Total: " + getCurrentTotalScore() + " pts";
+      if (animate) {
+        liveScoreEl.classList.remove("bump");
+        void liveScoreEl.offsetWidth;
+        liveScoreEl.classList.add("bump");
+      }
+    }
+
+    function pickRandomPrompts(count) {
+      const pool = activePromptPool.slice();
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = tmp;
+      }
+      return pool.slice(0, Math.min(count, pool.length));
+    }
+
+    function clearTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function hideSuggestion() {
+      pendingSuggestion = null;
+      dymBox.classList.add("hidden");
+      dymText.textContent = "";
+    }
+
+    function startTimer() {
+      clearTimer();
+      timeLeft = SECONDS_PER_PROMPT;
+      timerEl.textContent = timeLeft + "s";
+      timerEl.classList.toggle("low", timeLeft <= 7);
+
+      timerId = setInterval(function() {
+        timeLeft -= 1;
+        timerEl.textContent = Math.max(0, timeLeft) + "s";
+        timerEl.classList.toggle("low", timeLeft <= 7);
+        if (timeLeft <= 0) {
+          clearTimer();
+          finalizePrompt("", "", 0, "Time's up", "Time ran out before an answer was submitted.");
+        }
+      }, 1000);
+    }
+
+    function goToNextPrompt() {
+      if (!isPromptScored) return;
+      currentIndex += 1;
+      if (currentIndex < roundPrompts.length) loadPrompt();
+      else finishRound();
+    }
+
+    function finalizePrompt(displayAnswer, matchedKey, pts, tierLabel, summaryText) {
+      if (isPromptScored) return;
+      isPromptScored = true;
+      clearTimer();
+      hideSuggestion();
+
+      answerInput.disabled = true;
+      submitBtn.disabled = true;
+      giveupBtn.disabled = true;
+
+      const prompt = roundPrompts[currentIndex];
+      roundResults.push({
+        question: prompt.question,
+        userAnswer: displayAnswer,
+        matchedKey: matchedKey || "",
+        pts: pts,
+        tierLabel: tierLabel,
+        prompt: prompt
+      });
+
+      updateLiveScoreHUD(true);
+      revealTierEl.textContent = tierLabel;
+      revealPtsEl.textContent = (pts > 0 ? "+" : "") + pts + " pts";
+      revealPtsEl.classList.toggle("zero", pts <= 0);
+      revealSubEl.textContent = summaryText;
+
+      instantRevealEl.classList.remove("hidden", "pop", "krillion-glow");
+      if (pts === 100) instantRevealEl.classList.add("krillion-glow");
+      void instantRevealEl.offsetWidth;
+      instantRevealEl.classList.add("pop");
+      nextBtn.textContent = currentIndex + 1 >= roundPrompts.length ? "See Round Summary (Enter)" : "Next Prompt (Enter)";
+      setTimeout(function() { nextBtn.focus(); }, 0);
+    }
+
+    function loadPrompt() {
+      const prompt = roundPrompts[currentIndex];
+      isPromptScored = false;
+      progressEl.textContent = "Prompt " + (currentIndex + 1) + " of " + roundPrompts.length;
+      updateLiveScoreHUD(false);
+      promptTextEl.textContent = prompt.question;
+      answerInput.disabled = false;
+      submitBtn.disabled = false;
+      giveupBtn.disabled = false;
+      answerInput.value = "";
+      feedbackMsg.textContent = "";
+      instantRevealEl.classList.add("hidden");
+      hideSuggestion();
+      startTimer();
+      answerInput.focus();
+    }
+
+    function finishRound() {
+      clearTimer();
+      gameScreen.classList.add("hidden");
+      endScreen.classList.remove("hidden");
+
+      const totalPts = getCurrentTotalScore();
+      roundsPlayed += 1;
+      if (bestScore === null || totalPts > bestScore) bestScore = totalPts;
+      updateStartStats();
+
+      totalScoreEl.textContent = "Final Score: " + totalPts + " pts";
+      resultsListEl.innerHTML = "";
+
+      roundResults.forEach(function(item, idx) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "result-item";
+
+        const row = document.createElement("div");
+        row.className = "result-row";
+
+        const left = document.createElement("div");
+        const qTitle = document.createElement("div");
+        qTitle.style.fontWeight = "700";
+        qTitle.textContent = (idx + 1) + ". " + item.question;
+
+        const ansLine = document.createElement("div");
+        ansLine.style.fontSize = "0.86rem";
+        ansLine.style.color = "var(--muted)";
+        ansLine.style.marginTop = "3px";
+        ansLine.textContent = "Your answer: " + (item.userAnswer || "(none)");
+
+        const metaLine = document.createElement("div");
+        metaLine.className = "result-meta";
+        metaLine.textContent = item.tierLabel + " • Tap to view ranked answers";
+
+        left.appendChild(qTitle);
+        left.appendChild(ansLine);
+        left.appendChild(metaLine);
+
+        const badge = document.createElement("span");
+        badge.className = "badge " + (item.pts > 0 ? "good" : "bad");
+        badge.textContent = item.pts + " pts";
+
+        row.appendChild(left);
+        row.appendChild(badge);
+
+        const panel = document.createElement("div");
+        panel.className = "ranked-panel";
+
+        const dedupedByLabel = new Map();
+        for (const [key, rarity] of Object.entries(item.prompt.answers || {})) {
+          const label = formatAnswerLabel(key);
+          const normLabel = label.toLowerCase();
+          const tier = getTierForRarity(rarity);
+          const existing = dedupedByLabel.get(normLabel);
+          if (!existing || tier.pts > existing.pts) {
+            dedupedByLabel.set(normLabel, {
+              key: key,
+              label: label,
+              rarity: rarity,
+              pts: tier.pts,
+              tierLabel: tier.label
+            });
+          }
+        }
+
+        const ranked = Array.from(dedupedByLabel.values()).sort(function(a, b) {
+          if (b.pts !== a.pts) return b.pts - a.pts;
+          return a.label.localeCompare(b.label);
+        });
+
+        const factBox = document.createElement("div");
+        factBox.className = "krillion-fact";
+        const krillionPick = ranked[0] || null;
+        const topKey = krillionPick ? krillionPick.key.toLowerCase() : "";
+        const customFact = K_FACTS[topKey];
+        if (!krillionPick) {
+          factBox.textContent = DEFAULT_K_FACT;
+        } else if (customFact) {
+          factBox.textContent = krillionPick.tierLabel + " (" + krillionPick.label + "): " + customFact;
+        } else if (krillionPick.pts === 100) {
+          factBox.textContent = DEFAULT_K_FACT + " Top Krillion pick: " + krillionPick.label + ".";
+        } else {
+          factBox.textContent =
+            "Highest-scoring answer in this prompt: " +
+            krillionPick.label +
+            " (" +
+            krillionPick.tierLabel +
+            ", " +
+            krillionPick.pts +
+            " pts).";
+        }
+        panel.appendChild(factBox);
+
+        const grid = document.createElement("div");
+        grid.className = "ranked-grid";
+        const pickedKeyNorm = normalizeInput(item.matchedKey || item.userAnswer || "");
+
+        ranked.forEach(function(entry, rIdx) {
+          const entryEl = document.createElement("div");
+          entryEl.className = "ranked-entry";
+          if (rIdx === 0) entryEl.classList.add("krillion-top");
+          if (pickedKeyNorm && normalizeInput(entry.key) === pickedKeyNorm) entryEl.classList.add("picked");
+
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = (rIdx + 1) + ". " + entry.label;
+
+          const rightGroup = document.createElement("span");
+          rightGroup.style.display = "flex";
+          rightGroup.style.alignItems = "center";
+
+          const tierSpan = document.createElement("span");
+          tierSpan.className = "ranked-tier-tag";
+          tierSpan.textContent = entry.tierLabel;
+
+          const ptsSpan = document.createElement("span");
+          ptsSpan.className = "ranked-pts";
+          ptsSpan.textContent = entry.pts + " pts";
+
+          rightGroup.appendChild(tierSpan);
+          rightGroup.appendChild(ptsSpan);
+          entryEl.appendChild(nameSpan);
+          entryEl.appendChild(rightGroup);
+          grid.appendChild(entryEl);
+        });
+
+        panel.appendChild(grid);
+        row.addEventListener("click", function() { panel.classList.toggle("open"); });
+        wrapper.appendChild(row);
+        wrapper.appendChild(panel);
+        resultsListEl.appendChild(wrapper);
+      });
+    }
+
+    function acceptPendingSuggestion() {
+      if (!pendingSuggestion || isPromptScored) return;
+      const match = pendingSuggestion.match;
+      const label = formatAnswerLabel(match.matchedKey);
+      finalizePrompt(label, match.matchedKey, match.pts, match.tierLabel, 'Matched "' + label + '" (' + match.tierLabel + ').');
+    }
+
+    answerForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (isPromptScored) {
+        goToNextPrompt();
+        return;
+      }
+      if (pendingSuggestion) {
+        acceptPendingSuggestion();
+        return;
+      }
+      const raw = answerInput.value.trim();
+      if (!raw) {
+        feedbackMsg.textContent = "Type an answer or click Skip.";
+        return;
+      }
+      const match = findBestMatch(raw, roundPrompts[currentIndex]);
+      if (!match) {
+        feedbackMsg.textContent = "Not a valid answer for this prompt—try another or Skip.";
+        return;
+      }
+      feedbackMsg.textContent = "";
+      const label = formatAnswerLabel(match.matchedKey);
+      if (match.isExact) {
+        finalizePrompt(label, match.matchedKey, match.pts, match.tierLabel, 'Locked in "' + label + '" — ' + match.tierLabel + '!');
+      } else {
+        pendingSuggestion = { match: match };
+        dymText.textContent = 'Did you mean "' + label + '"?';
+        dymBox.classList.remove("hidden");
+      }
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key !== "Enter") return;
+      if (gameScreen.classList.contains("hidden")) return;
+      if (!isPromptScored) return;
+      if (document.activeElement === nextBtn) return;
+      e.preventDefault();
+      goToNextPrompt();
+    });
+
+    dymYesBtn.addEventListener("click", acceptPendingSuggestion);
+    dymNoBtn.addEventListener("click", function() {
+      hideSuggestion();
+      answerInput.focus();
+    });
+
+    giveupBtn.addEventListener("click", function() {
+      if (!isPromptScored) finalizePrompt("", "", 0, "Skipped", "You skipped this prompt for 0 pts.");
+    });
+
+    nextBtn.addEventListener("click", goToNextPrompt);
+
+    jsonUpload.addEventListener("change", function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function() {
+        try {
+          applyQuestionPack(JSON.parse(String(reader.result || "")), file.name);
+        } catch (err) {
+          document.getElementById("upload-status").textContent =
+            "JSON error in " + file.name + ": " + err.message;
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("start-btn").addEventListener("click", function() {
+      roundPrompts = pickRandomPrompts(ROUNDS_PER_GAME);
+      currentIndex = 0;
+      roundResults = [];
+      startScreen.classList.add("hidden");
+      endScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+      loadPrompt();
+    });
+
+    document.getElementById("replay-btn").addEventListener("click", function() {
+      roundPrompts = pickRandomPrompts(ROUNDS_PER_GAME);
+      currentIndex = 0;
+      roundResults = [];
+      endScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+      loadPrompt();
+    });
+
+    applyQuestionPack(STARTER_PACK, "starter pack");
+    if (window.location.protocol !== "file:") {
+      fetch("./prompts.json")
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(data) {
+          if (data) applyQuestionPack(data, "prompts.json");
+        })
+        .catch(function() {});
+    }
+    updateStartStats();
+  </script>
+</body>
+</html>
