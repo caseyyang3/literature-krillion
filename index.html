@@ -47,6 +47,25 @@
     }
     h1 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -0.4px; }
     h2 { margin: 18px 0 10px; font-size: 1.08rem; color: var(--text); }
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 10px;
+      flex-wrap: wrap;
+    }
+    .section-header-row h2 { margin: 0; }
+    .btn-mini {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: #55348f;
+      border: 1.5px solid #d8c8fa;
+      box-shadow: none;
+    }
     .cute-tag {
       display: inline-block;
       background: var(--accent-soft);
@@ -295,14 +314,6 @@
       font-size: 0.86rem;
     }
     .ranked-panel.open { display: block; }
-    .ranked-title {
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
     .ranked-grid { display: flex; flex-direction: column; gap: 5px; max-height: 220px; overflow-y: auto; }
     .ranked-entry {
       display: flex;
@@ -521,7 +532,10 @@
         <h2>Suggested Focus Areas</h2>
         <div id="focus-areas-box" class="focus-card"></div>
 
-        <h2>Performance by Area Group</h2>
+        <div class="section-header-row">
+          <h2>Performance by Area Group</h2>
+          <button id="toggle-all-groups-btn" type="button" class="btn-mini">Expand All</button>
+        </div>
         <div id="area-breakdown" class="area-list"></div>
 
         <h2>Rarity &amp; Outcome Counts</h2>
@@ -799,12 +813,86 @@
       return list[0] || "Authors & Works";
     }
 
-    function getAreaBucket(label) {
-      const lower = String(label || "").toLowerCase().trim();
+    const NATIONALITY_KEYWORDS = [
+      "american", "english", "british", "french", "russian", "german",
+      "irish", "scottish", "welsh", "canadian", "australian", "new zealand",
+      "japanese", "chinese", "indian", "spanish", "italian", "greek",
+      "roman", "nigerian", "colombian", "argentine", "argentinian", "mexican",
+      "chilean", "peruvian", "austrian", "czech", "polish", "swedish",
+      "norwegian", "dutch", "latin american", "european", "african", "asian",
+      "south african", "caribbean"
+    ];
 
-      if (
+    const BASIC_EXACT = new Set([
+      "authors & works",
+      "authors and works",
+      "characters & figures",
+      "characters and figures",
+      "characters",
+      "authors & poets",
+      "authors and poets",
+      "authors",
+      "poets",
+      "plays & drama",
+      "plays and drama",
+      "plays",
+      "drama",
+      "settings & places",
+      "settings and places",
+      "settings",
+      "places",
+      "themes & motifs",
+      "themes and motifs",
+      "themes",
+      "motifs",
+      "awards & classics",
+      "awards and classics",
+      "classics",
+      "cross-author",
+      "cross author",
+      "novels",
+      "novel",
+      "poetry",
+      "works"
+    ]);
+
+    function hasNationalityKeyword(lower) {
+      for (const kw of NATIONALITY_KEYWORDS) {
+        const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        if (new RegExp("\\b" + escaped + "\\b", "i").test(lower)) {
+          return true;
+        }
+      }
+      return lower.includes("nationality");
+    }
+
+    function hasPeriodKeyword(lower) {
+      return (
+        lower.includes("century") ||
+        /\bera\b/.test(lower) ||
+        /\bperiod\b/.test(lower) ||
+        lower.includes("medieval") ||
+        lower.includes("renaissance") ||
+        lower.includes("victorian") ||
+        lower.includes("edwardian") ||
+        lower.includes("georgian") ||
+        lower.includes("elizabethan") ||
+        lower.includes("jacobean") ||
+        lower.includes("augustan") ||
+        lower.includes("restoration") ||
+        lower.includes("ancient") ||
+        lower.includes("classical antiquity") ||
+        lower.includes("antiquity") ||
+        lower.includes("pre-1985") ||
+        /\b\d{1,2}(st|nd|rd|th)\b/.test(lower) ||
+        /\b\d{3,4}s?\b/.test(lower)
+      );
+    }
+
+    function hasMovementKeyword(lower) {
+      return (
         lower.includes("romanticism") ||
-        lower.includes("romantic") ||
+        /\bromantic\b/.test(lower) ||
         lower.includes("modernism") ||
         lower.includes("modernist") ||
         lower.includes("postmodern") ||
@@ -822,106 +910,27 @@
         lower.includes("enlightenment") ||
         lower.includes("classicism") ||
         lower.includes("neoclassic") ||
-        lower.includes("movement") ||
-        lower.includes("school")
-      ) {
-        return "Movements";
-      }
+        /\bmovement\b/.test(lower)
+      );
+    }
 
-      if (
-        lower.includes("century") ||
-        lower.includes("era") ||
-        lower.includes("period") ||
-        lower.includes("medieval") ||
-        lower.includes("renaissance") ||
-        lower.includes("victorian") ||
-        lower.includes("edwardian") ||
-        lower.includes("georgian") ||
-        lower.includes("elizabethan") ||
-        lower.includes("jacobean") ||
-        lower.includes("augustan") ||
-        lower.includes("restoration") ||
-        lower.includes("ancient") ||
-        lower.includes("classical antiquity") ||
-        lower.includes("antiquity") ||
-        lower.includes("pre-1985") ||
-        /\b\d{1,2}(st|nd|rd|th)\b/.test(lower) ||
-        /\b\d{3,4}s?\b/.test(lower)
-      ) {
-        return "Periods";
-      }
+    function getAreaBucket(label) {
+      const lower = String(label || "").toLowerCase().trim();
 
-      if (
-        lower.includes("american") ||
-        lower.includes("english") ||
-        lower.includes("british") ||
-        lower.includes("french") ||
-        lower.includes("russian") ||
-        lower.includes("german") ||
-        lower.includes("irish") ||
-        lower.includes("scottish") ||
-        lower.includes("welsh") ||
-        lower.includes("canadian") ||
-        lower.includes("australian") ||
-        lower.includes("new zealand") ||
-        lower.includes("japanese") ||
-        lower.includes("chinese") ||
-        lower.includes("indian") ||
-        lower.includes("spanish") ||
-        lower.includes("italian") ||
-        lower.includes("greek") ||
-        lower.includes("roman") ||
-        lower.includes("nigerian") ||
-        lower.includes("colombian") ||
-        lower.includes("argentine") ||
-        lower.includes("mexican") ||
-        lower.includes("chilean") ||
-        lower.includes("peruvian") ||
-        lower.includes("austrian") ||
-        lower.includes("czech") ||
-        lower.includes("polish") ||
-        lower.includes("swedish") ||
-        lower.includes("norwegian") ||
-        lower.includes("dutch") ||
-        lower.includes("latin american") ||
-        lower.includes("european") ||
-        lower.includes("african") ||
-        lower.includes("asian") ||
-        lower.includes("nationality")
-      ) {
+      if (hasNationalityKeyword(lower) && !hasMovementKeyword(lower) && !hasPeriodKeyword(lower)) {
         return "Nationalities";
       }
-
-      if (
-        lower.includes("mystery") ||
-        lower.includes("crime") ||
-        lower.includes("detective") ||
-        lower.includes("thriller") ||
-        lower.includes("noir") ||
-        lower.includes("horror") ||
-        lower.includes("sci-fi") ||
-        lower.includes("science fiction") ||
-        lower.includes("fantasy") ||
-        lower.includes("satire") ||
-        lower.includes("drama") ||
-        lower.includes("plays") ||
-        lower.includes("play") ||
-        lower.includes("tragedy") ||
-        lower.includes("comedy") ||
-        lower.includes("poetry") ||
-        lower.includes("poets") ||
-        lower.includes("novel") ||
-        lower.includes("novels") ||
-        lower.includes("authors") ||
-        lower.includes("works") ||
-        lower.includes("characters") ||
-        lower.includes("figures") ||
-        lower.includes("literature") ||
-        lower.includes("fable") ||
-        lower.includes("epic") ||
-        lower.includes("genre")
-      ) {
-        return "Categories & Genres";
+      if (hasPeriodKeyword(lower)) {
+        return "Periods";
+      }
+      if (hasMovementKeyword(lower)) {
+        return "Movements";
+      }
+      if (hasNationalityKeyword(lower)) {
+        return "Nationalities";
+      }
+      if (BASIC_EXACT.has(lower)) {
+        return "Basic";
       }
 
       return "Other Areas";
@@ -932,7 +941,7 @@
       if (bucket === "Nationalities") return "area-pill origin";
       if (bucket === "Periods") return "area-pill era";
       if (bucket === "Movements") return "area-pill";
-      if (index === 0) return "area-pill primary";
+      if (bucket === "Basic" && index === 0) return "area-pill primary";
       return "area-pill";
     }
 
@@ -1300,6 +1309,7 @@
 
     const ROUNDS_PER_GAME = 7;
     const SECONDS_PER_PROMPT = 25;
+    const GROUP_ORDER = ["Basic", "Nationalities", "Periods", "Movements", "Other Areas"];
 
     let roundPrompts = [];
     let currentIndex = 0;
@@ -1308,7 +1318,7 @@
     let timerId = null;
     let pendingSuggestion = null;
     let isPromptScored = false;
-    const expandedGroups = new Set(["Nationalities"]);
+    const expandedGroups = new Set(["Basic"]);
 
     const startScreen = document.getElementById("start-screen");
     const gameScreen = document.getElementById("game-screen");
@@ -1340,6 +1350,7 @@
     const totalScoreEl = document.getElementById("total-score");
     const resultsListEl = document.getElementById("results-list");
     const openStatsBtn = document.getElementById("open-stats-btn");
+    const toggleAllGroupsBtn = document.getElementById("toggle-all-groups-btn");
     const backToSummaryBtn = document.getElementById("back-to-summary-btn");
     const resetStatsBtn = document.getElementById("reset-stats-btn");
     const cumRoundsEl = document.getElementById("cum-rounds");
@@ -1358,6 +1369,26 @@
       } else {
         statAvg.textContent = "--";
       }
+    }
+
+    function getActiveGroupNames() {
+      const present = new Set();
+      for (const [name, data] of Object.entries(cumulativeStats.areas || {})) {
+        if (data && data.promptsCount > 0) {
+          present.add(getAreaBucket(name));
+        }
+      }
+      return GROUP_ORDER.filter(function(g) { return present.has(g); });
+    }
+
+    function syncToggleAllButtonLabel() {
+      const activeGroups = getActiveGroupNames();
+      if (activeGroups.length === 0) {
+        toggleAllGroupsBtn.textContent = "Expand All";
+        return;
+      }
+      const allExpanded = activeGroups.every(function(g) { return expandedGroups.has(g); });
+      toggleAllGroupsBtn.textContent = allExpanded ? "Close All" : "Expand All";
     }
 
     function renderStatsView() {
@@ -1407,16 +1438,15 @@
       if (areaEntries.length === 0) {
         areaBreakdownEl.innerHTML = '<div class="area-row"><span class="area-sub">No area data recorded yet.</span></div>';
       } else {
-        const groupOrder = ["Nationalities", "Periods", "Movements", "Categories & Genres", "Other Areas"];
         const groupedMap = new Map();
-        groupOrder.forEach(function(gName) { groupedMap.set(gName, []); });
+        GROUP_ORDER.forEach(function(gName) { groupedMap.set(gName, []); });
 
         areaEntries.forEach(function(item) {
           if (!groupedMap.has(item.bucket)) groupedMap.set(item.bucket, []);
           groupedMap.get(item.bucket).push(item);
         });
 
-        groupOrder.forEach(function(groupName) {
+        GROUP_ORDER.forEach(function(groupName) {
           const items = groupedMap.get(groupName) || [];
           if (items.length === 0) return;
 
@@ -1490,6 +1520,7 @@
               headerBtn.setAttribute("aria-expanded", "true");
               headerRight.textContent = groupAvg.toFixed(1) + " avg • Tap to hide";
             }
+            syncToggleAllButtonLabel();
           });
 
           groupCard.appendChild(headerBtn);
@@ -1497,6 +1528,8 @@
           areaBreakdownEl.appendChild(groupCard);
         });
       }
+
+      syncToggleAllButtonLabel();
 
       tierBreakdownEl.innerHTML = "";
       const orderedTiers = [
@@ -1520,6 +1553,18 @@
         tierBreakdownEl.appendChild(chip);
       });
     }
+
+    toggleAllGroupsBtn.addEventListener("click", function() {
+      const activeGroups = getActiveGroupNames();
+      if (activeGroups.length === 0) return;
+      const allExpanded = activeGroups.every(function(g) { return expandedGroups.has(g); });
+      if (allExpanded) {
+        activeGroups.forEach(function(g) { expandedGroups.delete(g); });
+      } else {
+        activeGroups.forEach(function(g) { expandedGroups.add(g); });
+      }
+      renderStatsView();
+    });
 
     function showSummaryView() {
       statsView.classList.add("hidden");
