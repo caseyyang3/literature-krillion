@@ -209,6 +209,16 @@
       font-weight: 700;
       font-size: 0.95rem;
     }
+    .hud-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .practice-badge {
+      background: var(--warn-bg);
+      color: #7c5312;
+      border: 1px solid var(--warn-border);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
     .hud-right { display: flex; align-items: center; gap: 8px; }
     .live-score-pill {
       background: var(--lavender-soft);
@@ -539,7 +549,10 @@
 
     <div id="game-screen" class="hidden">
       <div class="hud">
-        <span id="progress">Prompt 1 of 7</span>
+        <div class="hud-left">
+          <span id="progress">Prompt 1 of 7</span>
+          <span id="practice-round-badge" class="practice-badge hidden">Practice Round</span>
+        </div>
         <div class="hud-right">
           <span id="live-score" class="live-score-pill">Total: 0 pts</span>
           <span id="timer" class="timer">25s</span>
@@ -583,7 +596,10 @@
         <p style="font-size: 0.88rem; margin-bottom: 10px;">Tap any question below to view all valid answers from highest to lowest score.</p>
         <div id="results-list"></div>
 
-        <button id="practice-focus-btn" type="button" class="btn-lavender">Practice Focus Areas</button>
+        <button id="open-stats-btn" type="button" class="btn-lavender">Stats &amp; Focus Areas</button>
+        <button id="replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
+        <button id="summary-practice-focus-btn" type="button" class="btn-lavender">Practice Focus Areas</button>
+
         <div id="focus-slider-panel" class="focus-slider-panel hidden">
           <div class="focus-slider-header">
             <span>Hardest Categories Cutoff</span>
@@ -597,9 +613,6 @@
           <div id="focus-slider-meta" class="focus-slider-meta"></div>
           <button id="start-focus-round-btn" type="button">Start Focus Round</button>
         </div>
-
-        <button id="open-stats-btn" type="button" class="btn-lavender">Stats &amp; Focus Areas</button>
-        <button id="replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
       </div>
 
       <div id="stats-view" class="hidden">
@@ -626,6 +639,7 @@
 
         <button id="back-to-summary-btn" type="button" class="btn-lavender">Back to Round Summary</button>
         <button id="stats-replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
+        <button id="stats-practice-focus-btn" type="button" class="btn-lavender">Practice Focus Areas</button>
         <button id="reset-stats-btn" type="button" class="btn-secondary">Reset Cumulative Stats</button>
       </div>
     </div>
@@ -1519,6 +1533,7 @@
     let roundPrompts = [];
     let currentIndex = 0;
     let roundResults = [];
+    let isCurrentRoundPractice = false;
     let currentRoundExcludeOverallAvgs = false;
     let timeLeft = SECONDS_PER_PROMPT;
     let timerId = null;
@@ -1536,6 +1551,7 @@
     const statGameAvg = document.getElementById("stat-game-avg");
     const statAvg = document.getElementById("stat-avg");
     const progressEl = document.getElementById("progress");
+    const practiceRoundBadgeEl = document.getElementById("practice-round-badge");
     const liveScoreEl = document.getElementById("live-score");
     const timerEl = document.getElementById("timer");
     const promptTextEl = document.getElementById("prompt-text");
@@ -1556,7 +1572,8 @@
     const nextBtn = document.getElementById("next-btn");
     const totalScoreEl = document.getElementById("total-score");
     const resultsListEl = document.getElementById("results-list");
-    const practiceFocusBtn = document.getElementById("practice-focus-btn");
+    const summaryPracticeFocusBtn = document.getElementById("summary-practice-focus-btn");
+    const statsPracticeFocusBtn = document.getElementById("stats-practice-focus-btn");
     const focusSliderPanel = document.getElementById("focus-slider-panel");
     const focusPctSlider = document.getElementById("focus-pct-slider");
     const focusPctLabel = document.getElementById("focus-pct-label");
@@ -1597,11 +1614,25 @@
         " matching prompt(s) available.";
     }
 
-    practiceFocusBtn.addEventListener("click", function() {
-      focusSliderPanel.classList.toggle("hidden");
+    function openPracticeFocusPanel(fromStatsView) {
+      if (fromStatsView) {
+        showSummaryView();
+        focusSliderPanel.classList.remove("hidden");
+      } else {
+        focusSliderPanel.classList.toggle("hidden");
+      }
       if (!focusSliderPanel.classList.contains("hidden")) {
         updateFocusSliderPreview();
+        focusSliderPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
+    }
+
+    summaryPracticeFocusBtn.addEventListener("click", function() {
+      openPracticeFocusPanel(false);
+    });
+
+    statsPracticeFocusBtn.addEventListener("click", function() {
+      openPracticeFocusPanel(true);
     });
 
     focusPctSlider.addEventListener("input", updateFocusSliderPreview);
@@ -1612,6 +1643,7 @@
       const candidatePool = getPromptsForTargetAreas(targetAreas);
       startNewRound({
         customPool: candidatePool,
+        isPracticeRound: true,
         excludeFromOverallAvgs: excludeOverallAvgCheckbox.checked
       });
     });
@@ -1971,6 +2003,7 @@
       const prompt = roundPrompts[currentIndex];
       isPromptScored = false;
       progressEl.textContent = "Prompt " + (currentIndex + 1) + " of " + roundPrompts.length;
+      practiceRoundBadgeEl.classList.toggle("hidden", !isCurrentRoundPractice);
       updateLiveScoreHUD(false);
       promptTextEl.textContent = prompt.question;
       renderAreaPillsInto(promptAreasEl, getAreasFromPrompt(prompt));
@@ -2188,6 +2221,7 @@
     function startNewRound(options) {
       const opts = options || {};
       roundPrompts = pickRandomPrompts(ROUNDS_PER_GAME, opts.customPool);
+      isCurrentRoundPractice = Boolean(opts.isPracticeRound);
       currentRoundExcludeOverallAvgs = Boolean(opts.excludeFromOverallAvgs);
       currentIndex = 0;
       roundResults = [];
