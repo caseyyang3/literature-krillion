@@ -3,763 +3,1614 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Literary Rarity &amp; Motif Prototype</title>
+  <title>Classic Literature Krillion</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #0b1220;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --good: #22c55e;
-      --warn: #eab308;
-      --bad: #ef4444;
-      --border: rgba(148, 163, 184, 0.2);
+      --bg: #fff6f9;
+      --bg-alt: #f7f2ff;
+      --card: #ffffff;
+      --text: #3b2d38;
+      --muted: #7c6676;
+      --accent: #e06d95;
+      --accent-hover: #c9557e;
+      --accent-soft: #ffe6ef;
+      --lavender-soft: #f1ebff;
+      --mint-soft: #e6faf2;
+      --mint-text: #257a5b;
+      --danger: #d14963;
+      --warn-bg: #fff8e7;
+      --warn-border: #f2d59b;
+      --border: #f3dbe5;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top left, #ffeaf2 0%, transparent 45%),
+        radial-gradient(circle at bottom right, #efeaff 0%, transparent 45%),
+        var(--bg);
       color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 18px;
+    }
+    .container {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      max-width: 640px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: 0 12px 30px rgba(224, 109, 149, 0.12);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -0.4px; }
+    h2 { margin: 18px 0 10px; font-size: 1.08rem; color: var(--text); }
+    .cute-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    p { color: var(--muted); line-height: 1.55; margin: 0 0 18px; }
+    .stats-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .stat-pill {
+      flex: 1;
+      min-width: 120px;
+      background: var(--bg-alt);
+      border: 1.5px solid #e7dcfb;
+      padding: 11px 12px;
+      border-radius: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-top: 3px;
+    }
+    .rules {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      padding: 15px 18px;
+      border-radius: 18px;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      list-style-position: inside;
+    }
+    .rules li { margin-bottom: 7px; }
+    .rules li:last-child { margin-bottom: 0; }
+    .pack-controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .pack-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+    }
+    .link-btn {
+      background: none;
+      box-shadow: none;
+      color: var(--accent-hover);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      width: auto;
+      text-decoration: underline;
+    }
+    .link-btn:hover:not(:disabled) {
+      transform: none;
+      filter: none;
+      color: var(--accent);
+    }
+    button {
+      background: linear-gradient(135deg, #eb7ca3, var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 6px 16px rgba(224, 109, 149, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    button:hover:not(:disabled) { filter: brightness(0.97); transform: translateY(-1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      box-shadow: none;
+      margin-top: 8px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+    .btn-lavender {
+      background: var(--lavender-soft);
+      color: #55348f;
+      border: 1.5px solid #d8c8fa;
+      box-shadow: none;
+      margin-top: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .hud-right { display: flex; align-items: center; gap: 8px; }
+    .live-score-pill {
+      background: var(--lavender-soft);
+      color: #55348f;
+      border: 1.5px solid #d8c8fa;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-score-pill.bump { animation: scoreBump 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes scoreBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.1); background: #e3d6ff; }
+      100% { transform: scale(1); }
+    }
+    .timer {
+      background: var(--mint-soft);
+      color: var(--mint-text);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid #c6f0df;
+    }
+    .timer.low { background: #ffe8ee; color: var(--danger); border-color: #ffc5d3; }
+    .area-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #55348f;
+      background: var(--lavender-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .prompt-box {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.42;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      padding: 16px 18px;
+      border-radius: 18px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      outline: none;
+      color: var(--text);
+      background: #fffdfd;
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(224, 109, 149, 0.14);
+    }
+    .feedback {
+      min-height: 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--danger);
+      margin-bottom: 10px;
+    }
+    .dym-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dym-actions { display: flex; gap: 8px; }
+    .dym-confirm { width: auto; flex: 1; padding: 8px 12px; font-size: 0.88rem; }
+    .dym-cancel { width: auto; padding: 8px 12px; font-size: 0.88rem; margin-top: 0; }
+    .instant-reveal {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--bg-alt);
+      border: 2px solid #decdfb;
+    }
+    .instant-reveal.pop { animation: revealPop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+    .instant-reveal.krillion-glow {
+      background: linear-gradient(135deg, #fff0f7, #f3ebff, #fff9e6);
+      border-color: #e06d95;
+    }
+    @keyframes revealPop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .reveal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .reveal-tier {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    .reveal-pts { font-size: 1.35rem; font-weight: 800; color: var(--mint-text); font-variant-numeric: tabular-nums; }
+    .reveal-pts.zero { color: var(--danger); }
+    .reveal-sub { font-size: 0.9rem; color: var(--text); font-weight: 600; }
+    .hint { font-size: 0.84rem; color: var(--muted); margin-top: 12px; text-align: center; }
+    .result-item { border-bottom: 1.5px solid var(--border); }
+    .result-item:last-child { border-bottom: none; }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px;
+      font-size: 0.95rem;
+      gap: 12px;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+    .result-row:hover, .result-row:focus-visible { background: var(--bg); outline: none; }
+    .result-meta { font-size: 0.78rem; color: var(--accent-hover); font-weight: 700; margin-top: 4px; }
+    .ranked-panel {
+      display: none;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+    }
+    .ranked-panel.open { display: block; }
+    .ranked-grid { display: flex; flex-direction: column; gap: 5px; max-height: 220px; overflow-y: auto; }
+    .ranked-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      gap: 8px;
+    }
+    .ranked-entry.picked { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .ranked-entry.krillion-top { border-color: #d6c3ff; background: var(--lavender-soft); }
+    .ranked-tier-tag { font-size: 0.74rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .ranked-pts { font-weight: 700; color: var(--accent-hover); margin-left: 8px; white-space: nowrap; }
+    .krillion-fact {
+      margin: 2px 0 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #fffdf5;
+      border: 1px dashed #e6c688;
+      color: #5a4654;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .badge { font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 0.83rem; white-space: nowrap; }
+    .good { background: var(--mint-soft); color: var(--mint-text); }
+    .bad { background: #ffe8ee; color: var(--danger); }
+    .total-score {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 18px 0;
+      padding: 15px;
+      background: var(--bg-alt);
+      border: 1.5px solid #e7dcfb;
+      border-radius: 18px;
+    }
+    .focus-card {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
       line-height: 1.5;
     }
-
-    .app {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-    }
-
-    header {
+    .focus-card strong { color: var(--text); }
+    .area-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .area-row {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
       display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
     }
-
-    h1 {
-      margin: 0;
-      font-size: 1.45rem;
-    }
-
-    .meta {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .nav-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    button,
-    select,
-    input[type="text"] {
-      font: inherit;
-      color: var(--text);
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-    }
-
-    button {
-      cursor: pointer;
-      background: var(--panel);
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    button:hover {
-      background: #273549;
-      border-color: rgba(148, 163, 184, 0.45);
-    }
-
-    button.primary {
-      background: #0284c7;
-      border-color: #0284c7;
-      color: #fff;
-      font-weight: 600;
-    }
-
-    button.primary:hover {
-      background: #0369a1;
-    }
-
-    button.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-
-    .prompt-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .prompt-text {
-      font-size: 1.15rem;
-      margin: 0 0 16px;
-    }
-
-    .guess-form {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .guess-form input {
-      flex: 1 1 260px;
-      min-width: 200px;
-    }
-
-    .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--panel-2);
-      border-left: 4px solid var(--accent);
-    }
-
-    .feedback.good {
-      border-left-color: var(--good);
-    }
-
-    .feedback.warn {
-      border-left-color: var(--warn);
-    }
-
-    .feedback.bad {
-      border-left-color: var(--bad);
-    }
-
-    .kfact {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .stats-grid {
+    .area-name { font-weight: 700; font-size: 0.94rem; }
+    .area-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .tier-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .stat-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .stat-value {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th,
-    td {
-      text-align: left;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 14px;
+      margin-bottom: 14px;
     }
+    .tier-chip {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div>
-        <h1>Literary Rarity &amp; Motif Prototype</h1>
-        <div id="packStatus" class="meta">Loading pack...</div>
+  <div class="container">
+    <div id="start-screen">
+      <div class="cute-tag">Literature Trivia • Highest Score Wins</div>
+      <h1>Classic Literature Krillion</h1>
+      <p>Answer prompts before the timer runs out and chase rare, deep-cut picks for maximum points.</p>
+      <div class="stats-bar">
+        <div class="stat-pill">Rounds Played<strong id="stat-played">0</strong></div>
+        <div class="stat-pill">Best Score<strong id="stat-best">--</strong></div>
+        <div class="stat-pill">Avg / Prompt<strong id="stat-avg">--</strong></div>
       </div>
-      <div>
-        <label for="areaFilter" class="meta">Area:</label>
-        <select id="areaFilter">
-          <option value="all">All Areas</option>
-        </select>
+      <ul class="rules">
+        <li><strong>Go for Rarer Answers:</strong> Obscure, deep-cut answers earn way more points than obvious picks—aim for <strong>One in a Krillion</strong>!</li>
+        <li><strong>Beat the Clock:</strong> Submit a valid answer before the timer runs out, and tap any question at the end to see the full ranking and trivia notes.</li>
+      </ul>
+      <button id="start-btn" type="button">Start Round</button>
+      <div class="pack-controls">
+        <div id="pack-status" class="pack-status">Loading question pack...</div>
+        <input type="file" id="pack-file-input" accept=".json,application/json" class="hidden" />
+        <button id="load-pack-btn" type="button" class="link-btn">Load local JSON pack</button>
       </div>
-    </header>
-
-    <div class="nav-row">
-      <button id="playTabBtn" class="active" type="button">Play</button>
-      <button id="statsTabBtn" type="button">Stats</button>
-      <button id="loadFileBtn" type="button">Load JSON Pack</button>
-      <input id="packFileInput" type="file" accept=".json,application/json" hidden />
     </div>
 
-    <main id="viewContainer"></main>
+    <div id="game-screen" class="hidden">
+      <div class="hud">
+        <span id="progress">Prompt 1 of 7</span>
+        <div class="hud-right">
+          <span id="live-score" class="live-score-pill">Total: 0 pts</span>
+          <span id="timer" class="timer">25s</span>
+        </div>
+      </div>
+      <div id="prompt-area-tag" class="area-tag">Authors &amp; Works</div>
+      <div id="prompt-text" class="prompt-box"></div>
+      <form id="answer-form">
+        <input type="text" id="answer-input" placeholder="Type your answer..." autocomplete="off" />
+        <div id="feedback-msg" class="feedback"></div>
+        <div id="dym-box" class="dym-box hidden">
+          <div id="dym-text" style="font-weight: 600;"></div>
+          <div class="dym-actions">
+            <button id="dym-yes-btn" type="button" class="dym-confirm">Accept (Enter)</button>
+            <button id="dym-no-btn" type="button" class="btn-secondary dym-cancel">Keep Typing</button>
+          </div>
+        </div>
+        <button id="submit-btn" type="submit">Submit Answer</button>
+        <button id="giveup-btn" type="button" class="btn-secondary">Skip / Take 0 pts</button>
+      </form>
+
+      <div id="instant-reveal" class="instant-reveal hidden" aria-live="polite">
+        <div class="reveal-top">
+          <span id="reveal-tier" class="reveal-tier">One in a Krillion</span>
+          <span id="reveal-pts" class="reveal-pts">+100 pts</span>
+        </div>
+        <div id="reveal-sub" class="reveal-sub"></div>
+        <button id="next-btn" type="button" style="margin-top: 12px;">Next Prompt (Enter)</button>
+      </div>
+
+      <div class="hint">Capitalization and leading words like "The" don't matter; press Enter or click to continue.</div>
+    </div>
+
+    <div id="end-screen" class="hidden">
+      <div id="summary-view">
+        <div class="cute-tag">Round Summary</div>
+        <h1>Round Complete</h1>
+        <div id="total-score" class="total-score"></div>
+        <p style="font-size: 0.88rem; margin-bottom: 10px;">Tap any question below to view all valid answers from highest to lowest score.</p>
+        <div id="results-list"></div>
+        <button id="open-stats-btn" type="button" class="btn-lavender">Stats &amp; Focus Areas</button>
+        <button id="replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
+      </div>
+
+      <div id="stats-view" class="hidden">
+        <div class="cute-tag">Cumulative Progress</div>
+        <h1>Stats &amp; Focus Areas</h1>
+        <div class="stats-bar">
+          <div class="stat-pill">Rounds Played<strong id="cum-rounds">0</strong></div>
+          <div class="stat-pill">Total Points<strong id="cum-points">0</strong></div>
+          <div class="stat-pill">Avg / Prompt<strong id="cum-avg">--</strong></div>
+        </div>
+
+        <h2>Suggested Focus Areas</h2>
+        <div id="focus-areas-box" class="focus-card"></div>
+
+        <h2>Performance by Area</h2>
+        <div id="area-breakdown" class="area-list"></div>
+
+        <h2>Rarity &amp; Outcome Counts</h2>
+        <div id="tier-breakdown" class="tier-grid"></div>
+
+        <button id="back-to-summary-btn" type="button" class="btn-lavender">Back to Round Summary</button>
+        <button id="stats-replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
+        <button id="reset-stats-btn" type="button" class="btn-secondary">Reset Cumulative Stats</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "lit_rarity_stats_v1";
+    const DISPLAY_LABELS = {};
+    const ALIAS_MAP = {};
+    const K_FACTS = {};
+    const DEFAULT_K_FACT = "One in a Krillion fun fact: the rarest top-tier pick rewards digging past the most famous names into minor roles, deep cuts, or early works.";
+    const STORAGE_KEY = "lit_krillion_cumulative_v1";
+
+    const ROMAN_NUMERALS = new Set([
+      "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x",
+      "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx"
+    ]);
+
+    const INITIALS_UPPER = new Set([
+      "ee", "ts", "wb", "jm", "rk", "jd", "jb", "dh", "et", "wg", "mr", "mrs", "dr", "st"
+    ]);
 
     const STARTER_PACK = {
-      aliases: {
-        odysseus: ["ulysses"],
-        athena: ["minerva", "pallas athena"]
-      },
-      kFacts: {
-        odysseus: "In Homer's Odyssey, Odysseus strings his own bow after all suitors fail."
-      },
       prompts: [
         {
-          id: "starter-1",
-          text: "Which cunning Greek hero spends ten years returning home from Troy to Ithaca?",
-          areas: ["Classical Mythology", "Epic"],
-          answers: [
-            { name: "Odysseus", score: 50 }
-          ]
+          question: "Name a novel written by Jane Austen.",
+          area: "Authors & Works",
+          answers: {
+            "pride and prejudice": 65,
+            "sense and sensibility": 24,
+            "emma": 22,
+            "persuasion": 11,
+            "mansfield park": 8,
+            "northanger abbey": 6,
+            "lady susan": 2,
+            "the watsons": 1
+          }
         },
         {
-          id: "starter-2",
-          text: "Which goddess of wisdom and strategic warfare frequently aids Odysseus?",
-          areas: ["Classical Mythology"],
-          answers: [
-            { name: "Athena", score: 45 }
-          ]
+          question: "Name a novel by George Orwell.",
+          area: "Authors & Works",
+          answers: {
+            "1984": 65,
+            "animal farm": 54,
+            "homage to catalonia": 11,
+            "down and out in paris and london": 9,
+            "burmese days": 5,
+            "keep the aspidistra flying": 3,
+            "coming up for air": 2,
+            "a clergymans daughter": 1,
+            "the road to wigan pier": 1
+          }
+        },
+        {
+          question: "Name a novel by Ernest Hemingway.",
+          area: "Authors & Works",
+          answers: {
+            "the old man and the sea": 65,
+            "for whom the bell tolls": 43,
+            "a farewell to arms": 41,
+            "the sun also rises": 38,
+            "a moveable feast": 16,
+            "to have and have not": 9,
+            "islands in the stream": 5,
+            "across the river and into the trees": 3,
+            "the torrents of spring": 1,
+            "green hills of africa": 1
+          }
+        },
+        {
+          question: "Name a character from F. Scott Fitzgerald's 'The Great Gatsby'.",
+          area: "Characters & Figures",
+          answers: {
+            "jay gatsby": 64,
+            "daisy buchanan": 55,
+            "nick carraway": 51,
+            "tom buchanan": 42,
+            "jordan baker": 29,
+            "myrtle wilson": 24,
+            "george wilson": 19,
+            "meyer wolfsheim": 9,
+            "owl eyes": 7,
+            "klipspringer": 4,
+            "dan cody": 3,
+            "catherine": 1
+          }
+        },
+        {
+          question: "Name a character in 'The Handmaid's Tale' by Margaret Atwood.",
+          area: "Characters & Figures",
+          answers: {
+            "offred": 65,
+            "aunt lydia": 59,
+            "serena joy": 56,
+            "moira": 54,
+            "fred waterford": 44,
+            "nick blaine": 42,
+            "luke": 39,
+            "ofglen": 38,
+            "cora": 1
+          }
+        },
+        {
+          question: "Name a character in Shakespeare's 'Macbeth'.",
+          area: "Characters & Figures",
+          answers: {
+            "macbeth": 65,
+            "lady macbeth": 64,
+            "banquo": 54,
+            "macduff": 48,
+            "the three witches": 42,
+            "king duncan": 38,
+            "malcolm": 29,
+            "the porter": 24,
+            "donalbain": 22,
+            "hecate": 21,
+            "lady macduff": 19,
+            "fleance": 16,
+            "apparitions": 15,
+            "lennox": 15,
+            "ross": 14,
+            "siward": 14,
+            "angus": 13,
+            "first murderer": 13,
+            "menteith": 12,
+            "young siward": 12,
+            "caithness": 11,
+            "the doctor": 11,
+            "second murderer": 11,
+            "macduffs son": 10,
+            "old man": 10,
+            "gentlewoman": 9,
+            "third murderer": 9,
+            "seyton": 8,
+            "macbeth attendants messengers and servants": 1
+          }
+        },
+        {
+          question: "Name a classic 20th-century author (pre-1985).",
+          area: "Authors & Poets",
+          answers: {
+            "ernest hemingway": 64,
+            "george orwell": 64,
+            "f scott fitzgerald": 62,
+            "virginia woolf": 61,
+            "john steinbeck": 61,
+            "franz kafka": 60,
+            "william faulkner": 59,
+            "toni morrison": 58,
+            "albert camus": 56,
+            "j d salinger": 55,
+            "gabriel garcia marquez": 54,
+            "kurt vonnegut": 54,
+            "ray bradbury": 52,
+            "margaret atwood": 51,
+            "chinua achebe": 49,
+            "ursula k le guin": 48,
+            "samuel beckett": 46,
+            "d h lawrence": 42,
+            "gertrude stein": 34,
+            "somerset maugham": 24,
+            "j b priestley": 14,
+            "georg buchner": 1
+          }
         }
-      ]
+      ],
+      aliases: {
+        "jay gatsby": ["gatsby"],
+        "daisy buchanan": ["daisy"],
+        "nick carraway": ["nick"],
+        "tom buchanan": ["tom"],
+        "offred": ["june osborne", "june"],
+        "nick blaine": ["nick"],
+        "king duncan": ["duncan"]
+      },
+      displayLabels: {
+        "nick carraway": "Nick Carraway",
+        "nick blaine": "Nick Blaine"
+      },
+      kFacts: {
+        "the watsons": "Austen left this novel unfinished around the time a character complains of a headache at a ball.",
+        "a clergymans daughter": "Orwell wrote a chapter in the style of a Shakespearean play to show his protagonist losing her grip on reality.",
+        "the torrents of spring": "Hemingway dashed this off quickly as a satirical parody that also helped free him from his previous publisher.",
+        "catherine": "Catherine is Myrtle Wilson's sister, showing up in New York party scenes in 'The Great Gatsby'.",
+        "cora": "Cora works as a Martha in the Commander's household in 'The Handmaid's Tale'.",
+        "macbeth attendants messengers and servants": "Minor court attendants, messengers, and servants carry urgent dispatches and omens throughout 'Macbeth'.",
+        "georg buchner": "Büchner wrote radical, modern-feeling plays in his early twenties before dying of typhus at age 23."
+      }
     };
 
-    const state = {
-      packSource: "Starter Pack",
-      prompts: [],
-      aliases: {},
-      kFacts: {},
-      activeTab: "play",
-      selectedArea: "all",
-      currentPrompt: null,
-      lastResult: null,
-      stats: loadStats()
-    };
+    const KRILLION_TIERS = [
+      { maxRarity: 5, pts: 100, label: "One in a Krillion" },
+      { maxRarity: 16, pts: 85, label: "Deep Cut" },
+      { maxRarity: 34, pts: 60, label: "Rare" },
+      { maxRarity: 52, pts: 30, label: "Schooler" },
+      { maxRarity: Infinity, pts: 10, label: "Plankton" }
+    ];
 
-    function defaultStats() {
-      return {
-        totalAttempts: 0,
-        correctCount: 0,
-        lowOrZeroCount: 0,
-        totalScore: 0,
-        byArea: {}
-      };
-    }
-
-    function loadStats() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultStats();
-        const parsed = JSON.parse(raw);
-        return {
-          ...defaultStats(),
-          ...parsed,
-          byArea: parsed && typeof parsed.byArea === "object" ? parsed.byArea : {}
-        };
-      } catch {
-        return defaultStats();
+    function getTierForRarity(rarityValue) {
+      for (const tier of KRILLION_TIERS) {
+        if (rarityValue <= tier.maxRarity) return tier;
       }
+      return KRILLION_TIERS[KRILLION_TIERS.length - 1];
     }
 
-    function saveStats() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stats));
-      } catch {
-        // Ignore storage quota errors
+    function inferAreaFromPrompt(prompt) {
+      if (prompt && typeof prompt.area === "string" && prompt.area.trim()) {
+        return prompt.area.trim();
       }
+      if (prompt && Array.isArray(prompt.areas) && prompt.areas.length > 0) {
+        const firstArea = String(prompt.areas[0] || "").trim();
+        if (firstArea) return firstArea;
+      }
+      const q = ((prompt && prompt.question) || "").toLowerCase();
+      if (q.includes("character") || q.includes("pilgrim") || q.includes("crew member") || q.includes("figure")) {
+        return "Characters & Figures";
+      }
+      if (q.includes("poet") || q.includes("playwright") || q.includes("author")) {
+        return "Authors & Poets";
+      }
+      if (q.includes("play") || q.includes("tragedy")) {
+        return "Plays & Drama";
+      }
+      if (q.includes("set in") || q.includes("fictional island") || q.includes("city")) {
+        return "Settings & Places";
+      }
+      if (q.includes("featuring") || q.includes("centered on")) {
+        return "Themes & Motifs";
+      }
+      if (q.includes("pulitzer") || q.includes("booker") || q.includes("nobel") || q.includes("fable") || q.includes("epic poem")) {
+        return "Awards & Classics";
+      }
+      return "Authors & Works";
     }
 
-    function resetStats() {
-      state.stats = defaultStats();
-      saveStats();
-      render();
-    }
-
-    function normalizeText(value) {
-      return String(value || "")
+    function normalizeInput(str) {
+      return String(str || "")
+        .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/^(the|a|an)\s+/i, "")
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
+        .trim()
+        .replace(/^(the|a|an)\s+/i, "")
         .trim();
     }
 
-    function levenshteinDistance(a, b) {
-      if (a === b) return 0;
-      if (!a.length) return b.length;
-      if (!b.length) return a.length;
-
-      const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-      for (let i = 0; i <= a.length; i++) dp[i][0] = i;
-      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
-
-      for (let i = 1; i <= a.length; i++) {
-        for (let j = 1; j <= b.length; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,
-            dp[i][j - 1] + 1,
-            dp[i - 1][j - 1] + cost
-          );
-        }
-      }
-      return dp[a.length][b.length];
-    }
-
-    function inferAreasFromPrompt(rawPrompt) {
-      if (Array.isArray(rawPrompt.areas) && rawPrompt.areas.length > 0) {
-        return rawPrompt.areas.map((a) => String(a).trim()).filter(Boolean);
-      }
-      if (typeof rawPrompt.area === "string" && rawPrompt.area.trim()) {
-        return [rawPrompt.area.trim()];
-      }
-      const text = String(rawPrompt.text || "").toLowerCase();
-      if (text.includes("myth") || text.includes("god") || text.includes("hero")) {
-        return ["Mythology"];
-      }
-      return ["General"];
-    }
-
-    function sanitizeAndValidatePrompt(rawPrompt, index) {
-      if (!rawPrompt || typeof rawPrompt !== "object") return null;
-      const text = String(rawPrompt.text || rawPrompt.prompt || "").trim();
-      if (!text) return null;
-
-      const rawAnswers = Array.isArray(rawPrompt.answers) ? rawPrompt.answers : [];
-      const answers = rawAnswers
-        .map((ans) => {
-          if (typeof ans === "string") {
-            return { name: ans.trim(), score: 25 };
-          }
-          if (ans && typeof ans === "object") {
-            const name = String(ans.name || ans.answer || "").trim();
-            const score = Number.isFinite(Number(ans.score)) ? Number(ans.score) : 25;
-            return name ? { name, score } : null;
-          }
-          return null;
+    function formatAnswerLabel(key) {
+      if (!key) return "";
+      const lower = key.toLowerCase();
+      if (DISPLAY_LABELS[key]) return DISPLAY_LABELS[key];
+      if (DISPLAY_LABELS[lower]) return DISPLAY_LABELS[lower];
+      const smallWords = new Set(["and", "of", "the", "in", "on", "at", "to", "for", "a", "an", "or"]);
+      return key
+        .split(" ")
+        .filter(Boolean)
+        .map(function(word, idx) {
+          const wLower = word.toLowerCase();
+          if (ROMAN_NUMERALS.has(wLower)) return wLower.toUpperCase();
+          if (INITIALS_UPPER.has(wLower)) return wLower.toUpperCase();
+          if (idx > 0 && smallWords.has(wLower)) return wLower;
+          return wLower.charAt(0).toUpperCase() + wLower.slice(1);
         })
-        .filter(Boolean);
+        .join(" ");
+    }
 
-      if (answers.length === 0) return null;
+    function expandAcceptableForms(key, prompt) {
+      const baseNorm = normalizeInput(key);
+      const forms = new Set();
+      if (baseNorm) forms.add(baseNorm);
 
+      const questionText = (prompt && prompt.question) ? prompt.question.toLowerCase() : "";
+      const isCharacterPrompt =
+        questionText.includes("character") ||
+        questionText.includes("pilgrim") ||
+        questionText.includes("crew member") ||
+        questionText.includes("figure");
+      const isAuthorPrompt =
+        questionText.includes("author") ||
+        questionText.includes("poet") ||
+        questionText.includes("playwright") ||
+        questionText.includes("philosopher");
+
+      const parts = baseNorm.split(" ").filter(Boolean);
+      const titles = new Set([
+        "mr", "mrs", "ms", "miss", "dr", "lady", "lord", "sir", "captain",
+        "king", "queen", "prince", "princess", "count", "saint", "st",
+        "father", "mother", "aunt", "uncle", "elder", "professor", "general",
+        "colonel", "inspector", "brother", "sister", "judge", "reverend",
+        "bishop", "abbe", "madame", "monseigneur", "d"
+      ]);
+      const genericRoles = new Set([
+        "witches", "witch", "servants", "servant", "messengers", "messenger",
+        "attendants", "attendant", "murderer", "murderers", "man", "woman",
+        "son", "daughter", "wife", "husband", "ghost", "spirit"
+      ]);
+
+      if (isCharacterPrompt && parts.length > 1) {
+        const firstWord = parts[0];
+        if (!titles.has(firstWord) && firstWord.length >= 2) {
+          forms.add(firstWord);
+        } else if (parts.length > 2 && !titles.has(parts[1])) {
+          forms.add(parts[1]);
+        }
+
+        const lastNameCounts = new Map();
+        for (const candidateKey of Object.keys((prompt && prompt.answers) || {})) {
+          const candWords = normalizeInput(candidateKey).split(" ").filter(Boolean);
+          if (candWords.length > 1) {
+            const candLast = candWords[candWords.length - 1];
+            lastNameCounts.set(candLast, (lastNameCounts.get(candLast) || 0) + 1);
+          }
+        }
+
+        const lastWord = parts[parts.length - 1];
+        if (
+          !titles.has(lastWord) &&
+          !genericRoles.has(lastWord) &&
+          lastWord.length >= 2 &&
+          (lastNameCounts.get(lastWord) || 0) === 1
+        ) {
+          forms.add(lastWord);
+        }
+      }
+
+      if (isAuthorPrompt && parts.length > 1) {
+        const lastWord = parts[parts.length - 1];
+        if (lastWord.length >= 2) {
+          forms.add(lastWord);
+        }
+      }
+
+      const keyAliases = ALIAS_MAP[key] || ALIAS_MAP[baseNorm] || [];
+      for (const alias of keyAliases) {
+        const normAlias = normalizeInput(alias);
+        if (normAlias) forms.add(normAlias);
+      }
+
+      return Array.from(forms);
+    }
+
+    function getUnambiguousFormsMap(prompt) {
+      const answers = (prompt && prompt.answers) || {};
+      const formOwners = new Map();
+      const rawByKey = new Map();
+
+      for (const key of Object.keys(answers)) {
+        const forms = expandAcceptableForms(key, prompt);
+        rawByKey.set(key, forms);
+        for (const form of forms) {
+          if (!formOwners.has(form)) formOwners.set(form, new Set());
+          formOwners.get(form).add(key);
+        }
+      }
+
+      const unambiguousByKey = new Map();
+      for (const [key, forms] of rawByKey.entries()) {
+        const allowed = [];
+        for (const form of forms) {
+          const owners = formOwners.get(form);
+          if (owners && owners.size === 1 && owners.has(key)) {
+            allowed.push(form);
+          }
+        }
+        unambiguousByKey.set(key, allowed);
+      }
+      return unambiguousByKey;
+    }
+
+    function sanitizeAndValidatePrompt(rawPrompt) {
+      if (!rawPrompt || typeof rawPrompt.question !== "string" || !rawPrompt.question.trim()) {
+        return null;
+      }
+      const entries = Object.entries(rawPrompt.answers || {});
+      if (entries.length < 5) return null;
+
+      const byLabel = new Map();
+      for (const [key, rarity] of entries) {
+        const label = formatAnswerLabel(key).toLowerCase();
+        if (!label) continue;
+        const safeRarity = typeof rarity === "number" && !Number.isNaN(rarity) ? rarity : 60;
+        if (!byLabel.has(label) || safeRarity < byLabel.get(label).rarity) {
+          byLabel.set(label, { key, rarity: safeRarity });
+        }
+      }
+      if (byLabel.size < 5) return null;
+
+      const items = Array.from(byLabel.values()).sort(function(a, b) {
+        if (a.rarity !== b.rarity) return a.rarity - b.rarity;
+        return a.key.localeCompare(b.key);
+      });
+
+      const rebuilt = {};
+      for (const item of items) rebuilt[item.key] = item.rarity;
+      const cleaned = { question: rawPrompt.question.trim(), answers: rebuilt };
+      if (typeof rawPrompt.area === "string" && rawPrompt.area.trim()) {
+        cleaned.area = rawPrompt.area.trim();
+      } else if (Array.isArray(rawPrompt.areas) && rawPrompt.areas.length > 0) {
+        cleaned.areas = rawPrompt.areas;
+      }
+      return cleaned;
+    }
+
+    let activePromptPool = [];
+
+    function setPackStatus(message) {
+      const statusEl = document.getElementById("pack-status");
+      if (statusEl) statusEl.textContent = message;
+    }
+
+    function applyQuestionPack(pack, sourceLabel) {
+      const normalizedPack = Array.isArray(pack) ? { prompts: pack } : pack;
+      if (!normalizedPack || !Array.isArray(normalizedPack.prompts)) {
+        setPackStatus('Invalid pack: expected { "prompts": [...] } or a [...] array.');
+        return;
+      }
+      if (normalizedPack.aliases && typeof normalizedPack.aliases === "object") {
+        Object.assign(ALIAS_MAP, normalizedPack.aliases);
+      }
+      if (normalizedPack.displayLabels && typeof normalizedPack.displayLabels === "object") {
+        Object.assign(DISPLAY_LABELS, normalizedPack.displayLabels);
+      }
+      if (normalizedPack.kFacts && typeof normalizedPack.kFacts === "object") {
+        Object.assign(K_FACTS, normalizedPack.kFacts);
+      }
+      const flatPrompts = normalizedPack.prompts.flat(Infinity);
+      const cleanedList = [];
+      for (const raw of flatPrompts) {
+        const cleaned = sanitizeAndValidatePrompt(raw);
+        if (cleaned) cleanedList.push(cleaned);
+      }
+      if (cleanedList.length === 0) {
+        setPackStatus("No valid prompts found (each needs at least 5 distinct answers).");
+        return;
+      }
+      activePromptPool = cleanedList;
+      setPackStatus("Loaded " + cleanedList.length + " prompt(s) from " + sourceLabel + ".");
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length;
+      const n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, function() { return new Array(n + 1).fill(0); });
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function findBestMatch(rawQuery, prompt) {
+      const normQuery = normalizeInput(rawQuery);
+      if (!normQuery) return null;
+
+      const unambiguousMap = getUnambiguousFormsMap(prompt);
+      const candidates = [];
+      for (const [key, rarity] of Object.entries(prompt.answers || {})) {
+        const forms = unambiguousMap.get(key) || [];
+        for (const form of forms) {
+          candidates.push({ key, normForm: form, rarity });
+        }
+      }
+
+      for (const item of candidates) {
+        if (item.normForm === normQuery) {
+          const tier = getTierForRarity(item.rarity);
+          return { matchedKey: item.key, rarity: item.rarity, pts: tier.pts, tierLabel: tier.label, isExact: true };
+        }
+      }
+
+      let best = null;
+      let bestScore = Infinity;
+      for (const item of candidates) {
+        if (!item.normForm) continue;
+        const dist = levenshtein(normQuery, item.normForm);
+        const maxLen = Math.max(normQuery.length, item.normForm.length);
+        const ratio = maxLen > 0 ? dist / maxLen : 1;
+        let maxDist = 1;
+        if (maxLen >= 5 && maxLen <= 8) maxDist = 2;
+        else if (maxLen >= 9 && maxLen <= 14) maxDist = 3;
+        else if (maxLen > 14) maxDist = 4;
+
+        if (dist <= maxDist && ratio <= 0.34) {
+          const score = dist + ratio * 2;
+          if (score < bestScore) {
+            bestScore = score;
+            best = item;
+          }
+        }
+      }
+
+      if (!best) return null;
+      const tier = getTierForRarity(best.rarity);
+      return { matchedKey: best.key, rarity: best.rarity, pts: tier.pts, tierLabel: tier.label, isExact: false };
+    }
+
+    function createDefaultCumulativeStats() {
       return {
-        id: String(rawPrompt.id || `prompt-${index + 1}`),
-        text,
-        areas: inferAreasFromPrompt(rawPrompt),
-        answers
+        roundsPlayed: 0,
+        bestScore: null,
+        totalPoints: 0,
+        totalPrompts: 0,
+        tiers: {
+          "One in a Krillion": 0,
+          "Deep Cut": 0,
+          "Rare": 0,
+          "Schooler": 0,
+          "Plankton": 0,
+          "Skipped": 0,
+          "Time's up": 0
+        },
+        areas: {}
       };
     }
 
-    function applyQuestionPack(pack, sourceLabel = "Custom Pack") {
-      const safePack = pack && typeof pack === "object" ? pack : STARTER_PACK;
-      const rawPrompts = Array.isArray(safePack.prompts) ? safePack.prompts : [];
-      const validPrompts = rawPrompts
-        .map((p, idx) => sanitizeAndValidatePrompt(p, idx))
-        .filter(Boolean);
-
-      state.prompts = validPrompts.length > 0 ? validPrompts : STARTER_PACK.prompts;
-      state.aliases = safePack.aliases && typeof safePack.aliases === "object" ? safePack.aliases : {};
-      state.kFacts = safePack.kFacts && typeof safePack.kFacts === "object" ? safePack.kFacts : {};
-      state.packSource = `${sourceLabel} (${state.prompts.length} prompts)`;
-      state.selectedArea = "all";
-      state.lastResult = null;
-
-      populateAreaFilter();
-      pickNextPrompt();
-      render();
+    function loadCumulativeStats() {
+      const base = createDefaultCumulativeStats();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return base;
+        return {
+          roundsPlayed: typeof parsed.roundsPlayed === "number" ? parsed.roundsPlayed : 0,
+          bestScore: typeof parsed.bestScore === "number" ? parsed.bestScore : null,
+          totalPoints: typeof parsed.totalPoints === "number" ? parsed.totalPoints : 0,
+          totalPrompts: typeof parsed.totalPrompts === "number" ? parsed.totalPrompts : 0,
+          tiers: Object.assign({}, base.tiers, parsed.tiers || {}),
+          areas: parsed.areas && typeof parsed.areas === "object" ? parsed.areas : {}
+        };
+      } catch (err) {
+        return base;
+      }
     }
 
-    function getAllAreas() {
-      const set = new Set();
-      for (const p of state.prompts) {
-        for (const area of p.areas) {
-          set.add(area);
+    function saveCumulativeStats(stats) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch (err) {
+        // Ignore storage quota or privacy mode errors
+      }
+    }
+
+    let cumulativeStats = loadCumulativeStats();
+
+    function recordRoundInCumulativeStats(results, totalPts) {
+      cumulativeStats.roundsPlayed += 1;
+      if (cumulativeStats.bestScore === null || totalPts > cumulativeStats.bestScore) {
+        cumulativeStats.bestScore = totalPts;
+      }
+      cumulativeStats.totalPoints += totalPts;
+      cumulativeStats.totalPrompts += results.length;
+
+      for (const item of results) {
+        const tierKey = item.tierLabel;
+        cumulativeStats.tiers[tierKey] = (cumulativeStats.tiers[tierKey] || 0) + 1;
+
+        const areaName = inferAreaFromPrompt(item.prompt);
+        if (!cumulativeStats.areas[areaName]) {
+          cumulativeStats.areas[areaName] = {
+            promptsCount: 0,
+            pointsSum: 0,
+            lowOrZeroCount: 0
+          };
         }
-      }
-      return Array.from(set).sort((a, b) => a.localeCompare(b));
-    }
-
-    function populateAreaFilter() {
-      const select = document.getElementById("areaFilter");
-      const areas = getAllAreas();
-      select.innerHTML = `<option value="all">All Areas</option>` +
-        areas.map((a) => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join("");
-      select.value = state.selectedArea;
-    }
-
-    function getFilteredPrompts() {
-      if (state.selectedArea === "all") return state.prompts;
-      return state.prompts.filter((p) => p.areas.includes(state.selectedArea));
-    }
-
-    function pickNextPrompt() {
-      const pool = getFilteredPrompts();
-      if (pool.length === 0) {
-        state.currentPrompt = null;
-        return;
-      }
-      if (pool.length === 1) {
-        state.currentPrompt = pool[0];
-        return;
-      }
-      const candidates = pool.filter((p) => !state.currentPrompt || p.id !== state.currentPrompt.id);
-      const list = candidates.length > 0 ? candidates : pool;
-      state.currentPrompt = list[Math.floor(Math.random() * list.length)];
-    }
-
-    function expandTermsForAnswer(answerName) {
-      const normMain = normalizeText(answerName);
-      const terms = new Set();
-      if (normMain) terms.add(normMain);
-
-      const extraAliases = state.aliases[normMain] || state.aliases[answerName] || [];
-      if (Array.isArray(extraAliases)) {
-        for (const alias of extraAliases) {
-          const nAlias = normalizeText(alias);
-          if (nAlias) terms.add(nAlias);
-        }
-      }
-      return Array.from(terms);
-    }
-
-    function isFuzzyMatch(guessNorm, candidateNorm) {
-      if (!guessNorm || !candidateNorm) return false;
-      if (guessNorm === candidateNorm) return true;
-      const maxLen = Math.max(guessNorm.length, candidateNorm.length);
-      if (maxLen < 5) return false;
-      const allowedDist = maxLen >= 10 ? 2 : 1;
-      return levenshteinDistance(guessNorm, candidateNorm) <= allowedDist;
-    }
-
-    function evaluateGuess(rawGuess, prompt) {
-      const guessNorm = normalizeText(rawGuess);
-      if (!guessNorm || !prompt) {
-        return { matched: false, score: 0, matchedAnswer: null, reason: "empty" };
-      }
-
-      const termSets = prompt.answers.map((ans) => ({
-        answer: ans,
-        terms: expandTermsForAnswer(ans.name)
-      }));
-
-      // Avoid single-word / ambiguous term collisions across distinct answers in the same prompt
-      const termOwnerCount = new Map();
-      for (const item of termSets) {
-        const uniqueInItem = new Set(item.terms);
-        for (const t of uniqueInItem) {
-          termOwnerCount.set(t, (termOwnerCount.get(t) || 0) + 1);
+        const aStat = cumulativeStats.areas[areaName];
+        aStat.promptsCount += 1;
+        aStat.pointsSum += item.pts;
+        if (item.pts <= 10) {
+          aStat.lowOrZeroCount += 1;
         }
       }
 
-      for (const item of termSets) {
-        for (const term of item.terms) {
-          if (termOwnerCount.get(term) > 1 && term.split(" ").length === 1) {
-            continue;
-          }
-          if (isFuzzyMatch(guessNorm, term)) {
-            return {
-              matched: true,
-              score: Number(item.answer.score) || 0,
-              matchedAnswer: item.answer.name,
-              reason: "matched"
-            };
-          }
-        }
-      }
-
-      return { matched: false, score: 0, matchedAnswer: null, reason: "no-match" };
+      saveCumulativeStats(cumulativeStats);
     }
 
-    function recordResult(prompt, result) {
-      const s = state.stats;
-      s.totalAttempts += 1;
-      const isLowOrZero = !result.matched || result.score <= 10;
-      if (result.matched) {
-        s.correctCount += 1;
-        s.totalScore += result.score;
+    const ROUNDS_PER_GAME = 7;
+    const SECONDS_PER_PROMPT = 25;
+
+    let roundPrompts = [];
+    let currentIndex = 0;
+    let roundResults = [];
+    let timeLeft = SECONDS_PER_PROMPT;
+    let timerId = null;
+    let pendingSuggestion = null;
+    let isPromptScored = false;
+    let confirmResetPending = false;
+
+    const startScreen = document.getElementById("start-screen");
+    const gameScreen = document.getElementById("game-screen");
+    const endScreen = document.getElementById("end-screen");
+    const summaryView = document.getElementById("summary-view");
+    const statsView = document.getElementById("stats-view");
+    const statPlayed = document.getElementById("stat-played");
+    const statBest = document.getElementById("stat-best");
+    const statAvg = document.getElementById("stat-avg");
+    const progressEl = document.getElementById("progress");
+    const liveScoreEl = document.getElementById("live-score");
+    const timerEl = document.getElementById("timer");
+    const promptAreaTagEl = document.getElementById("prompt-area-tag");
+    const promptTextEl = document.getElementById("prompt-text");
+    const answerForm = document.getElementById("answer-form");
+    const answerInput = document.getElementById("answer-input");
+    const feedbackMsg = document.getElementById("feedback-msg");
+    const dymBox = document.getElementById("dym-box");
+    const dymText = document.getElementById("dym-text");
+    const dymYesBtn = document.getElementById("dym-yes-btn");
+    const dymNoBtn = document.getElementById("dym-no-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const giveupBtn = document.getElementById("giveup-btn");
+    const instantRevealEl = document.getElementById("instant-reveal");
+    const revealTierEl = document.getElementById("reveal-tier");
+    const revealPtsEl = document.getElementById("reveal-pts");
+    const revealSubEl = document.getElementById("reveal-sub");
+    const nextBtn = document.getElementById("next-btn");
+    const totalScoreEl = document.getElementById("total-score");
+    const resultsListEl = document.getElementById("results-list");
+    const openStatsBtn = document.getElementById("open-stats-btn");
+    const backToSummaryBtn = document.getElementById("back-to-summary-btn");
+    const resetStatsBtn = document.getElementById("reset-stats-btn");
+    const cumRoundsEl = document.getElementById("cum-rounds");
+    const cumPointsEl = document.getElementById("cum-points");
+    const cumAvgEl = document.getElementById("cum-avg");
+    const focusAreasBox = document.getElementById("focus-areas-box");
+    const areaBreakdownEl = document.getElementById("area-breakdown");
+    const tierBreakdownEl = document.getElementById("tier-breakdown");
+    const packFileInput = document.getElementById("pack-file-input");
+    const loadPackBtn = document.getElementById("load-pack-btn");
+
+    function updateStartStats() {
+      statPlayed.textContent = String(cumulativeStats.roundsPlayed);
+      statBest.textContent = cumulativeStats.bestScore === null ? "--" : String(cumulativeStats.bestScore);
+      if (cumulativeStats.totalPrompts > 0) {
+        const avg = (cumulativeStats.totalPoints / cumulativeStats.totalPrompts).toFixed(1);
+        statAvg.textContent = avg + " pts";
+      } else {
+        statAvg.textContent = "--";
       }
-      if (isLowOrZero) {
-        s.lowOrZeroCount += 1;
-      }
-
-      for (const area of prompt.areas) {
-        if (!s.byArea[area]) {
-          s.byArea[area] = { attempts: 0, correct: 0, score: 0 };
-        }
-        s.byArea[area].attempts += 1;
-        if (result.matched) {
-          s.byArea[area].correct += 1;
-          s.byArea[area].score += result.score;
-        }
-      }
-
-      saveStats();
-    }
-
-    function handleGuessSubmit(event) {
-      event.preventDefault();
-      if (!state.currentPrompt) return;
-
-      const input = document.getElementById("guessInput");
-      const rawGuess = input ? input.value : "";
-      const result = evaluateGuess(rawGuess, state.currentPrompt);
-      recordResult(state.currentPrompt, result);
-
-      const primaryKey = normalizeText(result.matchedAnswer || state.currentPrompt.answers[0]?.name || "");
-      const kFact = state.kFacts[primaryKey] || state.kFacts[result.matchedAnswer || ""] || "";
-
-      state.lastResult = {
-        guess: rawGuess.trim(),
-        ...result,
-        acceptedAnswers: state.currentPrompt.answers.map((a) => `${a.name} (${a.score})`),
-        kFact
-      };
-
-      render();
-    }
-
-    function renderPlayView() {
-      const prompt = state.currentPrompt;
-      if (!prompt) {
-        return `
-          <div class="card">
-            <p class="prompt-text">No prompts match the selected area filter.</p>
-          </div>
-        `;
-      }
-
-      let feedbackHtml = "";
-      if (state.lastResult) {
-        const r = state.lastResult;
-        const cls = r.matched ? (r.score <= 10 ? "warn" : "good") : "bad";
-        const headline = r.matched
-          ? `Matched <strong>${escapeHtml(r.matchedAnswer)}</strong> (+${r.score} pts)`
-          : `No match for "<strong>${escapeHtml(r.guess)}</strong>"`;
-
-        feedbackHtml = `
-          <div class="feedback ${cls}">
-            <div>${headline}</div>
-            <div class="kfact">Accepted: ${escapeHtml(r.acceptedAnswers.join(", "))}</div>
-            ${r.kFact ? `<div class="kfact"><strong>Fact:</strong> ${escapeHtml(r.kFact)}</div>` : ""}
-          </div>
-        `;
-      }
-
-      return `
-        <div class="card">
-          <div class="prompt-header">
-            <span>Areas: <strong>${escapeHtml(prompt.areas.join(", "))}</strong></span>
-            <span>Prompt ID: ${escapeHtml(prompt.id)}</span>
-          </div>
-          <p class="prompt-text">${escapeHtml(prompt.text)}</p>
-          <form id="guessForm" class="guess-form">
-            <input
-              id="guessInput"
-              type="text"
-              placeholder="Type your answer..."
-              autocomplete="off"
-              required
-            />
-            <button type="submit" class="primary">Submit Guess</button>
-            <button id="skipBtn" type="button">Next Prompt</button>
-          </form>
-          ${feedbackHtml}
-        </div>
-      `;
     }
 
     function renderStatsView() {
-      const s = state.stats;
-      const accuracy = s.totalAttempts > 0
-        ? `${Math.round((s.correctCount / s.totalAttempts) * 100)}%`
-        : "0%";
+      confirmResetPending = false;
+      resetStatsBtn.textContent = "Reset Cumulative Stats";
 
-      const areaEntries = Object.entries(s.byArea).sort((a, b) => a[0].localeCompare(b[0]));
-      const areaRowsHtml = areaEntries.length > 0
-        ? areaEntries.map(([area, item]) => {
-            const areaAcc = item.attempts > 0
-              ? `${Math.round((item.correct / item.attempts) * 100)}%`
-              : "0%";
-            return `
-              <tr>
-                <td>${escapeHtml(area)}</td>
-                <td>${item.attempts}</td>
-                <td>${item.correct}</td>
-                <td>${areaAcc}</td>
-                <td>${item.score}</td>
-              </tr>
-            `;
-          }).join("")
-        : `<tr><td colspan="5" class="meta">No area stats recorded yet.</td></tr>`;
+      cumRoundsEl.textContent = String(cumulativeStats.roundsPlayed);
+      cumPointsEl.textContent = String(cumulativeStats.totalPoints);
+      if (cumulativeStats.totalPrompts > 0) {
+        cumAvgEl.textContent = (cumulativeStats.totalPoints / cumulativeStats.totalPrompts).toFixed(1) + " pts";
+      } else {
+        cumAvgEl.textContent = "--";
+      }
 
-      return `
-        <div class="card">
-          <h2 style="margin-top:0;">Session &amp; Cumulative Stats</h2>
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-label">Total Score</div>
-              <div class="stat-value">${s.totalScore}</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Accuracy</div>
-              <div class="stat-value">${accuracy} (${s.correctCount}/${s.totalAttempts})</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Low / Zero Rarity</div>
-              <div class="stat-value">${s.lowOrZeroCount} Plankton/skip</div>
-            </div>
-          </div>
+      const areaEntries = Object.entries(cumulativeStats.areas || {})
+        .filter(function(entry) { return entry[1] && entry[1].promptsCount > 0; })
+        .map(function(entry) {
+          const name = entry[0];
+          const data = entry[1];
+          return {
+            name: name,
+            count: data.promptsCount,
+            avg: data.pointsSum / data.promptsCount,
+            lowOrZeroCount: data.lowOrZeroCount || 0
+          };
+        })
+        .sort(function(a, b) {
+          if (a.avg !== b.avg) return a.avg - b.avg;
+          return b.count - a.count;
+        });
 
-          <table>
-            <thead>
-              <tr>
-                <th>Area</th>
-                <th>Attempts</th>
-                <th>Correct</th>
-                <th>Accuracy</th>
-                <th>Points</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${areaRowsHtml}
-            </tbody>
-          </table>
+      const eligibleForFocus = areaEntries.filter(function(a) { return a.count >= 2; });
+      if (eligibleForFocus.length === 0) {
+        focusAreasBox.innerHTML =
+          "<strong>Keep playing!</strong> Once you answer at least 2 prompts in an area, we will highlight your lowest-average categories here with targeted tips.";
+      } else {
+        const topFocus = eligibleForFocus.slice(0, 2);
+        const lines = topFocus.map(function(item) {
+          const tip =
+            item.lowOrZeroCount > 0
+              ? "You've had " + item.lowOrZeroCount + " Plankton/skip/timeout pick(s) here—check the ranked answers after rounds to spot deep cuts."
+              : "Solid base—try aiming past Schooler/Rare picks to grab more Deep Cut or One in a Krillion answers.";
+          return "<div><strong>" + item.name + "</strong> (avg " + item.avg.toFixed(1) + " pts across " + item.count + " prompts): " + tip + "</div>";
+        });
+        focusAreasBox.innerHTML = lines.join('<div style="height:8px;"></div>');
+      }
 
-          <div class="actions-row">
-            <button id="resetStatsBtn" type="button">Reset Stats</button>
-          </div>
-        </div>
-      `;
+      areaBreakdownEl.innerHTML = "";
+      if (areaEntries.length === 0) {
+        areaBreakdownEl.innerHTML = '<div class="area-row"><span class="area-sub">No area data recorded yet.</span></div>';
+      } else {
+        areaEntries.forEach(function(item) {
+          const row = document.createElement("div");
+          row.className = "area-row";
+
+          const left = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "area-name";
+          title.textContent = item.name;
+
+          const sub = document.createElement("div");
+          sub.className = "area-sub";
+          sub.textContent = item.count + " prompt(s) played • " + item.lowOrZeroCount + " Plankton / 0-pt";
+
+          left.appendChild(title);
+          left.appendChild(sub);
+
+          const badge = document.createElement("span");
+          badge.className = "badge " + (item.avg >= 45 ? "good" : "bad");
+          badge.textContent = item.avg.toFixed(1) + " avg";
+
+          row.appendChild(left);
+          row.appendChild(badge);
+          areaBreakdownEl.appendChild(row);
+        });
+      }
+
+      tierBreakdownEl.innerHTML = "";
+      const orderedTiers = [
+        "One in a Krillion",
+        "Deep Cut",
+        "Rare",
+        "Schooler",
+        "Plankton",
+        "Skipped",
+        "Time's up"
+      ];
+      orderedTiers.forEach(function(tLabel) {
+        const chip = document.createElement("div");
+        chip.className = "tier-chip";
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = tLabel;
+        const valStrong = document.createElement("strong");
+        valStrong.textContent = String((cumulativeStats.tiers && cumulativeStats.tiers[tLabel]) || 0);
+        chip.appendChild(labelSpan);
+        chip.appendChild(valStrong);
+        tierBreakdownEl.appendChild(chip);
+      });
     }
 
-    function render() {
-      document.getElementById("packStatus").textContent = `Pack: ${state.packSource}`;
-      document.getElementById("playTabBtn").classList.toggle("active", state.activeTab === "play");
-      document.getElementById("statsTabBtn").classList.toggle("active", state.activeTab === "stats");
+    function showSummaryView() {
+      statsView.classList.add("hidden");
+      summaryView.classList.remove("hidden");
+    }
 
-      const container = document.getElementById("viewContainer");
-      container.innerHTML = state.activeTab === "play" ? renderPlayView() : renderStatsView();
+    function showStatsView() {
+      renderStatsView();
+      summaryView.classList.add("hidden");
+      statsView.classList.remove("hidden");
+    }
 
-      if (state.activeTab === "play") {
-        const form = document.getElementById("guessForm");
-        if (form) form.addEventListener("submit", handleGuessSubmit);
+    function getCurrentTotalScore() {
+      return roundResults.reduce(function(sum, r) { return sum + r.pts; }, 0);
+    }
 
-        const skipBtn = document.getElementById("skipBtn");
-        if (skipBtn) {
-          skipBtn.addEventListener("click", () => {
-            state.lastResult = null;
-            pickNextPrompt();
-            render();
-          });
-        }
-
-        const guessInput = document.getElementById("guessInput");
-        if (guessInput) guessInput.focus();
-      } else {
-        const resetBtn = document.getElementById("resetStatsBtn");
-        if (resetBtn) resetBtn.addEventListener("click", resetStats);
+    function updateLiveScoreHUD(animate) {
+      liveScoreEl.textContent = "Total: " + getCurrentTotalScore() + " pts";
+      if (animate) {
+        liveScoreEl.classList.remove("bump");
+        void liveScoreEl.offsetWidth;
+        liveScoreEl.classList.add("bump");
       }
     }
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function pickRandomPrompts(count) {
+      const pool = activePromptPool.slice();
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = tmp;
+      }
+      return pool.slice(0, Math.min(count, pool.length));
     }
 
-    async function initApp() {
-      document.getElementById("playTabBtn").addEventListener("click", () => {
-        state.activeTab = "play";
-        render();
+    function clearTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function hideSuggestion() {
+      pendingSuggestion = null;
+      dymBox.classList.add("hidden");
+      dymText.textContent = "";
+    }
+
+    function startTimer() {
+      clearTimer();
+      timeLeft = SECONDS_PER_PROMPT;
+      timerEl.textContent = timeLeft + "s";
+      timerEl.classList.toggle("low", timeLeft <= 7);
+
+      timerId = setInterval(function() {
+        timeLeft -= 1;
+        timerEl.textContent = Math.max(0, timeLeft) + "s";
+        timerEl.classList.toggle("low", timeLeft <= 7);
+        if (timeLeft <= 0) {
+          clearTimer();
+          finalizePrompt("", "", 0, "Time's up", "Time ran out before an answer was submitted.");
+        }
+      }, 1000);
+    }
+
+    function goToNextPrompt() {
+      if (!isPromptScored) return;
+      currentIndex += 1;
+      if (currentIndex < roundPrompts.length) loadPrompt();
+      else finishRound();
+    }
+
+    function finalizePrompt(displayAnswer, matchedKey, pts, tierLabel, summaryText) {
+      if (isPromptScored) return;
+      isPromptScored = true;
+      clearTimer();
+      hideSuggestion();
+
+      answerInput.disabled = true;
+      submitBtn.disabled = true;
+      giveupBtn.disabled = true;
+
+      const prompt = roundPrompts[currentIndex];
+      roundResults.push({
+        question: prompt.question,
+        userAnswer: displayAnswer,
+        matchedKey: matchedKey || "",
+        pts: pts,
+        tierLabel: tierLabel,
+        prompt: prompt
       });
 
-      document.getElementById("statsTabBtn").addEventListener("click", () => {
-        state.activeTab = "stats";
-        render();
-      });
+      updateLiveScoreHUD(true);
+      revealTierEl.textContent = tierLabel;
+      revealPtsEl.textContent = (pts > 0 ? "+" : "") + pts + " pts";
+      revealPtsEl.classList.toggle("zero", pts <= 0);
+      revealSubEl.textContent = summaryText;
 
-      document.getElementById("areaFilter").addEventListener("change", (e) => {
-        state.selectedArea = e.target.value;
-        state.lastResult = null;
-        pickNextPrompt();
-        render();
-      });
+      instantRevealEl.classList.remove("hidden", "pop", "krillion-glow");
+      if (pts === 100) instantRevealEl.classList.add("krillion-glow");
+      void instantRevealEl.offsetWidth;
+      instantRevealEl.classList.add("pop");
+      nextBtn.textContent = currentIndex + 1 >= roundPrompts.length ? "See Round Summary (Enter)" : "Next Prompt (Enter)";
+      setTimeout(function() { nextBtn.focus(); }, 0);
+    }
 
-      const fileInput = document.getElementById("packFileInput");
-      document.getElementById("loadFileBtn").addEventListener("click", () => fileInput.click());
-      fileInput.addEventListener("change", async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
+    function loadPrompt() {
+      const prompt = roundPrompts[currentIndex];
+      isPromptScored = false;
+      progressEl.textContent = "Prompt " + (currentIndex + 1) + " of " + roundPrompts.length;
+      updateLiveScoreHUD(false);
+      promptAreaTagEl.textContent = inferAreaFromPrompt(prompt);
+      promptTextEl.textContent = prompt.question;
+      answerInput.disabled = false;
+      submitBtn.disabled = false;
+      giveupBtn.disabled = false;
+      answerInput.value = "";
+      feedbackMsg.textContent = "";
+      instantRevealEl.classList.add("hidden");
+      hideSuggestion();
+      startTimer();
+      answerInput.focus();
+    }
+
+    function finishRound() {
+      clearTimer();
+      gameScreen.classList.add("hidden");
+      endScreen.classList.remove("hidden");
+      showSummaryView();
+
+      const totalPts = getCurrentTotalScore();
+      recordRoundInCumulativeStats(roundResults, totalPts);
+      updateStartStats();
+
+      totalScoreEl.textContent = "Final Score: " + totalPts + " pts";
+      resultsListEl.innerHTML = "";
+
+      roundResults.forEach(function(item, idx) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "result-item";
+
+        const row = document.createElement("div");
+        row.className = "result-row";
+        row.setAttribute("role", "button");
+        row.setAttribute("tabindex", "0");
+
+        const left = document.createElement("div");
+        const qTitle = document.createElement("div");
+        qTitle.style.fontWeight = "700";
+        qTitle.textContent = (idx + 1) + ". " + item.question;
+
+        const ansLine = document.createElement("div");
+        ansLine.style.fontSize = "0.86rem";
+        ansLine.style.color = "var(--muted)";
+        ansLine.style.marginTop = "3px";
+        ansLine.textContent = "Your answer: " + (item.userAnswer || "(none)");
+
+        const areaName = inferAreaFromPrompt(item.prompt);
+        const metaLine = document.createElement("div");
+        metaLine.className = "result-meta";
+        metaLine.textContent = areaName + " • " + item.tierLabel + " • Tap to view ranked answers";
+
+        left.appendChild(qTitle);
+        left.appendChild(ansLine);
+        left.appendChild(metaLine);
+
+        const badge = document.createElement("span");
+        badge.className = "badge " + (item.pts > 0 ? "good" : "bad");
+        badge.textContent = item.pts + " pts";
+
+        row.appendChild(left);
+        row.appendChild(badge);
+
+        const panel = document.createElement("div");
+        panel.className = "ranked-panel";
+
+        const dedupedByLabel = new Map();
+        for (const [key, rarity] of Object.entries(item.prompt.answers || {})) {
+          const label = formatAnswerLabel(key);
+          const normLabel = label.toLowerCase();
+          const tier = getTierForRarity(rarity);
+          const existing = dedupedByLabel.get(normLabel);
+          if (!existing || tier.pts > existing.pts) {
+            dedupedByLabel.set(normLabel, {
+              key: key,
+              label: label,
+              rarity: rarity,
+              pts: tier.pts,
+              tierLabel: tier.label
+            });
+          }
+        }
+
+        const ranked = Array.from(dedupedByLabel.values()).sort(function(a, b) {
+          if (b.pts !== a.pts) return b.pts - a.pts;
+          return a.label.localeCompare(b.label);
+        });
+
+        const factBox = document.createElement("div");
+        factBox.className = "krillion-fact";
+        const krillionPick = ranked[0] || null;
+        const topKey = krillionPick ? krillionPick.key.toLowerCase() : "";
+        const customFact = K_FACTS[topKey];
+        if (!krillionPick) {
+          factBox.textContent = DEFAULT_K_FACT;
+        } else if (customFact) {
+          factBox.textContent = krillionPick.tierLabel + " (" + krillionPick.label + "): " + customFact;
+        } else if (krillionPick.pts === 100) {
+          factBox.textContent = DEFAULT_K_FACT + " Top Krillion pick: " + krillionPick.label + ".";
+        } else {
+          factBox.textContent =
+            "Highest-scoring answer in this prompt: " +
+            krillionPick.label +
+            " (" +
+            krillionPick.tierLabel +
+            ", " +
+            krillionPick.pts +
+            " pts).";
+        }
+        panel.appendChild(factBox);
+
+        const grid = document.createElement("div");
+        grid.className = "ranked-grid";
+        const pickedKeyNorm = normalizeInput(item.matchedKey || item.userAnswer || "");
+
+        ranked.forEach(function(entry, rIdx) {
+          const entryEl = document.createElement("div");
+          entryEl.className = "ranked-entry";
+          if (rIdx === 0) entryEl.classList.add("krillion-top");
+          if (pickedKeyNorm && normalizeInput(entry.key) === pickedKeyNorm) entryEl.classList.add("picked");
+
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = (rIdx + 1) + ". " + entry.label;
+
+          const rightGroup = document.createElement("span");
+          rightGroup.style.display = "flex";
+          rightGroup.style.alignItems = "center";
+
+          const tierSpan = document.createElement("span");
+          tierSpan.className = "ranked-tier-tag";
+          tierSpan.textContent = entry.tierLabel;
+
+          const ptsSpan = document.createElement("span");
+          ptsSpan.className = "ranked-pts";
+          ptsSpan.textContent = entry.pts + " pts";
+
+          rightGroup.appendChild(tierSpan);
+          rightGroup.appendChild(ptsSpan);
+          entryEl.appendChild(nameSpan);
+          entryEl.appendChild(rightGroup);
+          grid.appendChild(entryEl);
+        });
+
+        panel.appendChild(grid);
+        const togglePanel = function() { panel.classList.toggle("open"); };
+        row.addEventListener("click", togglePanel);
+        row.addEventListener("keydown", function(ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            togglePanel();
+          }
+        });
+        wrapper.appendChild(row);
+        wrapper.appendChild(panel);
+        resultsListEl.appendChild(wrapper);
+      });
+    }
+
+    function acceptPendingSuggestion() {
+      if (!pendingSuggestion || isPromptScored) return;
+      const match = pendingSuggestion.match;
+      const label = formatAnswerLabel(match.matchedKey);
+      finalizePrompt(label, match.matchedKey, match.pts, match.tierLabel, 'Matched "' + label + '" (' + match.tierLabel + ').');
+    }
+
+    answerForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (isPromptScored) {
+        goToNextPrompt();
+        return;
+      }
+      if (pendingSuggestion) {
+        acceptPendingSuggestion();
+        return;
+      }
+      const raw = answerInput.value.trim();
+      if (!raw) {
+        feedbackMsg.textContent = "Type an answer or click Skip.";
+        return;
+      }
+      const match = findBestMatch(raw, roundPrompts[currentIndex]);
+      if (!match) {
+        feedbackMsg.textContent = "Not a valid answer for this prompt—try another or Skip.";
+        return;
+      }
+      feedbackMsg.textContent = "";
+      const label = formatAnswerLabel(match.matchedKey);
+      if (match.isExact) {
+        finalizePrompt(label, match.matchedKey, match.pts, match.tierLabel, 'Locked in "' + label + '" — ' + match.tierLabel + '!');
+      } else {
+        pendingSuggestion = { match: match };
+        dymText.textContent = 'Did you mean "' + label + '"?';
+        dymBox.classList.remove("hidden");
+      }
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key !== "Enter") return;
+      if (gameScreen.classList.contains("hidden")) return;
+      if (!isPromptScored) return;
+      if (document.activeElement === nextBtn) return;
+      e.preventDefault();
+      goToNextPrompt();
+    });
+
+    dymYesBtn.addEventListener("click", acceptPendingSuggestion);
+    dymNoBtn.addEventListener("click", function() {
+      hideSuggestion();
+      answerInput.focus();
+    });
+
+    giveupBtn.addEventListener("click", function() {
+      if (!isPromptScored) finalizePrompt("", "", 0, "Skipped", "You skipped this prompt for 0 pts.");
+    });
+
+    nextBtn.addEventListener("click", goToNextPrompt);
+
+    function startNewRound() {
+      roundPrompts = pickRandomPrompts(ROUNDS_PER_GAME);
+      currentIndex = 0;
+      roundResults = [];
+      startScreen.classList.add("hidden");
+      endScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+      loadPrompt();
+    }
+
+    document.getElementById("start-btn").addEventListener("click", startNewRound);
+    document.getElementById("replay-btn").addEventListener("click", startNewRound);
+    document.getElementById("stats-replay-btn").addEventListener("click", startNewRound);
+    openStatsBtn.addEventListener("click", showStatsView);
+    backToSummaryBtn.addEventListener("click", showSummaryView);
+
+    resetStatsBtn.addEventListener("click", function() {
+      if (!confirmResetPending) {
+        confirmResetPending = true;
+        resetStatsBtn.textContent = "Click Again to Confirm Reset";
+        return;
+      }
+      confirmResetPending = false;
+      cumulativeStats = createDefaultCumulativeStats();
+      saveCumulativeStats(cumulativeStats);
+      updateStartStats();
+      renderStatsView();
+    });
+
+    loadPackBtn.addEventListener("click", function() {
+      packFileInput.click();
+    });
+
+    packFileInput.addEventListener("change", function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function() {
         try {
-          const text = await file.text();
-          const parsed = JSON.parse(text);
+          const parsed = JSON.parse(String(reader.result || ""));
           applyQuestionPack(parsed, file.name);
         } catch (err) {
-          alert(`Could not load JSON pack: ${err.message}`);
+          setPackStatus("Could not parse " + file.name + " as valid JSON.");
         }
-        fileInput.value = "";
-      });
+      };
+      reader.readAsText(file);
+      packFileInput.value = "";
+    });
 
-      try {
-        const encodedName = encodeURIComponent("in progresss_4.json");
-        const resp = await fetch(encodedName);
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const json = await resp.json();
-        applyQuestionPack(json, "in progresss_4.json");
-      } catch {
-        applyQuestionPack(STARTER_PACK, "Starter Pack (or use Load JSON Pack)");
+    const AUTO_PACK_URLS = [
+      "./in progresss_6.json",
+      "./in progress_6.json",
+      "./prompts.json",
+      "./gemini-code-1798168255354.json"
+    ];
+
+    async function autoLoadRepoPack() {
+      if (window.location.protocol === "file:") return;
+      for (const url of AUTO_PACK_URLS) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const text = await res.text();
+          const data = JSON.parse(text);
+          if (data) {
+            const cleanName = decodeURIComponent(url.replace(/^\.\//, ""));
+            applyQuestionPack(data, cleanName);
+            return;
+          }
+        } catch (err) {
+          // Try the next candidate filename if present
+        }
       }
     }
 
-    initApp();
+    applyQuestionPack(STARTER_PACK, "starter pack");
+    autoLoadRepoPack();
+    updateStartStats();
   </script>
 </body>
 </html>
