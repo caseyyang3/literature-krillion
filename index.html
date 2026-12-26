@@ -77,10 +77,10 @@
       margin-bottom: 10px;
     }
     p { color: var(--muted); line-height: 1.55; margin: 0 0 18px; }
-    .stats-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .stats-bar { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .stat-pill {
       flex: 1;
-      min-width: 120px;
+      min-width: 115px;
       background: var(--bg-alt);
       border: 1.5px solid #e7dcfb;
       padding: 11px 12px;
@@ -459,8 +459,9 @@
       <h1>Classic Literature Krillion</h1>
       <p>Answer prompts before the timer runs out and chase rare, deep-cut picks for maximum points.</p>
       <div class="stats-bar">
-        <div class="stat-pill">Rounds Played<strong id="stat-played">0</strong></div>
-        <div class="stat-pill">Best Score<strong id="stat-best">--</strong></div>
+        <div class="stat-pill">Games Played<strong id="stat-played">0</strong></div>
+        <div class="stat-pill">Highest Game<strong id="stat-best">--</strong></div>
+        <div class="stat-pill">Avg / Game<strong id="stat-game-avg">--</strong></div>
         <div class="stat-pill">Avg / Prompt<strong id="stat-avg">--</strong></div>
       </div>
       <ul class="rules">
@@ -524,8 +525,9 @@
         <div class="cute-tag">Cumulative Progress</div>
         <h1>Stats &amp; Focus Areas</h1>
         <div class="stats-bar">
-          <div class="stat-pill">Rounds Played<strong id="cum-rounds">0</strong></div>
-          <div class="stat-pill">Total Points<strong id="cum-points">0</strong></div>
+          <div class="stat-pill">Games Played<strong id="cum-rounds">0</strong></div>
+          <div class="stat-pill">Highest Game<strong id="cum-best">--</strong></div>
+          <div class="stat-pill">Avg / Game<strong id="cum-game-avg">--</strong></div>
           <div class="stat-pill">Avg / Prompt<strong id="cum-avg">--</strong></div>
         </div>
 
@@ -569,7 +571,7 @@
         {
           question: "Name a novel written by Jane Austen.",
           area: "Authors & Works",
-          areas: ["Authors & Works", "English", "19th Century"],
+          areas: ["Authors & Works", "English", "19th Century", "Social & Romance"],
           answers: {
             "pride and prejudice": 65,
             "sense and sensibility": 24,
@@ -584,7 +586,7 @@
         {
           question: "Name a novel by George Orwell.",
           area: "Authors & Works",
-          areas: ["Authors & Works", "English", "20th Century"],
+          areas: ["Authors & Works", "English", "20th Century", "Historical & Social"],
           answers: {
             "1984": 65,
             "animal farm": 54,
@@ -617,7 +619,7 @@
         {
           question: "Name a character from F. Scott Fitzgerald's 'The Great Gatsby'.",
           area: "Characters & Figures",
-          areas: ["Characters & Figures", "American", "20th Century"],
+          areas: ["Characters & Figures", "American", "20th Century", "Social & Romance"],
           answers: {
             "jay gatsby": 64,
             "daisy buchanan": 55,
@@ -636,7 +638,7 @@
         {
           question: "Name a character in 'The Handmaid's Tale' by Margaret Atwood.",
           area: "Characters & Figures",
-          areas: ["Characters & Figures", "Canadian", "20th Century"],
+          areas: ["Characters & Figures", "Canadian", "20th Century", "Historical & Social"],
           answers: {
             "offred": 65,
             "aunt lydia": 59,
@@ -843,8 +845,6 @@
       "places",
       "themes & motifs",
       "themes and motifs",
-      "themes",
-      "motifs",
       "awards & classics",
       "awards and classics",
       "classics",
@@ -914,17 +914,51 @@
       );
     }
 
+    function hasThemeKeyword(lower) {
+      return (
+        /\bsocial\b/.test(lower) ||
+        /\bromance\b/.test(lower) ||
+        /\bhistorical\b/.test(lower) ||
+        /\btheme\b/.test(lower) ||
+        /\bthemes\b/.test(lower) ||
+        /\bmotif\b/.test(lower) ||
+        /\bmotifs\b/.test(lower) ||
+        /\btragedy\b/.test(lower) ||
+        /\bcomedy\b/.test(lower) ||
+        /\bsatire\b/.test(lower) ||
+        /\bmystery\b/.test(lower) ||
+        /\bcrime\b/.test(lower) ||
+        /\bdetective\b/.test(lower) ||
+        /\bthriller\b/.test(lower) ||
+        /\bhorror\b/.test(lower) ||
+        /\bfantasy\b/.test(lower) ||
+        /\bscience fiction\b/.test(lower) ||
+        /\bsci-fi\b/.test(lower) ||
+        /\badventure\b/.test(lower) ||
+        /\bpolitical\b/.test(lower) ||
+        /\bphilosophical\b/.test(lower) ||
+        /\bfamily\b/.test(lower) ||
+        /\bcoming-of-age\b/.test(lower) ||
+        /\ballegory\b/.test(lower) ||
+        /\bdystopian\b/.test(lower) ||
+        /\butopian\b/.test(lower)
+      );
+    }
+
     function getAreaBucket(label) {
       const lower = String(label || "").toLowerCase().trim();
 
-      if (hasNationalityKeyword(lower) && !hasMovementKeyword(lower) && !hasPeriodKeyword(lower)) {
+      if (hasNationalityKeyword(lower) && !hasMovementKeyword(lower) && !hasPeriodKeyword(lower) && !hasThemeKeyword(lower)) {
         return "Nationalities";
       }
-      if (hasPeriodKeyword(lower)) {
+      if (hasPeriodKeyword(lower) && !hasThemeKeyword(lower)) {
         return "Periods";
       }
-      if (hasMovementKeyword(lower)) {
+      if (hasMovementKeyword(lower) && !hasThemeKeyword(lower)) {
         return "Movements";
+      }
+      if (hasThemeKeyword(lower)) {
+        return "Themes";
       }
       if (hasNationalityKeyword(lower)) {
         return "Nationalities";
@@ -941,6 +975,7 @@
       if (bucket === "Nationalities") return "area-pill origin";
       if (bucket === "Periods") return "area-pill era";
       if (bucket === "Movements") return "area-pill";
+      if (bucket === "Themes") return "area-pill";
       if (bucket === "Basic" && index === 0) return "area-pill primary";
       return "area-pill";
     }
@@ -1309,7 +1344,7 @@
 
     const ROUNDS_PER_GAME = 7;
     const SECONDS_PER_PROMPT = 25;
-    const GROUP_ORDER = ["Basic", "Nationalities", "Periods", "Movements", "Other Areas"];
+    const GROUP_ORDER = ["Basic", "Nationalities", "Periods", "Movements", "Themes", "Other Areas"];
 
     let roundPrompts = [];
     let currentIndex = 0;
@@ -1327,6 +1362,7 @@
     const statsView = document.getElementById("stats-view");
     const statPlayed = document.getElementById("stat-played");
     const statBest = document.getElementById("stat-best");
+    const statGameAvg = document.getElementById("stat-game-avg");
     const statAvg = document.getElementById("stat-avg");
     const progressEl = document.getElementById("progress");
     const liveScoreEl = document.getElementById("live-score");
@@ -1354,6 +1390,8 @@
     const backToSummaryBtn = document.getElementById("back-to-summary-btn");
     const resetStatsBtn = document.getElementById("reset-stats-btn");
     const cumRoundsEl = document.getElementById("cum-rounds");
+    const cumBestEl = document.getElementById("cum-best");
+    const cumGameAvgEl = document.getElementById("cum-game-avg");
     const cumPointsEl = document.getElementById("cum-points");
     const cumAvgEl = document.getElementById("cum-avg");
     const focusAreasBox = document.getElementById("focus-areas-box");
@@ -1363,6 +1401,12 @@
     function updateStartStats() {
       statPlayed.textContent = String(cumulativeStats.roundsPlayed);
       statBest.textContent = cumulativeStats.bestScore === null ? "--" : String(cumulativeStats.bestScore);
+      if (cumulativeStats.roundsPlayed > 0) {
+        const gameAvg = (cumulativeStats.totalPoints / cumulativeStats.roundsPlayed).toFixed(1);
+        statGameAvg.textContent = gameAvg + " pts";
+      } else {
+        statGameAvg.textContent = "--";
+      }
       if (cumulativeStats.totalPrompts > 0) {
         const avg = (cumulativeStats.totalPoints / cumulativeStats.totalPrompts).toFixed(1);
         statAvg.textContent = avg + " pts";
@@ -1393,7 +1437,12 @@
 
     function renderStatsView() {
       cumRoundsEl.textContent = String(cumulativeStats.roundsPlayed);
-      cumPointsEl.textContent = String(cumulativeStats.totalPoints);
+      cumBestEl.textContent = cumulativeStats.bestScore === null ? "--" : String(cumulativeStats.bestScore);
+      if (cumulativeStats.roundsPlayed > 0) {
+        cumGameAvgEl.textContent = (cumulativeStats.totalPoints / cumulativeStats.roundsPlayed).toFixed(1) + " pts";
+      } else {
+        cumGameAvgEl.textContent = "--";
+      }
       if (cumulativeStats.totalPrompts > 0) {
         cumAvgEl.textContent = (cumulativeStats.totalPoints / cumulativeStats.totalPrompts).toFixed(1) + " pts";
       } else {
