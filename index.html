@@ -146,6 +146,19 @@
       padding: 10px 16px;
       font-size: 0.92rem;
     }
+    .btn-rose-subtle {
+      background: #fff0f5;
+      color: #b5486e;
+      border: 1.5px solid #f2c4d4;
+      box-shadow: none;
+      margin-top: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+    }
+    .btn-rose-subtle:hover:not(:disabled) {
+      background: var(--accent-soft);
+      filter: none;
+    }
     .focus-slider-panel {
       margin-top: 10px;
       padding: 14px 16px;
@@ -594,7 +607,7 @@
         <div id="results-list"></div>
 
         <button id="open-stats-btn" type="button" class="btn-lavender">Stats &amp; Focus Areas</button>
-        <button id="summary-practice-focus-btn" type="button" class="btn-lavender">Practice Focus Areas</button>
+        <button id="summary-practice-focus-btn" type="button" class="btn-rose-subtle">Practice Focus Areas</button>
 
         <div id="focus-slider-panel" class="focus-slider-panel hidden">
           <div class="focus-slider-header">
@@ -636,7 +649,7 @@
         <div id="tier-breakdown" class="tier-grid"></div>
 
         <button id="back-to-summary-btn" type="button" class="btn-lavender">Back to Round Summary</button>
-        <button id="stats-practice-focus-btn" type="button" class="btn-lavender">Practice Focus Areas</button>
+        <button id="stats-practice-focus-btn" type="button" class="btn-rose-subtle">Practice Focus Areas</button>
         <button id="stats-replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
         <button id="reset-stats-btn" type="button" class="btn-secondary">Reset Cumulative Stats</button>
       </div>
