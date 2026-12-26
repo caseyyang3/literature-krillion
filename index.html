@@ -205,7 +205,6 @@
       border-radius: 999px;
       letter-spacing: 0.1px;
     }
-    /* Distinct color coding per group */
     .area-pill.pill-basic {
       background: var(--accent-soft);
       color: var(--accent-hover);
@@ -1487,11 +1486,18 @@
         .map(function(entry) {
           const name = entry[0];
           const data = entry[1];
+          const count = data.promptsCount;
+          const avg = data.pointsSum / count;
+          // Blend average with a baseline prior (40 pts, weight 2) so small samples don't overpower larger ones
+          const priorAvg = 40;
+          const priorWeight = 2;
+          const weightedScore = (data.pointsSum + priorWeight * priorAvg) / (count + priorWeight);
           return {
             name: name,
             bucket: getAreaBucket(name),
-            count: data.promptsCount,
-            avg: data.pointsSum / data.promptsCount,
+            count: count,
+            avg: avg,
+            weightedScore: weightedScore,
             lowOrZeroCount: data.lowOrZeroCount || 0
           };
         })
@@ -1500,10 +1506,17 @@
           return b.count - a.count;
         });
 
-      const eligibleForFocus = areaEntries.filter(function(a) { return a.count >= 2; });
+      const eligibleForFocus = areaEntries
+        .filter(function(a) { return a.count >= 2; })
+        .sort(function(a, b) {
+          if (a.weightedScore !== b.weightedScore) return a.weightedScore - b.weightedScore;
+          if (a.avg !== b.avg) return a.avg - b.avg;
+          return b.count - a.count;
+        });
+
       if (eligibleForFocus.length === 0) {
         focusAreasBox.innerHTML =
-          "<strong>Keep playing!</strong> Once you answer at least 2 prompts in an area, we will highlight your lowest-average categories here with targeted tips.";
+          "<strong>Keep playing!</strong> Once you answer at least 2 prompts in an area, we will weight your average with sample size to highlight your top focus areas here.";
       } else {
         const topFocus = eligibleForFocus.slice(0, 2);
         const lines = topFocus.map(function(item) {
@@ -1511,7 +1524,19 @@
             item.lowOrZeroCount > 0
               ? "You've had " + item.lowOrZeroCount + " Plankton/skip/timeout pick(s) here—check the ranked answers after rounds to spot deep cuts."
               : "Solid base—try aiming past Schooler/Rare picks to grab more Deep Cut or One in a Krillion answers.";
-          return "<div><strong>" + item.name + "</strong> (avg " + item.avg.toFixed(1) + " pts across " + item.count + " prompts): " + tip + "</div>";
+          return (
+            "<div><strong>" +
+            item.name +
+            "</strong> (avg " +
+            item.avg.toFixed(1) +
+            " pts across " +
+            item.count +
+            " prompts, weighted " +
+            item.weightedScore.toFixed(1) +
+            "): " +
+            tip +
+            "</div>"
+          );
         });
         focusAreasBox.innerHTML = lines.join('<div style="height:8px;"></div>');
       }
