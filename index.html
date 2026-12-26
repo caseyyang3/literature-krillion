@@ -203,25 +203,38 @@
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
+      letter-spacing: 0.1px;
+    }
+    /* Distinct color coding per group */
+    .area-pill.pill-basic {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid #f5c3d5;
+    }
+    .area-pill.pill-nationality {
+      background: var(--mint-soft);
+      color: var(--mint-text);
+      border: 1px solid #bfead9;
+    }
+    .area-pill.pill-period {
+      background: var(--warn-bg);
+      color: #7c5312;
+      border: 1px solid var(--warn-border);
+    }
+    .area-pill.pill-movement {
       background: var(--lavender-soft);
       color: #55348f;
       border: 1px solid #d8c8fa;
-      letter-spacing: 0.1px;
     }
-    .area-pill.primary {
-      background: var(--accent-soft);
-      color: var(--accent-hover);
-      border-color: #f5c3d5;
+    .area-pill.pill-theme {
+      background: #e6f4ff;
+      color: #1f5e8c;
+      border: 1px solid #c2e3fc;
     }
-    .area-pill.era {
-      background: var(--warn-bg);
-      color: #7c5312;
-      border-color: var(--warn-border);
-    }
-    .area-pill.origin {
-      background: var(--mint-soft);
-      color: var(--mint-text);
-      border-color: #bfead9;
+    .area-pill.pill-other {
+      background: #f3f4f6;
+      color: #4b5563;
+      border: 1px solid #d1d5db;
     }
     input[type="text"] {
       width: 100%;
@@ -819,9 +832,11 @@
       "american", "english", "british", "french", "russian", "german",
       "irish", "scottish", "welsh", "canadian", "australian", "new zealand",
       "japanese", "chinese", "indian", "spanish", "italian", "greek",
-      "roman", "nigerian", "colombian", "argentine", "argentinian", "mexican",
+      "roman", "nigerian", "sudanese", "scandinavian", "nordic",
+      "colombian", "argentine", "argentinian", "mexican",
       "chilean", "peruvian", "austrian", "czech", "polish", "swedish",
-      "norwegian", "dutch", "latin american", "european", "african", "asian",
+      "norwegian", "danish", "finnish", "icelandic", "dutch",
+      "latin american", "european", "african", "asian",
       "south african", "caribbean"
     ];
 
@@ -970,21 +985,39 @@
       return "Other Areas";
     }
 
-    function classifyAreaPill(label, index) {
-      const bucket = getAreaBucket(label);
-      if (bucket === "Nationalities") return "area-pill origin";
-      if (bucket === "Periods") return "area-pill era";
-      if (bucket === "Movements") return "area-pill";
-      if (bucket === "Themes") return "area-pill";
-      if (bucket === "Basic" && index === 0) return "area-pill primary";
-      return "area-pill";
+    function getPillClassForBucket(bucket) {
+      if (bucket === "Basic") return "area-pill pill-basic";
+      if (bucket === "Nationalities") return "area-pill pill-nationality";
+      if (bucket === "Periods") return "area-pill pill-period";
+      if (bucket === "Movements") return "area-pill pill-movement";
+      if (bucket === "Themes") return "area-pill pill-theme";
+      return "area-pill pill-other";
+    }
+
+    function classifyAreaPill(label) {
+      return getPillClassForBucket(getAreaBucket(label));
+    }
+
+    function getGradientBadgeStyle(avgValue) {
+      const clamped = Math.max(0, Math.min(100, Number(avgValue) || 0));
+      const t = clamped / 100;
+      const hue = Math.round(t * 145);
+      const sat = Math.round(78 - t * 12);
+      const bgLight = Math.round(92 + t * 2);
+      const textLight = Math.round(42 - t * 12);
+      const borderLight = Math.round(80 - t * 6);
+      return (
+        "background: hsl(" + hue + ", " + sat + "%, " + bgLight + "%);" +
+        "color: hsl(" + hue + ", " + Math.min(92, sat + 10) + "%, " + textLight + "%);" +
+        "border: 1px solid hsl(" + hue + ", " + sat + "%, " + borderLight + "%);"
+      );
     }
 
     function renderAreaPillsInto(container, areas) {
       container.innerHTML = "";
-      (areas || []).forEach(function(label, idx) {
+      (areas || []).forEach(function(label) {
         const pill = document.createElement("span");
-        pill.className = classifyAreaPill(label, idx);
+        pill.className = classifyAreaPill(label);
         pill.textContent = label;
         container.appendChild(pill);
       });
@@ -1518,11 +1551,12 @@
           chevron.className = "group-chevron";
           chevron.textContent = "▶";
 
-          const titleSpan = document.createElement("span");
-          titleSpan.textContent = groupName + " (" + items.length + ")";
+          const titlePill = document.createElement("span");
+          titlePill.className = getPillClassForBucket(groupName);
+          titlePill.textContent = groupName + " (" + items.length + ")";
 
           headerLeft.appendChild(chevron);
-          headerLeft.appendChild(titleSpan);
+          headerLeft.appendChild(titlePill);
 
           const headerRight = document.createElement("span");
           headerRight.className = "group-meta";
@@ -1549,7 +1583,8 @@
             left.appendChild(sub);
 
             const badge = document.createElement("span");
-            badge.className = "badge " + (item.avg >= 45 ? "good" : "bad");
+            badge.className = "badge";
+            badge.setAttribute("style", getGradientBadgeStyle(item.avg));
             badge.textContent = item.avg.toFixed(1) + " avg";
 
             row.appendChild(left);
