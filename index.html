@@ -364,7 +364,6 @@
     .reveal-pts { font-size: 1.35rem; font-weight: 800; color: var(--mint-text); font-variant-numeric: tabular-nums; }
     .reveal-pts.zero { color: var(--danger); }
     .reveal-sub { font-size: 0.9rem; color: var(--text); font-weight: 600; }
-    .hint { font-size: 0.84rem; color: var(--muted); margin-top: 12px; text-align: center; }
     .result-item { border-bottom: 1.5px solid var(--border); }
     .result-item:last-child { border-bottom: none; }
     .result-row {
@@ -584,8 +583,6 @@
         <div id="reveal-sub" class="reveal-sub"></div>
         <button id="next-btn" type="button" style="margin-top: 12px;">Next Prompt (Enter)</button>
       </div>
-
-      <div class="hint">Capitalization and leading words like "The" don't matter; press Enter or click to continue.</div>
     </div>
 
     <div id="end-screen" class="hidden">
@@ -597,7 +594,6 @@
         <div id="results-list"></div>
 
         <button id="open-stats-btn" type="button" class="btn-lavender">Stats &amp; Focus Areas</button>
-        <button id="replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
         <button id="summary-practice-focus-btn" type="button" class="btn-lavender">Practice Focus Areas</button>
 
         <div id="focus-slider-panel" class="focus-slider-panel hidden">
@@ -613,6 +609,8 @@
           <div id="focus-slider-meta" class="focus-slider-meta"></div>
           <button id="start-focus-round-btn" type="button">Start Focus Round</button>
         </div>
+
+        <button id="replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
       </div>
 
       <div id="stats-view" class="hidden">
@@ -638,8 +636,8 @@
         <div id="tier-breakdown" class="tier-grid"></div>
 
         <button id="back-to-summary-btn" type="button" class="btn-lavender">Back to Round Summary</button>
-        <button id="stats-replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
         <button id="stats-practice-focus-btn" type="button" class="btn-lavender">Practice Focus Areas</button>
+        <button id="stats-replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
         <button id="reset-stats-btn" type="button" class="btn-secondary">Reset Cumulative Stats</button>
       </div>
     </div>
