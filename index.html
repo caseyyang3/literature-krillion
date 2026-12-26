@@ -575,8 +575,16 @@
     ]);
 
     const INITIALS_UPPER = new Set([
-      "ee", "ts", "wb", "jm", "rk", "jd", "jb", "dh", "et", "wg", "mr", "mrs", "dr", "st"
+      "ee", "ts", "wb", "jm", "rk", "jd", "jb", "dh", "et", "wg"
     ]);
+
+    const HONORIFICS = {
+      mr: "Mr.",
+      mrs: "Mrs.",
+      ms: "Ms.",
+      dr: "Dr.",
+      st: "St."
+    };
 
     const STARTER_PACK = {
       prompts: [
@@ -1052,6 +1060,7 @@
         .filter(Boolean)
         .map(function(word, idx) {
           const wLower = word.toLowerCase();
+          if (HONORIFICS[wLower]) return HONORIFICS[wLower];
           if (ROMAN_NUMERALS.has(wLower)) return wLower.toUpperCase();
           if (INITIALS_UPPER.has(wLower)) return wLower.toUpperCase();
           if (idx > 0 && smallWords.has(wLower)) return wLower;
@@ -1488,7 +1497,6 @@
           const data = entry[1];
           const count = data.promptsCount;
           const avg = data.pointsSum / count;
-          // Blend average with a baseline prior (40 pts, weight 2) so small samples don't overpower larger ones
           const priorAvg = 40;
           const priorWeight = 2;
           const weightedScore = (data.pointsSum + priorWeight * priorAvg) / (count + priorWeight);
