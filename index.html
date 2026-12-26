@@ -146,6 +146,59 @@
       padding: 10px 16px;
       font-size: 0.92rem;
     }
+    .focus-slider-panel {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--bg-alt);
+      border: 1.5px solid #d8c8fa;
+    }
+    .focus-slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .focus-pct-pill {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 4px 0 8px;
+    }
+    .focus-checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-bottom: 10px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .focus-checkbox-row input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .focus-slider-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
     .hud {
       display: flex;
       justify-content: space-between;
@@ -529,6 +582,22 @@
         <div id="total-score" class="total-score"></div>
         <p style="font-size: 0.88rem; margin-bottom: 10px;">Tap any question below to view all valid answers from highest to lowest score.</p>
         <div id="results-list"></div>
+
+        <button id="practice-focus-btn" type="button" class="btn-lavender">Practice Focus Areas</button>
+        <div id="focus-slider-panel" class="focus-slider-panel hidden">
+          <div class="focus-slider-header">
+            <span>Hardest Categories Cutoff</span>
+            <span id="focus-pct-label" class="focus-pct-pill">25%</span>
+          </div>
+          <input id="focus-pct-slider" type="range" min="10" max="100" step="5" value="25" />
+          <label class="focus-checkbox-row" for="exclude-overall-avg-checkbox">
+            <input id="exclude-overall-avg-checkbox" type="checkbox" />
+            <span>Don't affect overall Avg / Game or Avg / Prompt (still updates area group performance)</span>
+          </label>
+          <div id="focus-slider-meta" class="focus-slider-meta"></div>
+          <button id="start-focus-round-btn" type="button">Start Focus Round</button>
+        </div>
+
         <button id="open-stats-btn" type="button" class="btn-lavender">Stats &amp; Focus Areas</button>
         <button id="replay-btn" type="button" style="margin-top: 10px;">Play Another Round</button>
       </div>
@@ -838,7 +907,7 @@
     const NATIONALITY_KEYWORDS = [
       "american", "english", "british", "french", "russian", "german",
       "irish", "scottish", "welsh", "canadian", "australian", "new zealand",
-      "japanese", "chinese", "indian", "spanish", "italian", "greek",
+      "japanese", "chinese", "korean", "indian", "spanish", "italian", "greek",
       "roman", "nigerian", "sudanese", "scandinavian", "nordic",
       "colombian", "argentine", "argentinian", "mexican",
       "chilean", "peruvian", "austrian", "czech", "polish", "swedish",
@@ -963,7 +1032,16 @@
         /\bcoming-of-age\b/.test(lower) ||
         /\ballegory\b/.test(lower) ||
         /\bdystopian\b/.test(lower) ||
-        /\butopian\b/.test(lower)
+        /\butopian\b/.test(lower) ||
+        /\bcolonial\b/.test(lower) ||
+        /\bcolonialism\b/.test(lower) ||
+        /\btradition\b/.test(lower) ||
+        /\btraditions\b/.test(lower) ||
+        /\btradation\b/.test(lower) ||
+        /\bmyth\b/.test(lower) ||
+        /\bmyths\b/.test(lower) ||
+        /\bmythology\b/.test(lower) ||
+        /\bunderworld\b/.test(lower)
       );
     }
 
@@ -1350,13 +1428,18 @@
 
     let cumulativeStats = loadCumulativeStats();
 
-    function recordRoundInCumulativeStats(results, totalPts) {
+    function recordRoundInCumulativeStats(results, totalPts, options) {
+      const opts = options || {};
+      const excludeFromOverallAvgs = Boolean(opts.excludeFromOverallAvgs);
+
       cumulativeStats.roundsPlayed += 1;
       if (cumulativeStats.bestScore === null || totalPts > cumulativeStats.bestScore) {
         cumulativeStats.bestScore = totalPts;
       }
-      cumulativeStats.totalPoints += totalPts;
-      cumulativeStats.totalPrompts += results.length;
+      if (!excludeFromOverallAvgs) {
+        cumulativeStats.totalPoints += totalPts;
+        cumulativeStats.totalPrompts += results.length;
+      }
 
       for (const item of results) {
         const tierKey = item.tierLabel;
@@ -1383,6 +1466,52 @@
       saveCumulativeStats(cumulativeStats);
     }
 
+    function getHardestAreasRanked() {
+      const priorAvg = 40;
+      const priorWeight = 2;
+      return Object.entries(cumulativeStats.areas || {})
+        .filter(function(entry) { return entry[1] && entry[1].promptsCount > 0; })
+        .map(function(entry) {
+          const name = entry[0];
+          const data = entry[1];
+          const count = data.promptsCount;
+          const avg = data.pointsSum / count;
+          const weightedScore = (data.pointsSum + priorWeight * priorAvg) / (count + priorWeight);
+          return {
+            name: name,
+            bucket: getAreaBucket(name),
+            count: count,
+            avg: avg,
+            weightedScore: weightedScore,
+            lowOrZeroCount: data.lowOrZeroCount || 0
+          };
+        })
+        .sort(function(a, b) {
+          if (a.weightedScore !== b.weightedScore) return a.weightedScore - b.weightedScore;
+          if (a.avg !== b.avg) return a.avg - b.avg;
+          return b.count - a.count;
+        });
+    }
+
+    function getTopHardestAreaNamesForPct(pct) {
+      const rankedHardest = getHardestAreasRanked();
+      if (rankedHardest.length === 0) return [];
+      const clampedPct = Math.max(5, Math.min(100, Number(pct) || 25));
+      const takeCount = Math.max(1, Math.ceil(rankedHardest.length * (clampedPct / 100)));
+      return rankedHardest.slice(0, takeCount).map(function(item) { return item.name; });
+    }
+
+    function getPromptsForTargetAreas(targetAreaNames) {
+      if (!Array.isArray(targetAreaNames) || targetAreaNames.length === 0) {
+        return activePromptPool.slice();
+      }
+      const targetSet = new Set(targetAreaNames.map(function(n) { return n.toLowerCase(); }));
+      const matching = activePromptPool.filter(function(prompt) {
+        return getAreasFromPrompt(prompt).some(function(a) { return targetSet.has(a.toLowerCase()); });
+      });
+      return matching.length > 0 ? matching : activePromptPool.slice();
+    }
+
     const ROUNDS_PER_GAME = 7;
     const SECONDS_PER_PROMPT = 25;
     const GROUP_ORDER = ["Basic", "Nationalities", "Periods", "Movements", "Themes", "Other Areas"];
@@ -1390,6 +1519,7 @@
     let roundPrompts = [];
     let currentIndex = 0;
     let roundResults = [];
+    let currentRoundExcludeOverallAvgs = false;
     let timeLeft = SECONDS_PER_PROMPT;
     let timerId = null;
     let pendingSuggestion = null;
@@ -1426,6 +1556,13 @@
     const nextBtn = document.getElementById("next-btn");
     const totalScoreEl = document.getElementById("total-score");
     const resultsListEl = document.getElementById("results-list");
+    const practiceFocusBtn = document.getElementById("practice-focus-btn");
+    const focusSliderPanel = document.getElementById("focus-slider-panel");
+    const focusPctSlider = document.getElementById("focus-pct-slider");
+    const focusPctLabel = document.getElementById("focus-pct-label");
+    const excludeOverallAvgCheckbox = document.getElementById("exclude-overall-avg-checkbox");
+    const focusSliderMeta = document.getElementById("focus-slider-meta");
+    const startFocusRoundBtn = document.getElementById("start-focus-round-btn");
     const openStatsBtn = document.getElementById("open-stats-btn");
     const toggleAllGroupsBtn = document.getElementById("toggle-all-groups-btn");
     const backToSummaryBtn = document.getElementById("back-to-summary-btn");
@@ -1433,11 +1570,51 @@
     const cumRoundsEl = document.getElementById("cum-rounds");
     const cumBestEl = document.getElementById("cum-best");
     const cumGameAvgEl = document.getElementById("cum-game-avg");
-    const cumPointsEl = document.getElementById("cum-points");
     const cumAvgEl = document.getElementById("cum-avg");
     const focusAreasBox = document.getElementById("focus-areas-box");
     const areaBreakdownEl = document.getElementById("area-breakdown");
     const tierBreakdownEl = document.getElementById("tier-breakdown");
+
+    function updateFocusSliderPreview() {
+      const pct = Number(focusPctSlider.value) || 25;
+      focusPctLabel.textContent = pct + "%";
+      const rankedHardest = getHardestAreasRanked();
+      if (rankedHardest.length === 0) {
+        focusSliderMeta.textContent = "No area stats yet—starting a focus round will pull from all available prompts.";
+        return;
+      }
+      const selectedNames = getTopHardestAreaNamesForPct(pct);
+      const matchingPrompts = getPromptsForTargetAreas(selectedNames);
+      focusSliderMeta.textContent =
+        "Top " +
+        selectedNames.length +
+        " of " +
+        rankedHardest.length +
+        " hardest areas (" +
+        selectedNames.join(", ") +
+        ") • " +
+        matchingPrompts.length +
+        " matching prompt(s) available.";
+    }
+
+    practiceFocusBtn.addEventListener("click", function() {
+      focusSliderPanel.classList.toggle("hidden");
+      if (!focusSliderPanel.classList.contains("hidden")) {
+        updateFocusSliderPreview();
+      }
+    });
+
+    focusPctSlider.addEventListener("input", updateFocusSliderPreview);
+
+    startFocusRoundBtn.addEventListener("click", function() {
+      const pct = Number(focusPctSlider.value) || 25;
+      const targetAreas = getTopHardestAreaNamesForPct(pct);
+      const candidatePool = getPromptsForTargetAreas(targetAreas);
+      startNewRound({
+        customPool: candidatePool,
+        excludeFromOverallAvgs: excludeOverallAvgCheckbox.checked
+      });
+    });
 
     function updateStartStats() {
       statPlayed.textContent = String(cumulativeStats.roundsPlayed);
@@ -1707,8 +1884,9 @@
       }
     }
 
-    function pickRandomPrompts(count) {
-      const pool = activePromptPool.slice();
+    function pickRandomPrompts(count, customPool) {
+      const source = Array.isArray(customPool) && customPool.length > 0 ? customPool : activePromptPool;
+      const pool = source.slice();
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const tmp = pool[i];
@@ -1812,9 +1990,13 @@
       gameScreen.classList.add("hidden");
       endScreen.classList.remove("hidden");
       showSummaryView();
+      focusSliderPanel.classList.add("hidden");
+      updateFocusSliderPreview();
 
       const totalPts = getCurrentTotalScore();
-      recordRoundInCumulativeStats(roundResults, totalPts);
+      recordRoundInCumulativeStats(roundResults, totalPts, {
+        excludeFromOverallAvgs: currentRoundExcludeOverallAvgs
+      });
       updateStartStats();
 
       totalScoreEl.textContent = "Final Score: " + totalPts + " pts";
@@ -2003,8 +2185,10 @@
 
     nextBtn.addEventListener("click", goToNextPrompt);
 
-    function startNewRound() {
-      roundPrompts = pickRandomPrompts(ROUNDS_PER_GAME);
+    function startNewRound(options) {
+      const opts = options || {};
+      roundPrompts = pickRandomPrompts(ROUNDS_PER_GAME, opts.customPool);
+      currentRoundExcludeOverallAvgs = Boolean(opts.excludeFromOverallAvgs);
       currentIndex = 0;
       roundResults = [];
       startScreen.classList.add("hidden");
@@ -2013,9 +2197,9 @@
       loadPrompt();
     }
 
-    document.getElementById("start-btn").addEventListener("click", startNewRound);
-    document.getElementById("replay-btn").addEventListener("click", startNewRound);
-    document.getElementById("stats-replay-btn").addEventListener("click", startNewRound);
+    document.getElementById("start-btn").addEventListener("click", function() { startNewRound(); });
+    document.getElementById("replay-btn").addEventListener("click", function() { startNewRound(); });
+    document.getElementById("stats-replay-btn").addEventListener("click", function() { startNewRound(); });
     openStatsBtn.addEventListener("click", showStatsView);
     backToSummaryBtn.addEventListener("click", showSummaryView);
 
@@ -2027,6 +2211,7 @@
       saveCumulativeStats(cumulativeStats);
       updateStartStats();
       renderStatsView();
+      updateFocusSliderPreview();
     });
 
     const AUTO_PACK_URLS = [
@@ -2056,6 +2241,7 @@
     applyQuestionPack(STARTER_PACK, "starter pack");
     autoLoadRepoPack();
     updateStartStats();
+    updateFocusSliderPreview();
   </script>
 </body>
 </html>
