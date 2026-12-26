@@ -351,19 +351,77 @@
       line-height: 1.5;
     }
     .focus-card strong { color: var(--text); }
-    .area-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-    .area-row {
+    .area-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .group-card {
       background: var(--bg);
       border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .group-header {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+    .group-header:hover:not(:disabled) {
+      background: var(--bg-alt);
+      transform: none;
+      filter: none;
+    }
+    .group-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .group-chevron {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent-hover);
+      transition: transform 0.15s ease;
+    }
+    .group-card.expanded .group-chevron {
+      transform: rotate(90deg);
+    }
+    .group-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .group-items {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 12px 12px;
+      border-top: 1px solid var(--border);
+      background: #fffcfd;
+    }
+    .group-card.expanded .group-items {
+      display: flex;
+      padding-top: 10px;
+    }
+    .area-row {
+      background: var(--card);
+      border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 11px 14px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .area-name { font-weight: 700; font-size: 0.94rem; }
-    .area-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .area-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
     .tier-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -463,7 +521,7 @@
         <h2>Suggested Focus Areas</h2>
         <div id="focus-areas-box" class="focus-card"></div>
 
-        <h2>Performance by Area</h2>
+        <h2>Performance by Area Group</h2>
         <div id="area-breakdown" class="area-list"></div>
 
         <h2>Rarity &amp; Outcome Counts</h2>
@@ -733,9 +791,6 @@
     }
 
     function getAreasFromPrompt(prompt) {
-      if (prompt && Array.isArray(prompt.areas) && prompt.areas.length > 0) {
-        return normalizeAreasList(prompt);
-      }
       return normalizeAreasList(prompt);
     }
 
@@ -744,9 +799,35 @@
       return list[0] || "Authors & Works";
     }
 
-    function classifyAreaPill(label, index) {
-      if (index === 0) return "area-pill primary";
-      const lower = String(label || "").toLowerCase();
+    function getAreaBucket(label) {
+      const lower = String(label || "").toLowerCase().trim();
+
+      if (
+        lower.includes("romanticism") ||
+        lower.includes("romantic") ||
+        lower.includes("modernism") ||
+        lower.includes("modernist") ||
+        lower.includes("postmodern") ||
+        lower.includes("realist") ||
+        lower.includes("realism") ||
+        lower.includes("naturalism") ||
+        lower.includes("symbolism") ||
+        lower.includes("surrealism") ||
+        lower.includes("existential") ||
+        lower.includes("gothic") ||
+        lower.includes("transcendental") ||
+        lower.includes("beat generation") ||
+        lower.includes("harlem renaissance") ||
+        lower.includes("humanism") ||
+        lower.includes("enlightenment") ||
+        lower.includes("classicism") ||
+        lower.includes("neoclassic") ||
+        lower.includes("movement") ||
+        lower.includes("school")
+      ) {
+        return "Movements";
+      }
+
       if (
         lower.includes("century") ||
         lower.includes("era") ||
@@ -754,15 +835,22 @@
         lower.includes("medieval") ||
         lower.includes("renaissance") ||
         lower.includes("victorian") ||
-        lower.includes("modern") ||
-        lower.includes("romantic") ||
-        lower.includes("classical") ||
+        lower.includes("edwardian") ||
+        lower.includes("georgian") ||
+        lower.includes("elizabethan") ||
+        lower.includes("jacobean") ||
+        lower.includes("augustan") ||
+        lower.includes("restoration") ||
         lower.includes("ancient") ||
+        lower.includes("classical antiquity") ||
+        lower.includes("antiquity") ||
+        lower.includes("pre-1985") ||
         /\b\d{1,2}(st|nd|rd|th)\b/.test(lower) ||
         /\b\d{3,4}s?\b/.test(lower)
       ) {
-        return "area-pill era";
+        return "Periods";
       }
+
       if (
         lower.includes("american") ||
         lower.includes("english") ||
@@ -772,31 +860,96 @@
         lower.includes("german") ||
         lower.includes("irish") ||
         lower.includes("scottish") ||
+        lower.includes("welsh") ||
         lower.includes("canadian") ||
+        lower.includes("australian") ||
+        lower.includes("new zealand") ||
         lower.includes("japanese") ||
+        lower.includes("chinese") ||
+        lower.includes("indian") ||
         lower.includes("spanish") ||
         lower.includes("italian") ||
+        lower.includes("greek") ||
+        lower.includes("roman") ||
         lower.includes("nigerian") ||
         lower.includes("colombian") ||
+        lower.includes("argentine") ||
+        lower.includes("mexican") ||
+        lower.includes("chilean") ||
+        lower.includes("peruvian") ||
         lower.includes("austrian") ||
         lower.includes("czech") ||
+        lower.includes("polish") ||
+        lower.includes("swedish") ||
+        lower.includes("norwegian") ||
+        lower.includes("dutch") ||
         lower.includes("latin american") ||
-        lower.includes("european")
+        lower.includes("european") ||
+        lower.includes("african") ||
+        lower.includes("asian") ||
+        lower.includes("nationality")
       ) {
-        return "area-pill origin";
+        return "Nationalities";
       }
+
+      if (
+        lower.includes("mystery") ||
+        lower.includes("crime") ||
+        lower.includes("detective") ||
+        lower.includes("thriller") ||
+        lower.includes("noir") ||
+        lower.includes("horror") ||
+        lower.includes("sci-fi") ||
+        lower.includes("science fiction") ||
+        lower.includes("fantasy") ||
+        lower.includes("satire") ||
+        lower.includes("drama") ||
+        lower.includes("plays") ||
+        lower.includes("play") ||
+        lower.includes("tragedy") ||
+        lower.includes("comedy") ||
+        lower.includes("poetry") ||
+        lower.includes("poets") ||
+        lower.includes("novel") ||
+        lower.includes("novels") ||
+        lower.includes("authors") ||
+        lower.includes("works") ||
+        lower.includes("characters") ||
+        lower.includes("figures") ||
+        lower.includes("literature") ||
+        lower.includes("fable") ||
+        lower.includes("epic") ||
+        lower.includes("genre")
+      ) {
+        return "Categories & Genres";
+      }
+
+      return "Other Areas";
+    }
+
+    function classifyAreaPill(label, index) {
+      const bucket = getAreaBucket(label);
+      if (bucket === "Nationalities") return "area-pill origin";
+      if (bucket === "Periods") return "area-pill era";
+      if (bucket === "Movements") return "area-pill";
+      if (index === 0) return "area-pill primary";
       return "area-pill";
     }
 
-    function createAreaPillsElement(areas, extraClass) {
-      const wrap = document.createElement("div");
-      wrap.className = "area-pills" + (extraClass ? " " + extraClass : "");
+    function renderAreaPillsInto(container, areas) {
+      container.innerHTML = "";
       (areas || []).forEach(function(label, idx) {
         const pill = document.createElement("span");
         pill.className = classifyAreaPill(label, idx);
         pill.textContent = label;
-        wrap.appendChild(pill);
+        container.appendChild(pill);
       });
+    }
+
+    function createAreaPillsElement(areas) {
+      const wrap = document.createElement("div");
+      wrap.className = "area-pills";
+      renderAreaPillsInto(wrap, areas);
       return wrap;
     }
 
@@ -1155,6 +1308,7 @@
     let timerId = null;
     let pendingSuggestion = null;
     let isPromptScored = false;
+    const expandedGroups = new Set(["Nationalities"]);
 
     const startScreen = document.getElementById("start-screen");
     const gameScreen = document.getElementById("game-screen");
@@ -1222,6 +1376,7 @@
           const data = entry[1];
           return {
             name: name,
+            bucket: getAreaBucket(name),
             count: data.promptsCount,
             avg: data.pointsSum / data.promptsCount,
             lowOrZeroCount: data.lowOrZeroCount || 0
@@ -1252,30 +1407,94 @@
       if (areaEntries.length === 0) {
         areaBreakdownEl.innerHTML = '<div class="area-row"><span class="area-sub">No area data recorded yet.</span></div>';
       } else {
-        areaEntries.forEach(function(item, idx) {
-          const row = document.createElement("div");
-          row.className = "area-row";
+        const groupOrder = ["Nationalities", "Periods", "Movements", "Categories & Genres", "Other Areas"];
+        const groupedMap = new Map();
+        groupOrder.forEach(function(gName) { groupedMap.set(gName, []); });
 
-          const left = document.createElement("div");
-          const pillWrap = createAreaPillsElement([item.name], "");
-          if (pillWrap.firstChild) {
-            pillWrap.firstChild.className = classifyAreaPill(item.name, idx === 0 ? 0 : 1);
-          }
+        areaEntries.forEach(function(item) {
+          if (!groupedMap.has(item.bucket)) groupedMap.set(item.bucket, []);
+          groupedMap.get(item.bucket).push(item);
+        });
 
-          const sub = document.createElement("div");
-          sub.className = "area-sub";
-          sub.textContent = item.count + " prompt(s) played • " + item.lowOrZeroCount + " Plankton / 0-pt";
+        groupOrder.forEach(function(groupName) {
+          const items = groupedMap.get(groupName) || [];
+          if (items.length === 0) return;
 
-          left.appendChild(pillWrap);
-          left.appendChild(sub);
+          const totalCount = items.reduce(function(sum, it) { return sum + it.count; }, 0);
+          const totalPtsSum = items.reduce(function(sum, it) { return sum + it.avg * it.count; }, 0);
+          const groupAvg = totalCount > 0 ? totalPtsSum / totalCount : 0;
 
-          const badge = document.createElement("span");
-          badge.className = "badge " + (item.avg >= 45 ? "good" : "bad");
-          badge.textContent = item.avg.toFixed(1) + " avg";
+          const groupCard = document.createElement("div");
+          groupCard.className = "group-card" + (expandedGroups.has(groupName) ? " expanded" : "");
 
-          row.appendChild(left);
-          row.appendChild(badge);
-          areaBreakdownEl.appendChild(row);
+          const headerBtn = document.createElement("button");
+          headerBtn.type = "button";
+          headerBtn.className = "group-header";
+          headerBtn.setAttribute("aria-expanded", expandedGroups.has(groupName) ? "true" : "false");
+
+          const headerLeft = document.createElement("span");
+          headerLeft.className = "group-header-left";
+
+          const chevron = document.createElement("span");
+          chevron.className = "group-chevron";
+          chevron.textContent = "▶";
+
+          const titleSpan = document.createElement("span");
+          titleSpan.textContent = groupName + " (" + items.length + ")";
+
+          headerLeft.appendChild(chevron);
+          headerLeft.appendChild(titleSpan);
+
+          const headerRight = document.createElement("span");
+          headerRight.className = "group-meta";
+          headerRight.textContent = groupAvg.toFixed(1) + " avg • Tap to " + (expandedGroups.has(groupName) ? "hide" : "expand");
+
+          headerBtn.appendChild(headerLeft);
+          headerBtn.appendChild(headerRight);
+
+          const itemsContainer = document.createElement("div");
+          itemsContainer.className = "group-items";
+
+          items.forEach(function(item) {
+            const row = document.createElement("div");
+            row.className = "area-row";
+
+            const left = document.createElement("div");
+            const pillWrap = createAreaPillsElement([item.name]);
+
+            const sub = document.createElement("div");
+            sub.className = "area-sub";
+            sub.textContent = item.count + " prompt(s) played • " + item.lowOrZeroCount + " Plankton / 0-pt";
+
+            left.appendChild(pillWrap);
+            left.appendChild(sub);
+
+            const badge = document.createElement("span");
+            badge.className = "badge " + (item.avg >= 45 ? "good" : "bad");
+            badge.textContent = item.avg.toFixed(1) + " avg";
+
+            row.appendChild(left);
+            row.appendChild(badge);
+            itemsContainer.appendChild(row);
+          });
+
+          headerBtn.addEventListener("click", function() {
+            if (expandedGroups.has(groupName)) {
+              expandedGroups.delete(groupName);
+              groupCard.classList.remove("expanded");
+              headerBtn.setAttribute("aria-expanded", "false");
+              headerRight.textContent = groupAvg.toFixed(1) + " avg • Tap to expand";
+            } else {
+              expandedGroups.add(groupName);
+              groupCard.classList.add("expanded");
+              headerBtn.setAttribute("aria-expanded", "true");
+              headerRight.textContent = groupAvg.toFixed(1) + " avg • Tap to hide";
+            }
+          });
+
+          groupCard.appendChild(headerBtn);
+          groupCard.appendChild(itemsContainer);
+          areaBreakdownEl.appendChild(groupCard);
         });
       }
 
@@ -1414,8 +1633,7 @@
       progressEl.textContent = "Prompt " + (currentIndex + 1) + " of " + roundPrompts.length;
       updateLiveScoreHUD(false);
       promptTextEl.textContent = prompt.question;
-      promptAreasEl.replaceWith(createAreaPillsElement(getAreasFromPrompt(prompt)));
-      promptAreasEl.id = "prompt-areas";
+      renderAreaPillsInto(promptAreasEl, getAreasFromPrompt(prompt));
       answerInput.disabled = false;
       submitBtn.disabled = false;
       giveupBtn.disabled = false;
